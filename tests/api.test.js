@@ -1,0 +1,566 @@
+// End-to-end API tests. They run against an in-memory MongoDB instance and use
+// the real Better Auth configuration, so authentication and permissions are
+// exercised rather than mocked.
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import request from 'supertest';
+import { MongoMemoryServer } from 'mongodb-memory-server';
+
+let mongo;
+let app;
+let auth;
+let mongoose;
+let disconnectDatabase;
+let closeAuthDatabase;
+
+let superAdminToken;
+let superAdminId;
+let departmentId;
+let doctorId;
+let doctorSlug;
+let categoryId;
+let testId;
+let contentUserId;
+let contentUserToken;
+let suspendedToken;
+
+const superAdminAuth = () => ({ Authorization: `Bearer ${superAdminToken}` });
+
+before(async () => {
+  mongo = await MongoMemoryServer.create();
+
+  process.env.NODE_ENV = 'test';
+  process.env.MONGODB_URL = mongo.getUri('primecare_test');
+  process.env.DATABASE_NAME = 'primecare_test';
+  process.env.BETTER_AUTH_SECRET = 'test-secret-0123456789abcdef0123456789abcdef';
+  process.env.BETTER_AUTH_URL = 'http://localhost:5000';
+  process.env.ALLOW_BOOTSTRAP_SIGNUP = 'true';
+  process.env.CORS_ORIGINS = 'http://localhost:3000';
+  // Empty values block Config/Env.js's dotenv load from restoring real .env
+  // credentials during the test run.
+  process.env.CLOUDINARY_CLOUD_NAME = '';
+  process.env.CLOUDINARY_API_KEY = '';
+  process.env.CLOUDINARY_API_SECRET = '';
+
+  const database = await import('../Config/Database.js');
+  mongoose = database.mongoose;
+  disconnectDatabase = database.disconnectDatabase;
+  await database.connectDatabase();
+
+  const { RoleService } = await import('../Service/RoleService.js');
+  await RoleService.ensureDefaultRoles();
+
+  const { createApp } = await import('../app.js');
+  app = createApp();
+
+  const authModule = await import('../Config/Auth.js');
+  auth = authModule.auth;
+  closeAuthDatabase = authModule.closeAuthDatabase;
+
+  const signUp = await auth.api.signUpEmail({
+    body: {
+      email: 'owner@example.com',
+      password: 'SuperSecret123!',
+      name: 'Site Owner',
+    },
+  });
+  superAdminToken = signUp.token;
+  superAdminId = signUp.user.id;
+
+  const { UserRepository } = await import('../Repository/UserRepository.js');
+  await UserRepository.updateRole(superAdminId, 'super_admin');
+
+  assert.ok(superAdminToken, 'Better Auth should return a session token on sign-up');
+});
+
+after(async () => {
+  await disconnectDatabase().catch(() => {});
+  await closeAuthDatabase().catch(() => {});
+  await mongo.stop();
+});
+
+test('health endpoint responds', async () => {
+  const response = await request(app).get('/health').expect(200);
+  assert.equal(response.body.success, true);
+});
+
+test('public doctors list starts empty and is paginated', async () => {
+  const response = await request(app).get('/api/v1/doctors').expect(200);
+  assert.equal(response.body.success, true);
+  assert.deepEqual(response.body.data, []);
+  assert.equal(response.body.pagination.total, 0);
+});
+
+test('public contact form accepts a valid message', async () => {
+  const response = await request(app)
+    .post('/api/v1/contact-messages')
+    .send({
+      name: 'A Patient',
+      email: 'patient@example.com',
+      subject: 'Appointment',
+      message: 'I would like to book a diagnostic test.',
+    })
+    .expect(201);
+
+  assert.equal(response.body.success, true);
+  assert.equal(response.body.data.received, true);
+
+  const filteredMessages = await request(app)
+    .get('/api/v1/admin/contact-messages?search=patient@example.com&from=2020-01-01&to=2100-01-01')
+    .set(superAdminAuth())
+    .expect(200);
+  assert.equal(filteredMessages.body.pagination.total, 1);
+});
+
+test('public contact form rejects invalid input', async () => {
+  const response = await request(app)
+    .post('/api/v1/contact-messages')
+    .send({ name: 'A Patient', email: 'not-an-email', subject: 'Hi', message: 'short' })
+    .expect(400);
+
+  assert.equal(response.body.success, false);
+  assert.match(response.body.message, /email/i);
+});
+
+test('admin API rejects requests without a session', async () => {
+  const response = await request(app).get('/api/v1/admin/dashboard').expect(401);
+  assert.equal(response.body.success, false);
+});
+
+test('admin dashboard works for a super admin', async () => {
+  const response = await request(app)
+    .get('/api/v1/admin/dashboard')
+    .set(superAdminAuth())
+    .expect(200);
+
+  assert.equal(response.body.success, true);
+  assert.ok(response.body.data.counts);
+  assert.equal(response.body.data.counts.messages.total, 1);
+});
+
+test('departments can be created and listed', async () => {
+  const created = await request(app)
+    .post('/api/v1/admin/departments')
+    .set(superAdminAuth())
+    .send({
+      name: { en: 'Cardiology', bn: 'কার্ডিওলজি' },
+      image: { url: '/images/primecare/facilities/clinic-care.jpg', publicId: '' },
+    })
+    .expect(201);
+
+  departmentId = created.body.data.id;
+  assert.equal(created.body.data.slug, 'cardiology');
+  assert.equal(created.body.data.image.url, '/images/primecare/facilities/clinic-care.jpg');
+
+  const list = await request(app)
+    .get('/api/v1/admin/departments')
+    .set(superAdminAuth())
+    .expect(200);
+  assert.equal(list.body.pagination.total, 1);
+});
+
+test('doctor lifecycle: draft, publish, public detail', async () => {
+  const created = await request(app)
+    .post('/api/v1/admin/doctors')
+    .set(superAdminAuth())
+    .send({
+      name: { en: 'Dr. Ayesha Rahman', bn: 'ডা. আয়েশা রহমান' },
+      department: departmentId,
+      designation: { en: 'Consultant' },
+      specialization: { en: 'Interventional cardiology' },
+    })
+    .expect(201);
+
+  doctorId = created.body.data.id;
+  doctorSlug = created.body.data.slug;
+  assert.equal(created.body.data.status, 'draft');
+
+  const hidden = await request(app).get('/api/v1/doctors').expect(200);
+  assert.equal(hidden.body.pagination.total, 0);
+
+  await request(app)
+    .patch(`/api/v1/admin/doctors/${doctorId}/status`)
+    .set(superAdminAuth())
+    .send({ status: 'published' })
+    .expect(200);
+
+  const publicList = await request(app).get('/api/v1/doctors').expect(200);
+  assert.equal(publicList.body.pagination.total, 1);
+
+  const detail = await request(app).get(`/api/v1/doctors/${doctorSlug}`).expect(200);
+  assert.equal(detail.body.data.name.en, 'Dr. Ayesha Rahman');
+  assert.equal(detail.body.data.department.slug, 'cardiology');
+});
+
+test('tests without a code do not collide on the sparse unique index', async () => {
+  const department = await request(app)
+    .post('/api/v1/admin/departments')
+    .set(superAdminAuth())
+    .send({ name: { en: 'Clinical Hematology' } })
+    .expect(201);
+  const category = await request(app)
+    .post('/api/v1/admin/test-categories')
+    .set(superAdminAuth())
+    .send({ name: { en: 'Haematology' }, departmentId: department.body.data.id })
+    .expect(201);
+  categoryId = category.body.data.id;
+  const secondCategory = await request(app)
+    .post('/api/v1/admin/test-categories')
+    .set(superAdminAuth())
+    .send({ name: { en: 'Blood Cell Analysis' }, departmentId: department.body.data.id })
+    .expect(201);
+  await request(app).patch('/api/v1/admin/test-categories/reorder')
+    .set(superAdminAuth())
+    .send({ ids: [secondCategory.body.data.id, categoryId], departmentId: department.body.data.id })
+    .expect(200);
+
+  const first = await request(app)
+    .post('/api/v1/admin/tests')
+    .set(superAdminAuth())
+    .send({
+      name: { en: 'Complete Blood Count' },
+      departmentId: department.body.data.id,
+      category: categoryId,
+      categoryIds: [categoryId, secondCategory.body.data.id],
+      price: 500,
+      status: 'published',
+      image: { url: '/images/primecare/tests/diagnostic-01.jpg', publicId: '' },
+    })
+    .expect(201);
+  testId = first.body.data.id;
+  assert.equal(first.body.data.image.url, '/images/primecare/tests/diagnostic-01.jpg');
+  assert.equal(first.body.data.categoryIds.length, 2);
+
+  await request(app)
+    .post('/api/v1/admin/tests')
+    .set(superAdminAuth())
+    .send({ name: { en: 'Blood Sugar' }, departmentId: department.body.data.id, category: categoryId, price: 150 })
+    .expect(201);
+
+  const list = await request(app).get('/api/v1/admin/tests').set(superAdminAuth()).expect(200);
+  assert.equal(list.body.pagination.total, 2);
+  const filtered = await request(app).get(`/api/v1/tests?category=${secondCategory.body.data.id}`).expect(200);
+  assert.equal(filtered.body.pagination.total, 1);
+  const reordered = await request(app).patch('/api/v1/admin/tests/reorder').set(superAdminAuth()).send({ ids: [list.body.data[1].id, list.body.data[0].id] }).expect(200);
+  assert.equal(reordered.body.data.reordered, 2);
+  const afterReorder = await request(app).get('/api/v1/admin/tests').set(superAdminAuth()).expect(200);
+  assert.equal(afterReorder.body.data[0].id, list.body.data[1].id);
+});
+
+test('discount price cannot exceed the regular price', async () => {
+  const response = await request(app)
+    .patch(`/api/v1/admin/tests/${testId}`)
+    .set(superAdminAuth())
+    .send({ discountPrice: 900 })
+    .expect(400);
+
+  assert.match(response.body.message, /discount/i);
+});
+
+test('FAQ publishing controls public visibility', async () => {
+  const created = await request(app)
+    .post('/api/v1/admin/faqs')
+    .set(superAdminAuth())
+    .send({
+      question: { en: 'Do I need an appointment?' },
+      answer: { en: 'Walk-ins are welcome, but booking saves time.' },
+    })
+    .expect(201);
+
+  const hidden = await request(app).get('/api/v1/faqs').expect(200);
+  assert.equal(hidden.body.pagination.total, 0);
+
+  await request(app)
+    .patch(`/api/v1/admin/faqs/${created.body.data.id}/status`)
+    .set(superAdminAuth())
+    .send({ status: 'published' })
+    .expect(200);
+
+  const visible = await request(app).get('/api/v1/faqs').expect(200);
+  assert.equal(visible.body.pagination.total, 1);
+});
+
+test('public settings expose only public fields', async () => {
+  const response = await request(app).get('/api/v1/settings/public').expect(200);
+  assert.equal(response.body.data.centerName, 'PrimeCare Health Solutions');
+  assert.equal(response.body.data.testCatalogDefaultSort, 'recommended');
+  assert.equal(response.body.data.updatedBy, undefined);
+});
+
+test('settings can be updated by a super admin', async () => {
+  const response = await request(app)
+    .patch('/api/v1/admin/settings')
+    .set(superAdminAuth())
+    .send({ phone: '+8801700000000', testCatalogDefaultSort: 'fastest-report' })
+    .expect(200);
+
+  assert.equal(response.body.data.phone, '+8801700000000');
+  assert.equal(response.body.data.testCatalogDefaultSort, 'fastest-report');
+});
+
+test('homepage can be read publicly and updated by a super admin', async () => {
+  const beforeUpdate = await request(app).get('/api/v1/homepage').expect(200);
+  assert.equal(beforeUpdate.body.data.key, 'homepage');
+
+  const updated = await request(app)
+    .patch('/api/v1/admin/homepage')
+    .set(superAdminAuth())
+    .send({
+      hero: {
+        title: { en: 'Welcome to PrimeCare' },
+        secondaryCtaLabel: { en: 'Explore tests', bn: 'টেস্ট দেখুন' },
+        secondaryCtaLink: '/tests',
+      },
+      about: { overview: { en: 'Diagnostic testing and patient guidance.', bn: 'ডায়াগনস্টিক পরীক্ষা ও রোগী নির্দেশনা।' } },
+      healthPackages: [{
+        slug: 'api-test-package', name: { en: 'API Test Package', bn: 'এপিআই টেস্ট প্যাকেজ' },
+        audience: { en: 'Adults', bn: 'প্রাপ্তবয়স্ক' }, description: { en: 'A grouped test offer.', bn: 'একটি সমন্বিত পরীক্ষা প্যাকেজ।' },
+        details: { en: 'Includes the created test.', bn: 'তৈরি করা পরীক্ষাটি অন্তর্ভুক্ত।' },
+        image: { url: '/images/test.svg', publicId: '' }, tests: [testId], price: 100, discountPrice: null,
+        status: 'published', displayOrder: 1,
+      }],
+      doctorHeroSlides: [{
+        doctor: doctorId,
+        description: { en: 'Cardiology appointments and profile information.', bn: 'হৃদ্‌রোগ বিভাগের অ্যাপয়েন্টমেন্ট ও প্রোফাইল তথ্য।' },
+        enabled: true,
+        displayOrder: 0,
+      }],
+      navigation: [{
+        label: { en: 'Doctors', bn: 'চিকিৎসক' },
+        href: '/doctors',
+        enabled: true,
+        displayOrder: 0,
+      }],
+    })
+    .expect(200);
+
+  assert.equal(updated.body.data.hero.title.en, 'Welcome to PrimeCare');
+  assert.equal(updated.body.data.hero.secondaryCtaLabel.en, 'Explore tests');
+  assert.equal(updated.body.data.about.overview.en, 'Diagnostic testing and patient guidance.');
+  assert.equal(updated.body.data.healthPackages[0].tests[0].id, testId);
+  assert.equal(updated.body.data.doctorHeroSlides[0].doctor.id, doctorId);
+  assert.equal(updated.body.data.doctorHeroSlides[0].description.en, 'Cardiology appointments and profile information.');
+  assert.equal(updated.body.data.navigation[0].href, '/doctors');
+  assert.equal(updated.body.data.navigation[0].label.bn, 'চিকিৎসক');
+  const publicHomepage = await request(app).get('/api/v1/homepage').expect(200);
+  assert.equal(publicHomepage.body.data.healthPackages[0].name.en, 'API Test Package');
+  assert.equal(publicHomepage.body.data.healthPackages[0].tests[0].id, testId);
+  assert.equal(publicHomepage.body.data.doctorHeroSlides.length, 1);
+  assert.equal(publicHomepage.body.data.navigation[0].href, '/doctors');
+  await request(app)
+    .patch('/api/v1/admin/homepage')
+    .set(superAdminAuth())
+    .send({ navigation: [{ label: { en: 'External' }, href: 'https://example.test', enabled: true }] })
+    .expect(400);
+  await request(app)
+    .patch('/api/v1/admin/homepage')
+    .set(superAdminAuth())
+    .send({ doctorHeroSlides: [{ doctor: doctorId, enabled: false, displayOrder: 0 }] })
+    .expect(200);
+  const disabledHero = await request(app).get('/api/v1/homepage').expect(200);
+  assert.equal(disabledHero.body.data.doctorHeroSlides.length, 0);
+  await request(app)
+    .patch('/api/v1/admin/homepage')
+    .set(superAdminAuth())
+    .send({ healthPackages: [{
+      slug: 'invalid-reference-package', name: { en: 'Invalid package' },
+      image: { url: '/images/test.svg', publicId: '' }, tests: ['000000000000000000000000'],
+      price: 100, status: 'published',
+    }] })
+    .expect(400);
+});
+
+test('image upload returns 503 when Cloudinary is not configured', async () => {
+  const response = await request(app)
+    .post('/api/v1/admin/uploads/image')
+    .set(superAdminAuth())
+    .field('folder', 'gallery')
+    .attach('image', Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/nXcAAAAASUVORK5CYII=', 'base64'), {
+      filename: 'test.png',
+      contentType: 'image/png',
+    })
+    .expect(503);
+
+  assert.match(response.body.message, /not configured/i);
+});
+
+test('user management and custom role permissions', async () => {
+  const role = await request(app)
+    .post('/api/v1/admin/roles')
+    .set(superAdminAuth())
+    .send({
+      name: 'content_editor',
+      label: 'Content Editor',
+      permissions: ['doctors.view'],
+    })
+    .expect(201);
+  assert.equal(role.body.data.name, 'content_editor');
+
+  const created = await request(app)
+    .post('/api/v1/admin/users')
+    .set(superAdminAuth())
+    .send({
+      name: 'Content Editor',
+      email: 'editor@example.com',
+      password: 'EditorPass123!',
+      role: 'content_editor',
+    })
+    .expect(201);
+  contentUserId = created.body.data.id;
+  assert.equal(created.body.data.role, 'content_editor');
+
+  const signIn = await request(app)
+    .post('/api/auth/sign-in/email')
+    .send({ email: 'editor@example.com', password: 'EditorPass123!' })
+    .expect(200);
+  contentUserToken = signIn.body.token || signIn.headers['set-auth-token'];
+  assert.ok(contentUserToken);
+
+  const editorAuth = { Authorization: `Bearer ${contentUserToken}` };
+
+  await request(app).get('/api/v1/admin/doctors').set(editorAuth).expect(200);
+
+  await request(app)
+    .post('/api/v1/admin/roles')
+    .set(superAdminAuth())
+    .send({
+      name: 'account_manager',
+      label: 'Account Manager',
+      permissions: ['roles.update', 'users.update'],
+    })
+    .expect(201);
+  await request(app)
+    .post('/api/v1/admin/users')
+    .set(superAdminAuth())
+    .send({
+      name: 'Account Manager',
+      email: 'account-manager@example.com',
+      password: 'ManagerPass123!',
+      role: 'account_manager',
+    })
+    .expect(201);
+  const managerSignIn = await request(app)
+    .post('/api/auth/sign-in/email')
+    .send({ email: 'account-manager@example.com', password: 'ManagerPass123!' })
+    .expect(200);
+  const managerToken = managerSignIn.body.token || managerSignIn.headers['set-auth-token'];
+  const managerAuth = { Authorization: `Bearer ${managerToken}` };
+
+  const roleEscalation = await request(app)
+    .put('/api/v1/admin/roles/account_manager/permissions')
+    .set(managerAuth)
+    .send({ permissions: ['roles.update', 'users.update', 'settings.update'] });
+  assert.equal(roleEscalation.status, 403, JSON.stringify(roleEscalation.body));
+  await request(app)
+    .patch(`/api/v1/admin/users/${contentUserId}/role`)
+    .set(managerAuth)
+    .send({ role: 'super_admin' })
+    .expect(403);
+
+  const forbidden = await request(app)
+    .post('/api/v1/admin/doctors')
+    .set(editorAuth)
+    .send({ name: { en: 'Dr. Not Allowed' } })
+    .expect(403);
+  assert.equal(forbidden.body.success, false);
+
+  await request(app)
+    .patch(`/api/v1/admin/users/${contentUserId}/suspend`)
+    .set(superAdminAuth())
+    .send({ reason: 'Testing suspension' })
+    .expect(200);
+
+  const suspended = await request(app)
+    .get('/api/v1/admin/me')
+    .set(editorAuth);
+  assert.ok([401, 403].includes(suspended.status));
+
+  await request(app)
+    .patch(`/api/v1/admin/users/${contentUserId}/activate`)
+    .set(superAdminAuth())
+    .expect(200);
+});
+
+test('Better Auth admin endpoints are protected by the permission gate', async () => {
+  await request(app)
+    .get('/api/auth/admin/list-users')
+    .set(superAdminAuth())
+    .expect(200);
+
+  const signIn = await request(app)
+    .post('/api/auth/sign-in/email')
+    .send({ email: 'editor@example.com', password: 'EditorPass123!' })
+    .expect(200);
+  const editorToken = signIn.body.token || signIn.headers['set-auth-token'];
+  assert.ok(editorToken);
+
+  await request(app)
+    .get('/api/auth/admin/list-users')
+    .set({ Authorization: `Bearer ${editorToken}` })
+    .expect(403);
+
+  await request(app)
+    .post('/api/auth/admin/remove-user')
+    .set(superAdminAuth())
+    .send({ userId: 'anything' })
+    .expect(403);
+});
+
+test('a separate user session can sign out', async () => {
+  const created = await request(app)
+    .post('/api/v1/admin/users')
+    .set(superAdminAuth())
+    .send({
+      name: 'Temp User',
+      email: 'temp@example.com',
+      password: 'TempPass123!',
+      role: 'admin',
+    })
+    .expect(201);
+  assert.ok(created.body.data.id);
+
+  const signIn = await request(app)
+    .post('/api/auth/sign-in/email')
+    .send({ email: 'temp@example.com', password: 'TempPass123!' })
+    .expect(200);
+  suspendedToken = signIn.body.token || signIn.headers['set-auth-token'];
+  assert.ok(suspendedToken);
+
+  await request(app)
+    .get('/api/v1/admin/me')
+    .set({ Authorization: `Bearer ${suspendedToken}` })
+    .expect(200);
+
+  await request(app)
+    .post('/api/v1/admin/logout')
+    .set({ Authorization: `Bearer ${suspendedToken}` })
+    .expect(200);
+
+  await request(app)
+    .get('/api/v1/admin/me')
+    .set({ Authorization: `Bearer ${suspendedToken}` })
+    .expect(401);
+});
+
+test('activity logs record admin actions', async () => {
+  const response = await request(app)
+    .get('/api/v1/admin/activity-logs')
+    .set(superAdminAuth())
+    .expect(200);
+
+  assert.equal(response.body.success, true);
+  assert.ok(response.body.pagination.total > 0);
+
+  const filtered = await request(app)
+    .get(`/api/v1/admin/activity-logs?actorId=${superAdminId}&from=2020-01-01&to=2100-01-01`)
+    .set(superAdminAuth())
+    .expect(200);
+  assert.ok(filtered.body.data.length > 0);
+  assert.ok(filtered.body.data.every((log) => log.actorId === superAdminId));
+});
+
+test('unknown routes return a consistent 404', async () => {
+  const response = await request(app).get('/api/v1/does-not-exist').expect(404);
+  assert.equal(response.body.success, false);
+  assert.match(response.body.message, /not found/i);
+});

@@ -1,0 +1,3720 @@
+{
+  "schemaNote": "Model-shaped local content source. departmentSlug and categorySlug are relationship keys resolved by the existing database seeder to MongoDB ObjectIds. Contact channels are blank pending owner verification. Better Auth user credentials are intentionally excluded.",
+  "departments": [
+    {
+      "slug": "cardiology",
+      "name": {
+        "en": "Cardiology",
+        "bn": "কার্ডিওলজি"
+      },
+      "description": {
+        "en": "Heart health consultations and review of cardiac diagnostic findings.",
+        "bn": "হৃদ্‌স্বাস্থ্য পরামর্শ ও হৃদ্‌রোগসংক্রান্ত পরীক্ষার ফল পর্যালোচনা।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-02.jpg",
+        "publicId": ""
+      },
+      "icon": "heart-pulse",
+      "status": "active",
+      "displayOrder": 1
+    },
+    {
+      "slug": "medicine",
+      "name": {
+        "en": "Medicine",
+        "bn": "মেডিসিন"
+      },
+      "description": {
+        "en": "General adult medicine consultations and coordinated diagnostic review.",
+        "bn": "প্রাপ্তবয়স্কদের সাধারণ চিকিৎসা পরামর্শ ও সমন্বিত ডায়াগনস্টিক ফল পর্যালোচনা।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-06.jpg",
+        "publicId": ""
+      },
+      "icon": "stethoscope",
+      "status": "active",
+      "displayOrder": 2
+    },
+    {
+      "slug": "gynecology",
+      "name": {
+        "en": "Gynecology & Obstetrics",
+        "bn": "স্ত্রীরোগ ও প্রসূতিবিদ্যা"
+      },
+      "description": {
+        "en": "Women’s reproductive health and obstetric consultation information.",
+        "bn": "নারীর প্রজননস্বাস্থ্য ও প্রসূতিসেবা বিষয়ক পরামর্শ।"
+      },
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "icon": "venus",
+      "status": "active",
+      "displayOrder": 3
+    },
+    {
+      "slug": "pediatrics",
+      "name": {
+        "en": "Pediatrics",
+        "bn": "শিশুরোগ"
+      },
+      "description": {
+        "en": "Consultation information for infants, children and adolescent health.",
+        "bn": "শিশু, কিশোর ও নবজাতকের স্বাস্থ্য পরামর্শের তথ্য।"
+      },
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "icon": "baby",
+      "status": "active",
+      "displayOrder": 4
+    },
+    {
+      "slug": "orthopedics",
+      "name": {
+        "en": "Orthopedics",
+        "bn": "অর্থোপেডিকস"
+      },
+      "description": {
+        "en": "Assessment and care information for bones, joints and movement concerns.",
+        "bn": "হাড়, জয়েন্ট ও চলাচলজনিত সমস্যার মূল্যায়ন ও সেবার তথ্য।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-08.jpg",
+        "publicId": ""
+      },
+      "icon": "bone",
+      "status": "active",
+      "displayOrder": 5
+    },
+    {
+      "slug": "neurology",
+      "name": {
+        "en": "Neurology",
+        "bn": "নিউরোলজি"
+      },
+      "description": {
+        "en": "Consultation information for nervous system and neurological concerns.",
+        "bn": "স্নায়ুতন্ত্র ও স্নায়ুরোগসংক্রান্ত পরামর্শের তথ্য।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-11.jpg",
+        "publicId": ""
+      },
+      "icon": "brain",
+      "status": "active",
+      "displayOrder": 6
+    },
+    {
+      "slug": "dermatology",
+      "name": {
+        "en": "Dermatology",
+        "bn": "চর্মরোগ"
+      },
+      "description": {
+        "en": "Consultation information for skin, hair and nail concerns.",
+        "bn": "ত্বক, চুল ও নখের সমস্যা নিয়ে পরামর্শের তথ্য।"
+      },
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "icon": "fingerprint",
+      "status": "active",
+      "displayOrder": 7
+    },
+    {
+      "slug": "ent",
+      "name": {
+        "en": "ENT",
+        "bn": "নাক কান গলা"
+      },
+      "description": {
+        "en": "Ear, nose and throat consultation information, including hearing and sinus concerns.",
+        "bn": "কান, নাক ও গলার পরামর্শসহ শ্রবণ ও সাইনাসসংক্রান্ত তথ্য।"
+      },
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "icon": "ear",
+      "status": "inactive",
+      "displayOrder": 8
+    }
+  ],
+  "testCategories": [
+    {
+      "slug": "pathology",
+      "name": {
+        "en": "Pathology & Laboratory",
+        "bn": "প্যাথলজি ও ল্যাবরেটরি"
+      },
+      "description": {
+        "en": "Blood, urine and other laboratory investigations with specimen and preparation details.",
+        "bn": "রক্ত, প্রস্রাব ও অন্যান্য পরীক্ষার নমুনা ও প্রস্তুতির তথ্য।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-01.jpg",
+        "publicId": ""
+      },
+      "icon": "flask-conical",
+      "status": "active",
+      "displayOrder": 1,
+      "departmentSlug": "medicine"
+    },
+    {
+      "slug": "imaging",
+      "name": {
+        "en": "Imaging",
+        "bn": "ইমেজিং"
+      },
+      "description": {
+        "en": "Radiology and ultrasound examinations with visit and reporting details.",
+        "bn": "রেডিওলজি ও আল্ট্রাসাউন্ড পরীক্ষার ভিজিট ও রিপোর্টের তথ্য।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-02.jpg",
+        "publicId": ""
+      },
+      "icon": "flask-conical",
+      "status": "active",
+      "displayOrder": 2,
+      "departmentSlug": "medicine"
+    },
+    {
+      "slug": "cardiac-tests",
+      "name": {
+        "en": "Cardiac Tests",
+        "bn": "হৃদ্‌যন্ত্র পরীক্ষা"
+      },
+      "description": {
+        "en": "Heart rhythm and cardiac imaging tests for clinician-directed evaluation.",
+        "bn": "চিকিৎসকের পরামর্শে হৃদ্‌স্পন্দন ও হৃদ্‌যন্ত্রের ইমেজিং পরীক্ষা।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-03.jpg",
+        "publicId": ""
+      },
+      "icon": "flask-conical",
+      "status": "active",
+      "displayOrder": 3,
+      "departmentSlug": "cardiology"
+    },
+    {
+      "slug": "hormone",
+      "name": {
+        "en": "Hormone Tests",
+        "bn": "হরমোন পরীক্ষা"
+      },
+      "description": {
+        "en": "Laboratory measurements of hormones used in clinician-directed assessment.",
+        "bn": "চিকিৎসকের পরামর্শে হরমোনের পরীক্ষাগারভিত্তিক পরিমাপ।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-04.jpg",
+        "publicId": ""
+      },
+      "icon": "flask-conical",
+      "status": "active",
+      "displayOrder": 4,
+      "departmentSlug": "gynecology"
+    },
+    {
+      "slug": "microbiology",
+      "name": {
+        "en": "Microbiology",
+        "bn": "মাইক্রোবায়োলজি"
+      },
+      "description": {
+        "en": "Culture-based investigations that look for microorganisms in collected samples.",
+        "bn": "সংগৃহীত নমুনায় অণুজীব শনাক্তে কালচারভিত্তিক পরীক্ষা।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-05.jpg",
+        "publicId": ""
+      },
+      "icon": "flask-conical",
+      "status": "active",
+      "displayOrder": 5,
+      "departmentSlug": "medicine"
+    },
+    {
+      "slug": "womens-health",
+      "name": {
+        "en": "Women’s Health",
+        "bn": "নারীস্বাস্থ্য"
+      },
+      "description": {
+        "en": "Diagnostic services related to reproductive and cervical health.",
+        "bn": "প্রজনন ও জরায়ুমুখের স্বাস্থ্যের সঙ্গে সম্পর্কিত ডায়াগনস্টিক সেবা।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-06.jpg",
+        "publicId": ""
+      },
+      "icon": "flask-conical",
+      "status": "active",
+      "displayOrder": 6,
+      "departmentSlug": "gynecology"
+    },
+    {
+      "slug": "preventive",
+      "name": {
+        "en": "Preventive Health",
+        "bn": "প্রতিরোধমূলক স্বাস্থ্য"
+      },
+      "description": {
+        "en": "Screening and routine assessment options with clinician guidance.",
+        "bn": "চিকিৎসকের পরামর্শে স্ক্রিনিং ও নিয়মিত স্বাস্থ্য মূল্যায়নের বিকল্প।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-07.jpg",
+        "publicId": ""
+      },
+      "icon": "flask-conical",
+      "status": "active",
+      "displayOrder": 7,
+      "departmentSlug": "medicine"
+    },
+    {
+      "slug": "neurology-tests",
+      "name": {
+        "en": "Neurology Tests",
+        "bn": "নিউরোলজি পরীক্ষা"
+      },
+      "description": {
+        "en": "Diagnostic investigations that may support neurological assessment.",
+        "bn": "স্নায়বিক স্বাস্থ্য মূল্যায়নে সহায়ক ডায়াগনস্টিক পরীক্ষা।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-08.jpg",
+        "publicId": ""
+      },
+      "icon": "flask-conical",
+      "status": "active",
+      "displayOrder": 8,
+      "departmentSlug": "neurology"
+    }
+  ],
+  "doctors": [
+    {
+      "slug": "dr-samira-hossain",
+      "name": {
+        "en": "Dr. Samira Hossain",
+        "bn": "ডা. সামিরা হোসেন"
+      },
+      "departmentSlug": "cardiology",
+      "designation": {
+        "en": "Consultant Cardiologist",
+        "bn": "কনসালট্যান্ট হৃদ্‌রোগ বিশেষজ্ঞ"
+      },
+      "qualification": {
+        "en": "MBBS, MD (Cardiology)",
+        "bn": "এমবিবিএস, এমডি (কার্ডিওলজি)"
+      },
+      "specialization": {
+        "en": "Heart failure and preventive cardiology",
+        "bn": "হার্ট ফেইলিউর ও প্রতিরোধমূলক হৃদ্‌রোগ চিকিৎসা"
+      },
+      "biography": {
+        "en": "12 years of clinical experience focused on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "12 বছরের চিকিৎসা অভিজ্ঞতায় সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 12,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-01.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": true,
+      "status": "published",
+      "displayOrder": 1,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Samira Hossain | PrimeCare Health Solutions",
+          "bn": "ডা. সামিরা হোসেন | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant Cardiologist profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট হৃদ্‌রোগ বিশেষজ্ঞ প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "heart failure and preventive cardiology",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-01.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-farhan-ahmed",
+      "name": {
+        "en": "Dr. Farhan Ahmed",
+        "bn": "ডা. ফারহান আহমেদ"
+      },
+      "departmentSlug": "medicine",
+      "designation": {
+        "en": "Senior Consultant, Medicine",
+        "bn": "সিনিয়র কনসালট্যান্ট, মেডিসিন"
+      },
+      "qualification": {
+        "en": "MBBS, FCPS (Medicine)",
+        "bn": "এমবিবিএস, এফসিপিএস (মেডিসিন)"
+      },
+      "specialization": {
+        "en": "Adult medicine and diabetes care",
+        "bn": "প্রাপ্তবয়স্কদের মেডিসিন ও ডায়াবেটিস সেবা"
+      },
+      "biography": {
+        "en": "15 years of clinical experience focused on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "15 বছরের চিকিৎসা অভিজ্ঞতায় সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 15,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-02.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": true,
+      "status": "published",
+      "displayOrder": 2,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Farhan Ahmed | PrimeCare Health Solutions",
+          "bn": "ডা. ফারহান আহমেদ | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Senior Consultant, Medicine profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে সিনিয়র কনসালট্যান্ট, মেডিসিন প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "adult medicine and diabetes care",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-02.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-nusrat-jahan",
+      "name": {
+        "en": "Dr. Nusrat Jahan",
+        "bn": "ডা. নুসরাত জাহান"
+      },
+      "departmentSlug": "gynecology",
+      "designation": {
+        "en": "Consultant, Gynecology & Obstetrics",
+        "bn": "কনসালট্যান্ট, স্ত্রীরোগ ও প্রসূতিবিদ্যা"
+      },
+      "qualification": {
+        "en": "MBBS, DGO, FCPS (OBGYN)",
+        "bn": "এমবিবিএস, ডিজিও, এফসিপিএস (স্ত্রীরোগ ও প্রসূতিবিদ্যা)"
+      },
+      "specialization": {
+        "en": "Maternal health and gynecology",
+        "bn": "মাতৃস্বাস্থ্য ও স্ত্রীরোগ চিকিৎসা"
+      },
+      "biography": {
+        "en": "10 years of clinical experience focused on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "10 বছরের চিকিৎসা অভিজ্ঞতায় সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 10,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-05.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": true,
+      "status": "published",
+      "displayOrder": 3,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Nusrat Jahan | PrimeCare Health Solutions",
+          "bn": "ডা. নুসরাত জাহান | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant, Gynecology & Obstetrics profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট, স্ত্রীরোগ ও প্রসূতিবিদ্যা প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "maternal health and gynecology",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-05.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-rahim-uddin",
+      "name": {
+        "en": "Dr. Rahim Uddin",
+        "bn": "ডা. রহিম উদ্দিন"
+      },
+      "departmentSlug": "pediatrics",
+      "designation": {
+        "en": "Consultant Pediatrician",
+        "bn": "কনসালট্যান্ট শিশুরোগ বিশেষজ্ঞ"
+      },
+      "qualification": {
+        "en": "MBBS, DCH, FCPS (Pediatrics)",
+        "bn": "এমবিবিএস, ডিসিএইচ, এফসিপিএস (শিশুরোগ)"
+      },
+      "specialization": {
+        "en": "Child health and newborn care",
+        "bn": "শিশুস্বাস্থ্য ও নবজাতক পরিচর্যা"
+      },
+      "biography": {
+        "en": "9 years of clinical experience focused on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "9 বছরের চিকিৎসা অভিজ্ঞতায় সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 9,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-04.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": true,
+      "status": "published",
+      "displayOrder": 4,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Rahim Uddin | PrimeCare Health Solutions",
+          "bn": "ডা. রহিম উদ্দিন | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant Pediatrician profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট শিশুরোগ বিশেষজ্ঞ প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "child health and newborn care",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-04.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-tanvir-kabir",
+      "name": {
+        "en": "Dr. Tanvir Kabir",
+        "bn": "ডা. তানভীর কবির"
+      },
+      "departmentSlug": "orthopedics",
+      "designation": {
+        "en": "Consultant Orthopedic Surgeon",
+        "bn": "কনসালট্যান্ট অর্থোপেডিক সার্জন"
+      },
+      "qualification": {
+        "en": "MBBS, MS (Orthopedics)",
+        "bn": "এমবিবিএস, এমএস (অর্থোপেডিকস)"
+      },
+      "specialization": {
+        "en": "Joint, fracture and sports injury care",
+        "bn": "অস্থিসন্ধি, হাড় ভাঙা ও ক্রীড়াজনিত আঘাতের চিকিৎসা"
+      },
+      "biography": {
+        "en": "11 years of clinical experience focused on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "11 বছরের চিকিৎসা অভিজ্ঞতায় সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 11,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-03.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": true,
+      "status": "published",
+      "displayOrder": 5,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Tanvir Kabir | PrimeCare Health Solutions",
+          "bn": "ডা. তানভীর কবির | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant Orthopedic Surgeon profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট অর্থোপেডিক সার্জন প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "joint, fracture and sports injury care",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-03.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-sadia-karim",
+      "name": {
+        "en": "Dr. Sadia Karim",
+        "bn": "ডা. সাদিয়া করিম"
+      },
+      "departmentSlug": "neurology",
+      "designation": {
+        "en": "Consultant Neurologist",
+        "bn": "কনসালট্যান্ট নিউরোলজিস্ট"
+      },
+      "qualification": {
+        "en": "MBBS, FCPS (Neurology)",
+        "bn": "এমবিবিএস, এফসিপিএস (নিউরোলজি)"
+      },
+      "specialization": {
+        "en": "Headache and nerve disorders",
+        "bn": "মাথাব্যথা ও স্নায়ুরোগ"
+      },
+      "biography": {
+        "en": "8 years of clinical experience focused on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "8 বছরের চিকিৎসা অভিজ্ঞতায় সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 8,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-09.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": true,
+      "status": "published",
+      "displayOrder": 6,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Sadia Karim | PrimeCare Health Solutions",
+          "bn": "ডা. সাদিয়া করিম | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant Neurologist profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট নিউরোলজিস্ট প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "headache and nerve disorders",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-09.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-mahin-islam",
+      "name": {
+        "en": "Dr. Mahin Islam",
+        "bn": "ডা. মাহিন ইসলাম"
+      },
+      "departmentSlug": "dermatology",
+      "designation": {
+        "en": "Consultant Dermatologist",
+        "bn": "কনসালট্যান্ট চর্মরোগ বিশেষজ্ঞ"
+      },
+      "qualification": {
+        "en": "MBBS, DDV",
+        "bn": "এমবিবিএস, ডিডিভি"
+      },
+      "specialization": {
+        "en": "Skin, hair and allergy care",
+        "bn": "ত্বক, চুল ও অ্যালার্জি সেবা"
+      },
+      "biography": {
+        "en": "7 years of clinical experience focused on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "7 বছরের চিকিৎসা অভিজ্ঞতায় সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 7,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-07.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 7,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Mahin Islam | PrimeCare Health Solutions",
+          "bn": "ডা. মাহিন ইসলাম | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant Dermatologist profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট চর্মরোগ বিশেষজ্ঞ প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "skin, hair and allergy care",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-07.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-omar-siddique",
+      "name": {
+        "en": "Dr. Omar Siddique",
+        "bn": "ডা. ওমর সিদ্দিকী"
+      },
+      "departmentSlug": "ent",
+      "designation": {
+        "en": "Consultant ENT Surgeon",
+        "bn": "কনসালট্যান্ট নাক-কান-গলা সার্জন"
+      },
+      "qualification": {
+        "en": "MBBS, DLO, FCPS (ENT)",
+        "bn": "এমবিবিএস, ডিএলও, এফসিপিএস (নাক-কান-গলা)"
+      },
+      "specialization": {
+        "en": "Sinus and hearing care",
+        "bn": "সাইনাস ও শ্রবণ সেবা"
+      },
+      "biography": {
+        "en": "13 years of clinical experience focused on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "13 বছরের চিকিৎসা অভিজ্ঞতায় সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 13,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-08.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 8,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Omar Siddique | PrimeCare Health Solutions",
+          "bn": "ডা. ওমর সিদ্দিকী | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant ENT Surgeon profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট নাক-কান-গলা সার্জন প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "sinus and hearing care",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-08.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-maliha-akter",
+      "name": {
+        "en": "Dr. Maliha Akter",
+        "bn": "ডা. মালিহা আক্তার"
+      },
+      "departmentSlug": "medicine",
+      "designation": {
+        "en": "Consultant, Internal Medicine",
+        "bn": "কনসালট্যান্ট, ইন্টারনাল মেডিসিন"
+      },
+      "qualification": {
+        "en": "MBBS, MRCP (UK)",
+        "bn": "এমবিবিএস, এমআরসিপি (যুক্তরাজ্য)"
+      },
+      "specialization": {
+        "en": "Preventive care and hypertension",
+        "bn": "প্রতিরোধমূলক সেবা ও উচ্চ রক্তচাপ"
+      },
+      "biography": {
+        "en": "6 years of clinical experience focused on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "6 বছরের চিকিৎসা অভিজ্ঞতায় সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 6,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-10.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 9,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Maliha Akter | PrimeCare Health Solutions",
+          "bn": "ডা. মালিহা আক্তার | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant, Internal Medicine profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট, ইন্টারনাল মেডিসিন প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "preventive care and hypertension",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-10.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-ayon-chowdhury",
+      "name": {
+        "en": "Dr. Ayon Chowdhury",
+        "bn": "ডা. অয়ন চৌধুরী"
+      },
+      "departmentSlug": "cardiology",
+      "designation": {
+        "en": "Associate Consultant, Cardiology",
+        "bn": "সহযোগী কনসালট্যান্ট, হৃদ্‌রোগ"
+      },
+      "qualification": {
+        "en": "MBBS, D-CARD",
+        "bn": "এমবিবিএস, ডি-কার্ড"
+      },
+      "specialization": {
+        "en": "ECG and cardiovascular risk review",
+        "bn": "ইসিজি ও হৃদ্‌রোগের ঝুঁকি মূল্যায়ন"
+      },
+      "biography": {
+        "en": "5 years of clinical experience focused on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "5 বছরের চিকিৎসা অভিজ্ঞতায় সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 5,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-06.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 10,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Ayon Chowdhury | PrimeCare Health Solutions",
+          "bn": "ডা. অয়ন চৌধুরী | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Associate Consultant, Cardiology profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে সহযোগী কনসালট্যান্ট, হৃদ্‌রোগ প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "ecg and cardiovascular risk review",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-06.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-farzana-islam",
+      "name": {
+        "en": "Dr. Farzana Islam",
+        "bn": "ডা. ফারজানা ইসলাম"
+      },
+      "departmentSlug": "gynecology",
+      "designation": {
+        "en": "Consultant, Gynecology & Obstetrics",
+        "bn": "কনসালট্যান্ট, স্ত্রীরোগ ও প্রসূতিবিদ্যা"
+      },
+      "qualification": {
+        "en": "MBBS, DGO",
+        "bn": "এমবিবিএস, ডিজিও"
+      },
+      "specialization": {
+        "en": "Women’s health and obstetric care",
+        "bn": "নারীস্বাস্থ্য ও প্রসূতিসেবা"
+      },
+      "biography": {
+        "en": "Focused on women’s health and obstetric care, with an emphasis on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "নারীস্বাস্থ্য ও প্রসূতিসেবা ক্ষেত্রে সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 8,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-17.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 11,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Farzana Islam | PrimeCare Health Solutions",
+          "bn": "ডা. ফারজানা ইসলাম | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant, Gynecology & Obstetrics profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট, স্ত্রীরোগ ও প্রসূতিবিদ্যা প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "women’s health and obstetric care",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-17.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-saif-mahmud",
+      "name": {
+        "en": "Dr. Saif Mahmud",
+        "bn": "ডা. সাইফ মাহমুদ"
+      },
+      "departmentSlug": "pediatrics",
+      "designation": {
+        "en": "Consultant Pediatrician",
+        "bn": "কনসালট্যান্ট শিশুরোগ বিশেষজ্ঞ"
+      },
+      "qualification": {
+        "en": "MBBS, DCH",
+        "bn": "এমবিবিএস, ডিসিএইচ"
+      },
+      "specialization": {
+        "en": "Child health and preventive pediatrics",
+        "bn": "শিশুস্বাস্থ্য ও প্রতিরোধমূলক শিশুচিকিৎসা"
+      },
+      "biography": {
+        "en": "Focused on child health and preventive pediatrics, with an emphasis on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "শিশুস্বাস্থ্য ও প্রতিরোধমূলক শিশুচিকিৎসা ক্ষেত্রে সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 9,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-11.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 12,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Saif Mahmud | PrimeCare Health Solutions",
+          "bn": "ডা. সাইফ মাহমুদ | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant Pediatrician profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট শিশুরোগ বিশেষজ্ঞ প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "child health and preventive pediatrics",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-11.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-imran-hossain",
+      "name": {
+        "en": "Dr. Imran Hossain",
+        "bn": "ডা. ইমরান হোসেন"
+      },
+      "departmentSlug": "orthopedics",
+      "designation": {
+        "en": "Consultant Orthopedic Surgeon",
+        "bn": "কনসালট্যান্ট অর্থোপেডিক সার্জন"
+      },
+      "qualification": {
+        "en": "MBBS, MS (Orthopedics)",
+        "bn": "এমবিবিএস, এমএস (অর্থোপেডিকস)"
+      },
+      "specialization": {
+        "en": "Joint and musculoskeletal care",
+        "bn": "জয়েন্ট ও পেশি-হাড়ের সেবা"
+      },
+      "biography": {
+        "en": "Focused on joint and musculoskeletal care, with an emphasis on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "জয়েন্ট ও পেশি-হাড়ের সেবা ক্ষেত্রে সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 10,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-13.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 13,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Imran Hossain | PrimeCare Health Solutions",
+          "bn": "ডা. ইমরান হোসেন | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant Orthopedic Surgeon profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট অর্থোপেডিক সার্জন প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "joint and musculoskeletal care",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-13.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-rezaul-karim",
+      "name": {
+        "en": "Dr. Rezaul Karim",
+        "bn": "ডা. রেজাউল করিম"
+      },
+      "departmentSlug": "neurology",
+      "designation": {
+        "en": "Consultant Neurologist",
+        "bn": "কনসালট্যান্ট নিউরোলজিস্ট"
+      },
+      "qualification": {
+        "en": "MBBS, MD (Neurology)",
+        "bn": "এমবিবিএস, এমডি (নিউরোলজি)"
+      },
+      "specialization": {
+        "en": "Headache and neurological care",
+        "bn": "মাথাব্যথা ও স্নায়ুরোগের সেবা"
+      },
+      "biography": {
+        "en": "Focused on headache and neurological care, with an emphasis on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "মাথাব্যথা ও স্নায়ুরোগের সেবা ক্ষেত্রে সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 11,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-14.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 14,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Rezaul Karim | PrimeCare Health Solutions",
+          "bn": "ডা. রেজাউল করিম | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant Neurologist profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট নিউরোলজিস্ট প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "headache and neurological care",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-14.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-afsana-nahar",
+      "name": {
+        "en": "Dr. Afsana Nahar",
+        "bn": "ডা. আফসানা নাহার"
+      },
+      "departmentSlug": "dermatology",
+      "designation": {
+        "en": "Consultant Dermatologist",
+        "bn": "কনসালট্যান্ট চর্মরোগ বিশেষজ্ঞ"
+      },
+      "qualification": {
+        "en": "MBBS, DDV",
+        "bn": "এমবিবিএস, ডিডিভি"
+      },
+      "specialization": {
+        "en": "Skin and hair health",
+        "bn": "ত্বক ও চুলের স্বাস্থ্য"
+      },
+      "biography": {
+        "en": "Focused on skin and hair health, with an emphasis on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "ত্বক ও চুলের স্বাস্থ্য ক্ষেত্রে সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 7,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-18.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 15,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Afsana Nahar | PrimeCare Health Solutions",
+          "bn": "ডা. আফসানা নাহার | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant Dermatologist profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট চর্মরোগ বিশেষজ্ঞ প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "skin and hair health",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-18.jpg",
+          "publicId": ""
+        }
+      }
+    },
+    {
+      "slug": "dr-zubair-hasan",
+      "name": {
+        "en": "Dr. Zubair Hasan",
+        "bn": "ডা. জুবায়ের হাসান"
+      },
+      "departmentSlug": "ent",
+      "designation": {
+        "en": "Consultant ENT Surgeon",
+        "bn": "কনসালট্যান্ট নাক-কান-গলা সার্জন"
+      },
+      "qualification": {
+        "en": "MBBS, DLO",
+        "bn": "এমবিবিএস, ডিএলও"
+      },
+      "specialization": {
+        "en": "Ear, nose and throat care",
+        "bn": "কান, নাক ও গলার সেবা"
+      },
+      "biography": {
+        "en": "Focused on ear, nose and throat care, with an emphasis on careful assessment, clear explanations and coordinated follow-up.",
+        "bn": "কান, নাক ও গলার সেবা ক্ষেত্রে সতর্ক মূল্যায়ন, স্পষ্ট ব্যাখ্যা ও সমন্বিত পরবর্তী সেবায় গুরুত্ব দেন।"
+      },
+      "experienceYears": 12,
+      "registrationNumber": "",
+      "registrationCouncil": "",
+      "image": {
+        "url": "/images/primecare/doctors/consultant-15.jpg",
+        "publicId": ""
+      },
+      "visitingSchedule": [],
+      "appointmentPhone": "",
+      "whatsapp": "",
+      "email": "",
+      "featured": false,
+      "status": "published",
+      "displayOrder": 16,
+      "seo": {
+        "metaTitle": {
+          "en": "Dr. Zubair Hasan | PrimeCare Health Solutions",
+          "bn": "ডা. জুবায়ের হাসান | প্রাইমকেয়ার হেলথ সলিউশনস"
+        },
+        "metaDescription": {
+          "en": "Consultant ENT Surgeon profile and appointment information at PrimeCare Health Solutions.",
+          "bn": "প্রাইমকেয়ার হেলথ সলিউশনসে কনসালট্যান্ট নাক-কান-গলা সার্জন প্রোফাইল ও অ্যাপয়েন্টমেন্টের তথ্য।"
+        },
+        "keywords": [
+          "ear, nose and throat care",
+          "doctor",
+          "Feni"
+        ],
+        "ogImage": {
+          "url": "/images/primecare/doctors/consultant-15.jpg",
+          "publicId": ""
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "slug": "cbc",
+      "code": "PC-001",
+      "name": {
+        "en": "Complete Blood Count (CBC)",
+        "bn": "সম্পূর্ণ রক্ত গণনা (সিবিসি)"
+      },
+      "categorySlug": "pathology",
+      "price": 450,
+      "discountPrice": 400,
+      "description": {
+        "en": "Counts red blood cells, white blood cells and platelets to support a clinician’s assessment.",
+        "bn": "চিকিৎসকের মূল্যায়নে সহায়তার জন্য লোহিত ও শ্বেত রক্তকণিকা এবং প্লেটলেট গণনা করা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Whole blood (EDTA)",
+      "reportingTime": "Same day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "complete blood count (cbc)",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-07.jpg",
+        "publicId": ""
+      },
+      "featured": true,
+      "status": "published",
+      "displayOrder": 1
+    },
+    {
+      "slug": "fasting-blood-sugar",
+      "code": "PC-002",
+      "name": {
+        "en": "Fasting Blood Sugar",
+        "bn": "খালি পেটে রক্তের শর্করা"
+      },
+      "categorySlug": "pathology",
+      "price": 180,
+      "discountPrice": null,
+      "description": {
+        "en": "Measures blood glucose under the fasting instructions provided by the ordering clinician.",
+        "bn": "পরীক্ষা নির্দেশনাকারী চিকিৎসকের উপবাস-সংক্রান্ত নির্দেশনা অনুযায়ী রক্তের গ্লুকোজ মাপা হয়।"
+      },
+      "preparation": {
+        "en": "Fast for 8 hours unless your clinician advises otherwise.",
+        "bn": "চিকিৎসকের ভিন্ন নির্দেশ না থাকলে 8 ঘণ্টা উপবাস করুন।"
+      },
+      "sampleType": "Fluoride plasma",
+      "reportingTime": "Same day",
+      "fastingRequired": true,
+      "fastingHours": 8,
+      "keywords": [
+        "fasting blood sugar",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-10.jpg",
+        "publicId": ""
+      },
+      "featured": true,
+      "status": "published",
+      "displayOrder": 2
+    },
+    {
+      "slug": "hba1c",
+      "code": "PC-003",
+      "name": {
+        "en": "HbA1c",
+        "bn": "এইচবিএ১সি"
+      },
+      "categorySlug": "pathology",
+      "price": 850,
+      "discountPrice": null,
+      "description": {
+        "en": "Estimates average blood glucose over roughly the previous two to three months; results are interpreted by a clinician.",
+        "bn": "গত প্রায় দুই থেকে তিন মাসের গড় রক্তের গ্লুকোজের ধারণা দেয়; ফল চিকিৎসক মূল্যায়ন করেন।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Whole blood (EDTA)",
+      "reportingTime": "Same day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "hba1c",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-05.jpg",
+        "publicId": ""
+      },
+      "featured": true,
+      "status": "published",
+      "displayOrder": 3
+    },
+    {
+      "slug": "lipid-profile",
+      "code": "PC-004",
+      "name": {
+        "en": "Lipid Profile",
+        "bn": "লিপিড প্রোফাইল"
+      },
+      "categorySlug": "pathology",
+      "price": 1100,
+      "discountPrice": 950,
+      "description": {
+        "en": "Measures cholesterol and triglycerides to inform a clinician’s cardiovascular risk review.",
+        "bn": "চিকিৎসকের হৃদ্‌রোগের ঝুঁকি মূল্যায়নে সহায়তার জন্য কোলেস্টেরল ও ট্রাইগ্লিসারাইড মাপা হয়।"
+      },
+      "preparation": {
+        "en": "Fast for 10 hours unless your clinician advises otherwise.",
+        "bn": "চিকিৎসকের ভিন্ন নির্দেশ না থাকলে 10 ঘণ্টা উপবাস করুন।"
+      },
+      "sampleType": "Serum",
+      "reportingTime": "Same day",
+      "fastingRequired": true,
+      "fastingHours": 10,
+      "keywords": [
+        "lipid profile",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-01.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 4
+    },
+    {
+      "slug": "tsh",
+      "code": "PC-005",
+      "name": {
+        "en": "Thyroid Function Test (TSH)",
+        "bn": "থাইরয়েড পরীক্ষা (টিএসএইচ)"
+      },
+      "categorySlug": "pathology",
+      "price": 700,
+      "discountPrice": null,
+      "description": {
+        "en": "Measures thyroid-stimulating hormone as part of a thyroid function assessment.",
+        "bn": "থাইরয়েডের কার্যকারিতা মূল্যায়নের অংশ হিসেবে থাইরয়েড-স্টিমুলেটিং হরমোন মাপা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Serum",
+      "reportingTime": "Next day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "thyroid function test (tsh)",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-10.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 5
+    },
+    {
+      "slug": "liver-function",
+      "code": "PC-006",
+      "name": {
+        "en": "Liver Function Test",
+        "bn": "লিভার ফাংশন পরীক্ষা"
+      },
+      "categorySlug": "pathology",
+      "price": 1200,
+      "discountPrice": null,
+      "description": {
+        "en": "A group of blood measurements used by clinicians to assess liver-related markers.",
+        "bn": "লিভার-সম্পর্কিত সূচক মূল্যায়নে চিকিৎসকেরা একাধিক রক্তের পরিমাপ বিবেচনা করেন।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Serum",
+      "reportingTime": "Next day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "liver function test",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-05.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 6
+    },
+    {
+      "slug": "kidney-function",
+      "code": "PC-007",
+      "name": {
+        "en": "Kidney Function Test",
+        "bn": "কিডনি ফাংশন পরীক্ষা"
+      },
+      "categorySlug": "pathology",
+      "price": 900,
+      "discountPrice": null,
+      "description": {
+        "en": "Measures selected blood markers that clinicians consider when reviewing kidney function.",
+        "bn": "কিডনির কার্যকারিতা পর্যালোচনায় চিকিৎসকের বিবেচ্য কিছু রক্তের সূচক মাপা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Serum",
+      "reportingTime": "Same day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "kidney function test",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-10.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 7
+    },
+    {
+      "slug": "urine-re",
+      "code": "PC-008",
+      "name": {
+        "en": "Urine R/E",
+        "bn": "প্রস্রাবের আর/ই"
+      },
+      "categorySlug": "pathology",
+      "price": 250,
+      "discountPrice": null,
+      "description": {
+        "en": "Reviews physical, chemical and microscopic findings in a urine sample.",
+        "bn": "প্রস্রাবের নমুনার ভৌত, রাসায়নিক ও অণুবীক্ষণিক বৈশিষ্ট্য পর্যালোচনা করা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Urine",
+      "reportingTime": "Same day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "urine r/e",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-01.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 8
+    },
+    {
+      "slug": "dengue-ns1",
+      "code": "PC-009",
+      "name": {
+        "en": "Dengue NS1 Antigen",
+        "bn": "ডেঙ্গু এনএস১ অ্যান্টিজেন"
+      },
+      "categorySlug": "pathology",
+      "price": 700,
+      "discountPrice": null,
+      "description": {
+        "en": "Checks a blood sample for dengue NS1 antigen; a clinician interprets the result with other findings.",
+        "bn": "রক্তের নমুনায় ডেঙ্গু NS1 অ্যান্টিজেন পরীক্ষা করা হয়; চিকিৎসক অন্যান্য তথ্যের সঙ্গে ফলটি মূল্যায়ন করেন।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Serum",
+      "reportingTime": "Same day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "dengue ns1 antigen",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-05.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 9
+    },
+    {
+      "slug": "ecg",
+      "code": "PC-010",
+      "name": {
+        "en": "ECG (12 Lead)",
+        "bn": "ইসিজি (১২ লিড)"
+      },
+      "categorySlug": "cardiac-tests",
+      "price": 500,
+      "discountPrice": null,
+      "description": {
+        "en": "Records the heart’s electrical activity through a 12-lead tracing for clinician review.",
+        "bn": "চিকিৎসকের পর্যালোচনার জন্য ১২-লিড ট্রেসিংয়ে হৃদ্‌যন্ত্রের বৈদ্যুতিক কার্যকলাপ রেকর্ড করা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Electrical tracing",
+      "reportingTime": "Within 30 minutes",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "ecg (12 lead)",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-02.jpg",
+        "publicId": ""
+      },
+      "featured": true,
+      "status": "published",
+      "displayOrder": 10
+    },
+    {
+      "slug": "chest-xray",
+      "code": "PC-011",
+      "name": {
+        "en": "Chest X-Ray (PA View)",
+        "bn": "বুকের এক্স-রে (পিএ ভিউ)"
+      },
+      "categorySlug": "imaging",
+      "price": 600,
+      "discountPrice": null,
+      "description": {
+        "en": "Creates radiographic images of the chest for review by a qualified healthcare professional.",
+        "bn": "যোগ্য স্বাস্থ্যসেবা পেশাজীবীর পর্যালোচনার জন্য বুকের রেডিওগ্রাফিক ছবি তৈরি করা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Digital radiograph",
+      "reportingTime": "Within 2 hours",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "chest x-ray (pa view)",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-08.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 11
+    },
+    {
+      "slug": "ultrasound-abdomen",
+      "code": "PC-012",
+      "name": {
+        "en": "Ultrasound Whole Abdomen",
+        "bn": "সম্পূর্ণ পেটের আল্ট্রাসনোগ্রাম"
+      },
+      "categorySlug": "imaging",
+      "price": 1500,
+      "discountPrice": 1300,
+      "description": {
+        "en": "Uses sound waves to create images of abdominal organs; scan views and preparation follow referral instructions.",
+        "bn": "শব্দতরঙ্গ ব্যবহার করে পেটের অঙ্গের ছবি তৈরি করা হয়; স্ক্যান ও প্রস্তুতি রেফারেলের নির্দেশনা অনুযায়ী হয়।"
+      },
+      "preparation": {
+        "en": "Fast for 0 hours unless your clinician advises otherwise.",
+        "bn": "চিকিৎসকের ভিন্ন নির্দেশ না থাকলে 0 ঘণ্টা উপবাস করুন।"
+      },
+      "sampleType": "Ultrasound imaging",
+      "reportingTime": "Same day",
+      "fastingRequired": true,
+      "fastingHours": 0,
+      "keywords": [
+        "ultrasound whole abdomen",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-04.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 12
+    },
+    {
+      "slug": "vitamin-d",
+      "code": "PC-013",
+      "name": {
+        "en": "Vitamin D (25-OH)",
+        "bn": "ভিটামিন ডি (২৫-ওএইচ)"
+      },
+      "categorySlug": "pathology",
+      "price": 1400,
+      "discountPrice": 1250,
+      "description": {
+        "en": "Measures 25-hydroxyvitamin D in blood for clinician-directed assessment.",
+        "bn": "চিকিৎসকের নির্দেশিত মূল্যায়নের জন্য রক্তে ২৫-হাইড্রক্সিভিটামিন ডি মাপা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Serum",
+      "reportingTime": "Next day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "vitamin d (25-oh)",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-01.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 13
+    },
+    {
+      "slug": "serum-electrolytes",
+      "code": "PC-014",
+      "name": {
+        "en": "Serum Electrolytes",
+        "bn": "সিরাম ইলেক্ট্রোলাইট"
+      },
+      "categorySlug": "pathology",
+      "price": 650,
+      "discountPrice": null,
+      "description": {
+        "en": "Measures key blood electrolytes, including sodium and potassium, for clinical review.",
+        "bn": "চিকিৎসকের পর্যালোচনার জন্য সোডিয়াম ও পটাশিয়ামসহ রক্তের গুরুত্বপূর্ণ ইলেক্ট্রোলাইট মাপা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Serum",
+      "reportingTime": "Same day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "serum electrolytes",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-10.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 14
+    },
+    {
+      "slug": "creatinine",
+      "code": "PC-015",
+      "name": {
+        "en": "Serum Creatinine",
+        "bn": "সিরাম ক্রিয়েটিনিন"
+      },
+      "categorySlug": "pathology",
+      "price": 350,
+      "discountPrice": null,
+      "description": {
+        "en": "Measures creatinine in blood, one of the markers clinicians use when reviewing kidney function.",
+        "bn": "রক্তে ক্রিয়েটিনিন মাপা হয়, যা কিডনির কার্যকারিতা পর্যালোচনায় চিকিৎসকের ব্যবহৃত একটি সূচক।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Serum",
+      "reportingTime": "Same day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "serum creatinine",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-05.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 15
+    },
+    {
+      "slug": "urine-culture",
+      "code": "PC-016",
+      "name": {
+        "en": "Urine Culture & Sensitivity",
+        "bn": "প্রস্রাব কালচার ও সংবেদনশীলতা"
+      },
+      "categorySlug": "microbiology",
+      "price": 900,
+      "discountPrice": null,
+      "description": {
+        "en": "Checks a urine sample for microbial growth; sensitivity findings may guide a clinician’s review.",
+        "bn": "প্রস্রাবের নমুনায় অণুজীবের বৃদ্ধি পরীক্ষা করা হয়; সংবেদনশীলতার ফল চিকিৎসকের পর্যালোচনায় সহায়তা করতে পারে।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Urine",
+      "reportingTime": "48–72 hours",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "urine culture & sensitivity",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-01.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 16
+    },
+    {
+      "slug": "crp",
+      "code": "PC-017",
+      "name": {
+        "en": "C-Reactive Protein (CRP)",
+        "bn": "সি-রিঅ্যাকটিভ প্রোটিন (সিআরপি)"
+      },
+      "categorySlug": "pathology",
+      "price": 550,
+      "discountPrice": null,
+      "description": {
+        "en": "Measures C-reactive protein, a nonspecific marker considered with symptoms and other clinical findings.",
+        "bn": "সি-রিঅ্যাকটিভ প্রোটিন মাপা হয়, যা উপসর্গ ও অন্যান্য ক্লিনিক্যাল তথ্যের সঙ্গে বিবেচিত হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Serum",
+      "reportingTime": "Same day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "c-reactive protein (crp)",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-05.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 17
+    },
+    {
+      "slug": "bilirubin",
+      "code": "PC-018",
+      "name": {
+        "en": "Serum Bilirubin",
+        "bn": "সিরাম বিলিরুবিন"
+      },
+      "categorySlug": "pathology",
+      "price": 400,
+      "discountPrice": null,
+      "description": {
+        "en": "Measures bilirubin in blood as one of the markers considered during liver-related assessment.",
+        "bn": "লিভার-সম্পর্কিত মূল্যায়নে বিবেচ্য সূচক হিসেবে রক্তে বিলিরুবিন মাপা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Serum",
+      "reportingTime": "Same day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "serum bilirubin",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-10.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 18
+    },
+    {
+      "slug": "prolactin",
+      "code": "PC-019",
+      "name": {
+        "en": "Serum Prolactin",
+        "bn": "সিরাম প্রোল্যাক্টিন"
+      },
+      "categorySlug": "hormone",
+      "price": 900,
+      "discountPrice": null,
+      "description": {
+        "en": "Measures prolactin, a hormone, for clinician-directed endocrine assessment.",
+        "bn": "চিকিৎসকের নির্দেশিত হরমোন-সংক্রান্ত মূল্যায়নের জন্য প্রোল্যাক্টিন মাপা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Serum",
+      "reportingTime": "Next day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "serum prolactin",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-05.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 19
+    },
+    {
+      "slug": "beta-hcg",
+      "code": "PC-020",
+      "name": {
+        "en": "Beta hCG",
+        "bn": "বিটা এইচসিজি"
+      },
+      "categorySlug": "womens-health",
+      "price": 850,
+      "discountPrice": null,
+      "description": {
+        "en": "Measures human chorionic gonadotropin (hCG) in blood; results are interpreted in clinical context.",
+        "bn": "রক্তে হিউম্যান কোরিওনিক গোনাডোট্রপিন (hCG) মাপা হয়; ক্লিনিক্যাল প্রেক্ষাপটে ফল মূল্যায়ন করা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Serum",
+      "reportingTime": "Same day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "beta hcg",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-07.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 20
+    },
+    {
+      "slug": "pap-smear",
+      "code": "PC-021",
+      "name": {
+        "en": "Pap Smear",
+        "bn": "প্যাপ স্মিয়ার"
+      },
+      "categorySlug": "womens-health",
+      "price": 1000,
+      "discountPrice": null,
+      "description": {
+        "en": "Examines a cervical cell sample for screening; follow-up is determined by a qualified clinician.",
+        "bn": "জরায়ুমুখের কোষের নমুনা স্ক্রিনিংয়ের জন্য পরীক্ষা করা হয়; পরবর্তী পদক্ষেপ যোগ্য চিকিৎসক নির্ধারণ করেন।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Cervical sample",
+      "reportingTime": "3–5 days",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "pap smear",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-05.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 21
+    },
+    {
+      "slug": "echo",
+      "code": "PC-022",
+      "name": {
+        "en": "Echocardiogram (2D Echo)",
+        "bn": "ইকোকার্ডিওগ্রাম (২ডি ইকো)"
+      },
+      "categorySlug": "cardiac-tests",
+      "price": 2200,
+      "discountPrice": null,
+      "description": {
+        "en": "Uses ultrasound to create images of the heart’s structure and movement for clinical review.",
+        "bn": "ক্লিনিক্যাল পর্যালোচনার জন্য আল্ট্রাসাউন্ডে হৃদ্‌যন্ত্রের গঠন ও নড়াচড়ার ছবি তৈরি করা হয়।"
+      },
+      "preparation": {
+        "en": "Fast for 0 hours unless your clinician advises otherwise.",
+        "bn": "চিকিৎসকের ভিন্ন নির্দেশ না থাকলে 0 ঘণ্টা উপবাস করুন।"
+      },
+      "sampleType": "Ultrasound imaging",
+      "reportingTime": "Same day",
+      "fastingRequired": true,
+      "fastingHours": 0,
+      "keywords": [
+        "echocardiogram (2d echo)",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-02.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 22
+    },
+    {
+      "slug": "holter",
+      "code": "PC-023",
+      "name": {
+        "en": "Holter Monitoring (24 Hour)",
+        "bn": "হল্টার মনিটরিং (২৪ ঘণ্টা)"
+      },
+      "categorySlug": "cardiac-tests",
+      "price": 3000,
+      "discountPrice": null,
+      "description": {
+        "en": "Records heart rhythm over 24 hours with a portable ECG device for clinician review.",
+        "bn": "চিকিৎসকের পর্যালোচনার জন্য বহনযোগ্য ECG যন্ত্রে ২৪ ঘণ্টা হৃদ্‌স্পন্দনের ছন্দ রেকর্ড করা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "ECG recording",
+      "reportingTime": "Next day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "holter monitoring (24 hour)",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-09.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "published",
+      "displayOrder": 23
+    },
+    {
+      "slug": "thyroid-panel",
+      "code": "PC-024",
+      "name": {
+        "en": "Thyroid Panel (T3, T4, TSH)",
+        "bn": "থাইরয়েড প্যানেল (টি৩, টি৪, টিএসএইচ)"
+      },
+      "categorySlug": "hormone",
+      "price": 1600,
+      "discountPrice": null,
+      "description": {
+        "en": "Measures T3, T4 and TSH together to support a clinician’s thyroid function review.",
+        "bn": "থাইরয়েডের কার্যকারিতা পর্যালোচনায় সহায়তার জন্য T3, T4 ও TSH একসঙ্গে মাপা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Serum",
+      "reportingTime": "Next day",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "thyroid panel (t3, t4, tsh)",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-01.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "draft",
+      "displayOrder": 24
+    },
+    {
+      "slug": "xray-knee",
+      "code": "PC-025",
+      "name": {
+        "en": "X-Ray Knee (AP & Lateral)",
+        "bn": "হাঁটুর এক্স-রে (এপি ও ল্যাটারাল)"
+      },
+      "categorySlug": "imaging",
+      "price": 800,
+      "discountPrice": null,
+      "description": {
+        "en": "Creates front and side radiographic views of the knee for review by a qualified healthcare professional.",
+        "bn": "যোগ্য স্বাস্থ্যসেবা পেশাজীবীর পর্যালোচনার জন্য হাঁটুর সামনের ও পাশের রেডিওগ্রাফিক ছবি তৈরি করা হয়।"
+      },
+      "preparation": {
+        "en": "Follow your clinician’s instructions before the test.",
+        "bn": "পরীক্ষার আগে চিকিৎসকের নির্দেশনা অনুসরণ করুন।"
+      },
+      "sampleType": "Digital radiograph",
+      "reportingTime": "Within 2 hours",
+      "fastingRequired": false,
+      "fastingHours": 0,
+      "keywords": [
+        "x-ray knee (ap & lateral)",
+        "feni",
+        "diagnostic test"
+      ],
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-08.jpg",
+        "publicId": ""
+      },
+      "featured": false,
+      "status": "archived",
+      "displayOrder": 25
+    }
+  ],
+  "services": [
+    {
+      "slug": "home-sample-collection",
+      "title": {
+        "en": "Home Sample Collection",
+        "bn": "বাসায় নমুনা সংগ্রহ"
+      },
+      "shortDescription": {
+        "en": "Request information about home collection; service area, eligible tests and timing should be confirmed in advance.",
+        "bn": "বাসায় নমুনা সংগ্রহের তথ্য জানতে যোগাযোগ করুন; সেবার এলাকা, উপযোগী পরীক্ষা ও সময় আগে নিশ্চিত করুন।"
+      },
+      "description": {
+        "en": "Ask the center whether home collection is available for your location and requested test.",
+        "bn": "আপনার এলাকা ও নির্দিষ্ট পরীক্ষার জন্য বাসায় নমুনা সংগ্রহ করা যায় কি না কেন্দ্রে জেনে নিন।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-07.jpg",
+        "publicId": ""
+      },
+      "icon": "heart-pulse",
+      "status": "published",
+      "featured": true,
+      "displayOrder": 1
+    },
+    {
+      "slug": "digital-xray",
+      "title": {
+        "en": "Digital X-Ray",
+        "bn": "ডিজিটাল এক্স-রে"
+      },
+      "shortDescription": {
+        "en": "Digital radiography information, visit guidance and current availability.",
+        "bn": "ডিজিটাল রেডিওগ্রাফি, ভিজিট নির্দেশনা ও বর্তমান প্রাপ্যতার তথ্য।"
+      },
+      "description": {
+        "en": "Contact the center to confirm the requested X-ray view, visit arrangements and current availability.",
+        "bn": "কোন এক্স-রে ভিউ দরকার, ভিজিটের ব্যবস্থা ও বর্তমান প্রাপ্যতা নিশ্চিত করতে কেন্দ্রে যোগাযোগ করুন।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-08.jpg",
+        "publicId": ""
+      },
+      "icon": "heart-pulse",
+      "status": "published",
+      "featured": true,
+      "displayOrder": 2
+    },
+    {
+      "slug": "ecg-service",
+      "title": {
+        "en": "ECG Service",
+        "bn": "ইসিজি সেবা"
+      },
+      "shortDescription": {
+        "en": "ECG service information and guidance on arranging a recording.",
+        "bn": "ECG সেবা ও রেকর্ডিংয়ের ব্যবস্থা সম্পর্কে তথ্য।"
+      },
+      "description": {
+        "en": "Ask the center about ECG appointment timing and any clinician instructions before your visit.",
+        "bn": "ECG পরীক্ষার সময় এবং ভিজিটের আগে চিকিৎসকের কোনো নির্দেশনা আছে কি না কেন্দ্রে জেনে নিন।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-02.jpg",
+        "publicId": ""
+      },
+      "icon": "heart-pulse",
+      "status": "published",
+      "featured": true,
+      "displayOrder": 3
+    },
+    {
+      "slug": "ultrasonography",
+      "title": {
+        "en": "Ultrasonography",
+        "bn": "আল্ট্রাসনোগ্রাফি"
+      },
+      "shortDescription": {
+        "en": "Ultrasound service details and appointment guidance.",
+        "bn": "আল্ট্রাসাউন্ড সেবার বিবরণ ও অ্যাপয়েন্টমেন্ট নির্দেশনা।"
+      },
+      "description": {
+        "en": "Confirm the requested scan, appointment timing and preparation instructions with the center or referring clinician.",
+        "bn": "প্রয়োজনীয় স্ক্যান, অ্যাপয়েন্টমেন্টের সময় ও প্রস্তুতির নির্দেশনা কেন্দ্র বা রেফারকারী চিকিৎসকের সঙ্গে নিশ্চিত করুন।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-04.jpg",
+        "publicId": ""
+      },
+      "icon": "heart-pulse",
+      "status": "published",
+      "featured": true,
+      "displayOrder": 4
+    },
+    {
+      "slug": "pathology-services",
+      "title": {
+        "en": "Pathology Services",
+        "bn": "প্যাথলজি সেবা"
+      },
+      "shortDescription": {
+        "en": "Laboratory testing information, specimen guidance and reporting details.",
+        "bn": "ল্যাবরেটরি পরীক্ষা, নমুনা সংগ্রহ ও রিপোর্টের তথ্য।"
+      },
+      "description": {
+        "en": "Review each test listing for specimen and reporting details; confirm preparation with the ordering clinician.",
+        "bn": "নমুনা ও রিপোর্টের তথ্যের জন্য প্রতিটি পরীক্ষার বিবরণ দেখুন; প্রস্তুতি পরীক্ষার নির্দেশনাকারী চিকিৎসকের সঙ্গে নিশ্চিত করুন।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-05.jpg",
+        "publicId": ""
+      },
+      "icon": "heart-pulse",
+      "status": "published",
+      "featured": false,
+      "displayOrder": 5
+    },
+    {
+      "slug": "health-checkup",
+      "title": {
+        "en": "Health Checkup Packages",
+        "bn": "স্বাস্থ্য পরীক্ষা প্যাকেজ"
+      },
+      "shortDescription": {
+        "en": "Screening information to help plan a visit with clinician guidance.",
+        "bn": "চিকিৎসকের পরামর্শে ভিজিট পরিকল্পনার জন্য স্ক্রিনিং তথ্য।"
+      },
+      "description": {
+        "en": "Ask which screening options and test inclusions are currently available; choose tests with guidance from a qualified clinician.",
+        "bn": "বর্তমানে কোন স্ক্রিনিং বিকল্প ও পরীক্ষা অন্তর্ভুক্ত আছে জেনে নিন; যোগ্য চিকিৎসকের পরামর্শে পরীক্ষা বেছে নিন।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-02.jpg",
+        "publicId": ""
+      },
+      "icon": "heart-pulse",
+      "status": "published",
+      "featured": false,
+      "displayOrder": 6
+    },
+    {
+      "slug": "home-ecg",
+      "title": {
+        "en": "Home ECG Visit",
+        "bn": "বাসায় ইসিজি সেবা"
+      },
+      "shortDescription": {
+        "en": "Information about requesting an ECG visit outside the center.",
+        "bn": "কেন্দ্রের বাইরে ECG সেবা চাওয়ার তথ্য।"
+      },
+      "description": {
+        "en": "Contact the center to confirm service area, scheduling and whether an at-home ECG visit is available.",
+        "bn": "সেবার এলাকা, সময়সূচি এবং বাসায় ECG সেবা পাওয়া যায় কি না নিশ্চিত করতে কেন্দ্রে যোগাযোগ করুন।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-06.jpg",
+        "publicId": ""
+      },
+      "icon": "heart-pulse",
+      "status": "published",
+      "featured": false,
+      "displayOrder": 7
+    },
+    {
+      "slug": "pre-employment-screening",
+      "title": {
+        "en": "Pre-Employment Screening",
+        "bn": "চাকরিপূর্ব স্বাস্থ্য পরীক্ষা"
+      },
+      "shortDescription": {
+        "en": "Screening coordination information for employer-requested assessments.",
+        "bn": "নিয়োগকর্তার অনুরোধে স্বাস্থ্য মূল্যায়নের সমন্বয়সংক্রান্ত তথ্য।"
+      },
+      "description": {
+        "en": "Confirm the requested tests, consent process, appointment timing and reporting arrangements with the center.",
+        "bn": "প্রয়োজনীয় পরীক্ষা, সম্মতি প্রক্রিয়া, অ্যাপয়েন্টমেন্ট ও রিপোর্টের ব্যবস্থা কেন্দ্রে নিশ্চিত করুন।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-05.jpg",
+        "publicId": ""
+      },
+      "icon": "heart-pulse",
+      "status": "published",
+      "featured": false,
+      "displayOrder": 8
+    },
+    {
+      "slug": "digital-report",
+      "title": {
+        "en": "Digital Report Access",
+        "bn": "ডিজিটাল রিপোর্ট"
+      },
+      "shortDescription": {
+        "en": "Information about available report access and collection options.",
+        "bn": "রিপোর্ট দেখা ও সংগ্রহের উপলভ্য পদ্ধতি সম্পর্কে তথ্য।"
+      },
+      "description": {
+        "en": "Contact the center to learn which report access or collection options are available for your test.",
+        "bn": "আপনার পরীক্ষার রিপোর্ট দেখার বা সংগ্রহের কোন পদ্ধতি উপলভ্য তা কেন্দ্রে জেনে নিন।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-09.jpg",
+        "publicId": ""
+      },
+      "icon": "heart-pulse",
+      "status": "published",
+      "featured": false,
+      "displayOrder": 9
+    },
+    {
+      "slug": "preventive-consultation",
+      "title": {
+        "en": "Preventive Health Consultation",
+        "bn": "প্রতিরোধমূলক স্বাস্থ্য পরামর্শ"
+      },
+      "shortDescription": {
+        "en": "Consultation information for planning preventive screening with a qualified clinician.",
+        "bn": "যোগ্য চিকিৎসকের সঙ্গে প্রতিরোধমূলক স্ক্রিনিং পরিকল্পনার পরামর্শের তথ্য।"
+      },
+      "description": {
+        "en": "Discuss screening choices with a qualified healthcare professional who can consider your age, history and concerns.",
+        "bn": "আপনার বয়স, স্বাস্থ্য-ইতিহাস ও উদ্বেগ বিবেচনা করতে পারেন এমন যোগ্য স্বাস্থ্যসেবা পেশাজীবীর সঙ্গে স্ক্রিনিং নিয়ে আলোচনা করুন।"
+      },
+      "image": {
+        "url": "/images/primecare/facilities/clinic-care.jpg",
+        "publicId": ""
+      },
+      "icon": "heart-pulse",
+      "status": "draft",
+      "featured": false,
+      "displayOrder": 10
+    }
+  ],
+  "gallery": [
+    {
+      "title": {
+        "en": "Representative image: Reception and Patient Guidance",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: রিসেপশন ও রোগী নির্দেশনা"
+      },
+      "category": "Facilities",
+      "image": {
+        "url": "/images/primecare/facilities/diagnostic-center.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating reception and patient guidance; this is not a photograph of the PrimeCare premises.",
+        "bn": "রিসেপশন ও রোগী নির্দেশনা বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 1,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Clinical Laboratory",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: ক্লিনিক্যাল ল্যাবরেটরি"
+      },
+      "category": "Laboratory",
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-05.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating clinical laboratory; this is not a photograph of the PrimeCare premises.",
+        "bn": "ক্লিনিক্যাল ল্যাবরেটরি বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 2,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Diagnostic Imaging Suite",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: ডায়াগনস্টিক ইমেজিং বিভাগ"
+      },
+      "category": "Imaging",
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-11.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating diagnostic imaging suite; this is not a photograph of the PrimeCare premises.",
+        "bn": "ডায়াগনস্টিক ইমেজিং বিভাগ বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 3,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Patient Waiting Area",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: রোগীদের অপেক্ষার স্থান"
+      },
+      "category": "Patient Services",
+      "image": {
+        "url": "/images/primecare/facilities/diagnostic-center.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating patient waiting area; this is not a photograph of the PrimeCare premises.",
+        "bn": "রোগীদের অপেক্ষার স্থান বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 4,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Sample Collection Room",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: নমুনা সংগ্রহ কক্ষ"
+      },
+      "category": "Facilities",
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-07.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating sample collection room; this is not a photograph of the PrimeCare premises.",
+        "bn": "নমুনা সংগ্রহ কক্ষ বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 5,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Specimen Processing",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: নমুনা প্রক্রিয়াকরণ"
+      },
+      "category": "Laboratory",
+      "image": {
+        "url": "/images/primecare/homepage/about-lab.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating specimen processing; this is not a photograph of the PrimeCare premises.",
+        "bn": "নমুনা প্রক্রিয়াকরণ বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 6,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Digital Radiography",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: ডিজিটাল রেডিওগ্রাফি"
+      },
+      "category": "Imaging",
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-08.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating digital radiography; this is not a photograph of the PrimeCare premises.",
+        "bn": "ডিজিটাল রেডিওগ্রাফি বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 7,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Cardiac Diagnostics",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: হৃদ্‌রোগ নির্ণয়"
+      },
+      "category": "Patient Services",
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-02.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating cardiac diagnostics; this is not a photograph of the PrimeCare premises.",
+        "bn": "হৃদ্‌রোগ নির্ণয় বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 8,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Consultation Room",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: পরামর্শ কক্ষ"
+      },
+      "category": "Facilities",
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-03.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating consultation room; this is not a photograph of the PrimeCare premises.",
+        "bn": "পরামর্শ কক্ষ বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 9,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Ultrasound Suite",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: আল্ট্রাসাউন্ড বিভাগ"
+      },
+      "category": "Laboratory",
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-04.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating ultrasound suite; this is not a photograph of the PrimeCare premises.",
+        "bn": "আল্ট্রাসাউন্ড বিভাগ বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 10,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Patient Support Desk",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: রোগী সহায়তা ডেস্ক"
+      },
+      "category": "Imaging",
+      "image": {
+        "url": "/images/primecare/facilities/clinic-care.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating patient support desk; this is not a photograph of the PrimeCare premises.",
+        "bn": "রোগী সহায়তা ডেস্ক বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 11,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Laboratory Equipment",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: ল্যাবরেটরি যন্ত্রপাতি"
+      },
+      "category": "Patient Services",
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-10.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating laboratory equipment; this is not a photograph of the PrimeCare premises.",
+        "bn": "ল্যাবরেটরি যন্ত্রপাতি বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 12,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Accessible Entrance",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: প্রবেশগম্য প্রবেশপথ"
+      },
+      "category": "Facilities",
+      "image": {
+        "url": "/images/primecare/facilities/diagnostic-center.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating accessible entrance; this is not a photograph of the PrimeCare premises.",
+        "bn": "প্রবেশগম্য প্রবেশপথ বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 13,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Report Collection",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: রিপোর্ট সংগ্রহ"
+      },
+      "category": "Laboratory",
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-09.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating report collection; this is not a photograph of the PrimeCare premises.",
+        "bn": "রিপোর্ট সংগ্রহ বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 14,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Quality Control",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: মান নিয়ন্ত্রণ"
+      },
+      "category": "Imaging",
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-05.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating quality control; this is not a photograph of the PrimeCare premises.",
+        "bn": "মান নিয়ন্ত্রণ বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 15,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Imaging Reception",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: ইমেজিং রিসেপশন"
+      },
+      "category": "Patient Services",
+      "image": {
+        "url": "/images/primecare/facilities/diagnostic-center.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating imaging reception; this is not a photograph of the PrimeCare premises.",
+        "bn": "ইমেজিং রিসেপশন বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 16,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Health Assessment Area",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: স্বাস্থ্য মূল্যায়ন বিভাগ"
+      },
+      "category": "Facilities",
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-06.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating health assessment area; this is not a photograph of the PrimeCare premises.",
+        "bn": "স্বাস্থ্য মূল্যায়ন বিভাগ বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 17,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Patient Lounge",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: রোগীদের লাউঞ্জ"
+      },
+      "category": "Laboratory",
+      "image": {
+        "url": "/images/primecare/facilities/diagnostic-center.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating patient lounge; this is not a photograph of the PrimeCare premises.",
+        "bn": "রোগীদের লাউঞ্জ বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 18,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Consultation Facilities",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: পরামর্শ সেবা"
+      },
+      "category": "Imaging",
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-03.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating consultation facilities; this is not a photograph of the PrimeCare premises.",
+        "bn": "পরামর্শ সেবা বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 19,
+      "status": "active"
+    },
+    {
+      "title": {
+        "en": "Representative image: Laboratory Workflow",
+        "bn": "প্রতিনিধিত্বমূলক ছবি: ল্যাবরেটরি কার্যক্রম"
+      },
+      "category": "Patient Services",
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-05.jpg",
+        "publicId": ""
+      },
+      "caption": {
+        "en": "Representative image illustrating laboratory workflow; this is not a photograph of the PrimeCare premises.",
+        "bn": "ল্যাবরেটরি কার্যক্রম বোঝাতে ব্যবহৃত প্রতিনিধিত্বমূলক ছবি; এটি প্রাইমকেয়ারের স্থাপনার ছবি নয়।"
+      },
+      "displayOrder": 20,
+      "status": "active"
+    }
+  ],
+  "faqs": [
+    {
+      "question": {
+        "en": "How should I prepare for a diagnostic test?",
+        "bn": "ডায়াগনস্টিক পরীক্ষার জন্য কীভাবে প্রস্তুতি নেব?"
+      },
+      "answer": {
+        "en": "Preparation varies by test. Review its instructions and ask your clinician if anything is unclear.",
+        "bn": "পরীক্ষাভেদে প্রস্তুতির নিয়ম আলাদা। নির্দেশনা দেখুন এবং অস্পষ্টতা থাকলে চিকিৎসকের পরামর্শ নিন।"
+      },
+      "category": "Appointments",
+      "displayOrder": 1,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "How do I request a doctor appointment?",
+        "bn": "ডাক্তারের অ্যাপয়েন্টমেন্টের অনুরোধ কীভাবে করব?"
+      },
+      "answer": {
+        "en": "Use the contact form to share the specialty and preferred timing. The center must confirm current availability.",
+        "bn": "যোগাযোগ ফর্মে বিশেষত্ব ও পছন্দের সময় জানান। বর্তমান সময়সূচি কেন্দ্র থেকে নিশ্চিত করতে হবে।"
+      },
+      "category": "Appointments",
+      "displayOrder": 2,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "When will my report be ready?",
+        "bn": "আমার রিপোর্ট কখন প্রস্তুত হবে?"
+      },
+      "answer": {
+        "en": "Report timing depends on the test and is listed on its information page.",
+        "bn": "পরীক্ষাভেদে রিপোর্টের সময় আলাদা এবং তথ্য পাতায় দেওয়া থাকে।"
+      },
+      "category": "Reports",
+      "displayOrder": 3,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "Is home sample collection available?",
+        "bn": "বাসায় নমুনা সংগ্রহ কি পাওয়া যায়?"
+      },
+      "answer": {
+        "en": "Contact the center in advance to confirm home collection availability.",
+        "bn": "বাসায় নমুনা সংগ্রহের প্রাপ্যতা জানতে আগে কেন্দ্রে যোগাযোগ করুন।"
+      },
+      "category": "Patient support",
+      "displayOrder": 4,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "What are the center opening hours?",
+        "bn": "কেন্দ্রের খোলার সময় কী?"
+      },
+      "answer": {
+        "en": "Opening hours are listed on the contact page; confirm holiday schedules before visiting.",
+        "bn": "যোগাযোগ পাতায় খোলার সময় আছে; ছুটির সময় আগে নিশ্চিত করুন।"
+      },
+      "category": "Appointments",
+      "displayOrder": 5,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "Do I need to book before visiting?",
+        "bn": "আসার আগে কি বুকিং দিতে হবে?"
+      },
+      "answer": {
+        "en": "Some services may require an appointment. Ask the center about current availability.",
+        "bn": "কিছু সেবার জন্য অ্যাপয়েন্টমেন্ট লাগতে পারে। বর্তমান প্রাপ্যতা জেনে নিন।"
+      },
+      "category": "Tests",
+      "displayOrder": 6,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "Which sample types are used?",
+        "bn": "কোন ধরনের নমুনা নেওয়া হয়?"
+      },
+      "answer": {
+        "en": "Check the test page for sample type and preparation instructions.",
+        "bn": "নমুনার ধরন ও প্রস্তুতির নিয়ম জানতে পরীক্ষার পাতা দেখুন।"
+      },
+      "category": "Reports",
+      "displayOrder": 7,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "How are diagnostic tests organized?",
+        "bn": "ডায়াগনস্টিক পরীক্ষাগুলো কীভাবে সাজানো হয়েছে?"
+      },
+      "answer": {
+        "en": "Browse by test category or use the search field to find a test by name.",
+        "bn": "পরীক্ষার বিভাগ দেখে ব্রাউজ করুন অথবা নাম দিয়ে খুঁজতে সার্চ ব্যবহার করুন।"
+      },
+      "category": "Tests",
+      "displayOrder": 8,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "Are the listed test prices current?",
+        "bn": "তালিকার পরীক্ষার মূল্য কি বর্তমান?"
+      },
+      "answer": {
+        "en": "Confirm listed prices with the center before visiting.",
+        "bn": "ভিজিটের আগে তালিকাভুক্ত মূল্য কেন্দ্রের সঙ্গে নিশ্চিত করুন।"
+      },
+      "category": "Appointments",
+      "displayOrder": 9,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "How can I contact the center?",
+        "bn": "কেন্দ্রে যোগাযোগ করব কীভাবে?"
+      },
+      "answer": {
+        "en": "Use the contact page to reach the center through available channels.",
+        "bn": "যোগাযোগ পাতার মাধ্যমগুলো দিয়ে কেন্দ্রে যোগাযোগ করুন।"
+      },
+      "category": "Tests",
+      "displayOrder": 10,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "Can I see which tests are included in a health package?",
+        "bn": "স্বাস্থ্য প্যাকেজে কোন পরীক্ষাগুলো আছে তা কি দেখতে পারি?"
+      },
+      "answer": {
+        "en": "Each package card lists its included tests. Use the contact form if you need clarification before booking.",
+        "bn": "প্রতিটি প্যাকেজ কার্ডে অন্তর্ভুক্ত পরীক্ষাগুলো দেখানো হয়েছে। বুকিংয়ের আগে কিছু জানতে চাইলে যোগাযোগ ফর্ম ব্যবহার করুন।"
+      },
+      "category": "Packages",
+      "displayOrder": 11,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "Which payment methods are available?",
+        "bn": "কোন কোন পেমেন্ট পদ্ধতি ব্যবহার করা যায়?"
+      },
+      "answer": {
+        "en": "Ask the center about currently accepted payment options before your visit.",
+        "bn": "ভিজিটের আগে বর্তমানে গ্রহণযোগ্য পেমেন্ট পদ্ধতি সম্পর্কে কেন্দ্রকে জিজ্ঞাসা করুন।"
+      },
+      "category": "Payments",
+      "displayOrder": 12,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "Can I request a copy of my report?",
+        "bn": "রিপোর্টের কপি কি চাইতে পারি?"
+      },
+      "answer": {
+        "en": "Ask the center about report collection options.",
+        "bn": "রিপোর্ট সংগ্রহের বিকল্প জানতে কেন্দ্রে যোগাযোগ করুন।"
+      },
+      "category": "Appointments",
+      "displayOrder": 13,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "How can I ask about a health package?",
+        "bn": "স্বাস্থ্য প্যাকেজ সম্পর্কে কীভাবে জানতে পারি?"
+      },
+      "answer": {
+        "en": "Use the package enquiry button or contact form to ask about inclusions, current prices and availability.",
+        "bn": "অন্তর্ভুক্ত পরীক্ষা, বর্তমান মূল্য ও প্রাপ্যতা জানতে প্যাকেজ এনকোয়ারি বাটন বা যোগাযোগ ফর্ম ব্যবহার করুন।"
+      },
+      "category": "Packages",
+      "displayOrder": 14,
+      "status": "published"
+    },
+    {
+      "question": {
+        "en": "Is fasting required for every diagnostic test?",
+        "bn": "সব ডায়াগনস্টিক পরীক্ষার জন্য কি উপবাস করতে হয়?"
+      },
+      "answer": {
+        "en": "No. Preparation depends on the test. Check its preparation notes and follow the ordering clinician’s instructions.",
+        "bn": "না। প্রস্তুতি পরীক্ষার ধরন অনুযায়ী ভিন্ন হয়। পরীক্ষার প্রস্তুতি নির্দেশনা দেখুন এবং চিকিৎসকের পরামর্শ অনুসরণ করুন।"
+      },
+      "category": "Tests",
+      "displayOrder": 15,
+      "status": "published"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Amina Rahman",
+      "designation": {
+        "en": "Patient",
+        "bn": "রোগী"
+      },
+      "message": {
+        "en": "The staff explained test preparation clearly and answered my questions.",
+        "bn": "পরীক্ষার প্রস্তুতি স্পষ্টভাবে বুঝিয়ে দেওয়া হয়েছে।"
+      },
+      "rating": 5,
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "isVisible": false,
+      "displayOrder": 1
+    },
+    {
+      "name": "Rafiq Hasan",
+      "designation": {
+        "en": "Patient",
+        "bn": "রোগী"
+      },
+      "message": {
+        "en": "Appointment information was easy to understand.",
+        "bn": "অ্যাপয়েন্টমেন্টের তথ্য সহজে বুঝতে পেরেছি।"
+      },
+      "rating": 5,
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "isVisible": false,
+      "displayOrder": 2
+    },
+    {
+      "name": "Nadia Karim",
+      "designation": {
+        "en": "Patient",
+        "bn": "রোগী"
+      },
+      "message": {
+        "en": "Report collection steps were straightforward.",
+        "bn": "রিপোর্ট সংগ্রহের ধাপগুলো সহজ ছিল।"
+      },
+      "rating": 5,
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "isVisible": false,
+      "displayOrder": 3
+    },
+    {
+      "name": "Sajid Ahmed",
+      "designation": {
+        "en": "Patient",
+        "bn": "রোগী"
+      },
+      "message": {
+        "en": "The service information helped me plan my visit.",
+        "bn": "সেবার তথ্য আমার ভিজিট পরিকল্পনায় সহায়তা করেছে।"
+      },
+      "rating": 5,
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "isVisible": false,
+      "displayOrder": 4
+    },
+    {
+      "name": "Farzana Noor",
+      "designation": {
+        "en": "Patient",
+        "bn": "রোগী"
+      },
+      "message": {
+        "en": "The bilingual guidance was clear and useful.",
+        "bn": "দ্বিভাষিক নির্দেশনা স্পষ্ট ও উপকারী ছিল।"
+      },
+      "rating": 5,
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "isVisible": false,
+      "displayOrder": 5
+    },
+    {
+      "name": "Imran Kabir",
+      "designation": {
+        "en": "Patient",
+        "bn": "রোগী"
+      },
+      "message": {
+        "en": "The staff explained test preparation clearly and answered my questions.",
+        "bn": "পরীক্ষার প্রস্তুতি স্পষ্টভাবে বুঝিয়ে দেওয়া হয়েছে।"
+      },
+      "rating": 5,
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "isVisible": false,
+      "displayOrder": 6
+    },
+    {
+      "name": "Tania Sultana",
+      "designation": {
+        "en": "Patient",
+        "bn": "রোগী"
+      },
+      "message": {
+        "en": "Appointment information was easy to understand.",
+        "bn": "অ্যাপয়েন্টমেন্টের তথ্য সহজে বুঝতে পেরেছি।"
+      },
+      "rating": 5,
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "isVisible": false,
+      "displayOrder": 7
+    },
+    {
+      "name": "Mahmud Alam",
+      "designation": {
+        "en": "Patient",
+        "bn": "রোগী"
+      },
+      "message": {
+        "en": "Report collection steps were straightforward.",
+        "bn": "রিপোর্ট সংগ্রহের ধাপগুলো সহজ ছিল।"
+      },
+      "rating": 5,
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "isVisible": false,
+      "displayOrder": 8
+    },
+    {
+      "name": "Sadia Haque",
+      "designation": {
+        "en": "Patient",
+        "bn": "রোগী"
+      },
+      "message": {
+        "en": "The service information helped me plan my visit.",
+        "bn": "সেবার তথ্য আমার ভিজিট পরিকল্পনায় সহায়তা করেছে।"
+      },
+      "rating": 5,
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "isVisible": false,
+      "displayOrder": 9
+    },
+    {
+      "name": "Omar Faruk",
+      "designation": {
+        "en": "Patient",
+        "bn": "রোগী"
+      },
+      "message": {
+        "en": "The bilingual guidance was clear and useful.",
+        "bn": "দ্বিভাষিক নির্দেশনা স্পষ্ট ও উপকারী ছিল।"
+      },
+      "rating": 5,
+      "image": {
+        "url": "",
+        "publicId": ""
+      },
+      "isVisible": false,
+      "displayOrder": 10
+    }
+  ],
+  "cmsPages": [
+    {
+      "slug": "about-primecare",
+      "title": {
+        "en": "About PrimeCare",
+        "bn": "প্রাইমকেয়ার সম্পর্কে"
+      },
+      "type": "about",
+      "excerpt": {
+        "en": "PrimeCare Health Solutions shares diagnostic service information and patient guidance for the Feni community. This website helps visitors explore available tests, services, departments and preparation information.",
+        "bn": "প্রাইমকেয়ার হেলথ সলিউশনস ফেনী অঞ্চলের মানুষের জন্য ডায়াগনস্টিক সেবা ও রোগী নির্দেশনার তথ্য তুলে ধরে। এই ওয়েবসাইটে পরীক্ষার তালিকা, সেবা, বিভাগ এবং প্রস্তুতি-সংক্রান্ত তথ্য দেখা যায়।"
+      },
+      "content": {
+        "en": "PrimeCare Health Solutions shares diagnostic service information and patient guidance for the Feni community. This website helps visitors explore available tests, services, departments and preparation information.\n\nBefore visiting, contact the center to confirm current services, fees, schedules and reporting times. Diagnostic information on this site is general and does not replace advice from a qualified healthcare professional.",
+        "bn": "প্রাইমকেয়ার হেলথ সলিউশনস ফেনী অঞ্চলের মানুষের জন্য ডায়াগনস্টিক সেবা ও রোগী নির্দেশনার তথ্য তুলে ধরে। এই ওয়েবসাইটে পরীক্ষার তালিকা, সেবা, বিভাগ এবং প্রস্তুতি-সংক্রান্ত তথ্য দেখা যায়।\n\nভিজিটের আগে সেবার প্রাপ্যতা, ফি, সময়সূচি ও রিপোর্ট প্রদানের সময় কেন্দ্রে যোগাযোগ করে নিশ্চিত করুন। এই সাইটের ডায়াগনস্টিক তথ্য সাধারণ নির্দেশনা; এটি যোগ্য স্বাস্থ্যসেবা পেশাজীবীর পরামর্শের বিকল্প নয়।"
+      },
+      "status": "published",
+      "displayOrder": 1
+    },
+    {
+      "slug": "patient-guide",
+      "title": {
+        "en": "Patient Guide",
+        "bn": "রোগী নির্দেশিকা"
+      },
+      "type": "patient-guide",
+      "excerpt": {
+        "en": "Use the test directory to review the listed sample type, preparation notes and estimated reporting time. Requirements may vary by test and by the instructions from your clinician.",
+        "bn": "পরীক্ষার তালিকা থেকে নমুনার ধরন, প্রস্তুতির নির্দেশনা এবং সম্ভাব্য রিপোর্টের সময় দেখে নিন। পরীক্ষা ও চিকিৎসকের নির্দেশনা অনুযায়ী প্রস্তুতির নিয়ম ভিন্ন হতে পারে।"
+      },
+      "content": {
+        "en": "Use the test directory to review the listed sample type, preparation notes and estimated reporting time. Requirements may vary by test and by the instructions from your clinician.\n\nBring any referral or previous reports relevant to your visit. Ask the center to confirm current fees, sample collection hours and report collection options before attending. If you feel unwell or have urgent symptoms, seek medical care promptly.",
+        "bn": "পরীক্ষার তালিকা থেকে নমুনার ধরন, প্রস্তুতির নির্দেশনা এবং সম্ভাব্য রিপোর্টের সময় দেখে নিন। পরীক্ষা ও চিকিৎসকের নির্দেশনা অনুযায়ী প্রস্তুতির নিয়ম ভিন্ন হতে পারে।\n\nভিজিটের সময় প্রয়োজনীয় রেফারেল বা আগের রিপোর্ট সঙ্গে রাখুন। আসার আগে বর্তমান ফি, নমুনা সংগ্রহের সময় এবং রিপোর্ট পাওয়ার পদ্ধতি কেন্দ্রে নিশ্চিত করুন। অসুস্থ বোধ করলে বা জরুরি উপসর্গ দেখা দিলে দ্রুত চিকিৎসা নিন।"
+      },
+      "status": "published",
+      "displayOrder": 2
+    },
+    {
+      "slug": "privacy-policy",
+      "title": {
+        "en": "Privacy Policy",
+        "bn": "গোপনীয়তা নীতি"
+      },
+      "type": "privacy-policy",
+      "excerpt": {
+        "en": "PrimeCare uses information submitted through contact forms to respond to the enquiry and coordinate the requested follow-up. Please do not submit emergency requests or unnecessary sensitive medical details through the website.",
+        "bn": "যোগাযোগ ফর্মে দেওয়া তথ্য সংশ্লিষ্ট জিজ্ঞাসার উত্তর দিতে এবং অনুরোধ করা পরবর্তী যোগাযোগ সমন্বয়ে ব্যবহৃত হয়। ওয়েবসাইটে জরুরি অনুরোধ বা অপ্রয়োজনীয় সংবেদনশীল চিকিৎসা-তথ্য দেবেন না।"
+      },
+      "content": {
+        "en": "PrimeCare uses information submitted through contact forms to respond to the enquiry and coordinate the requested follow-up. Please do not submit emergency requests or unnecessary sensitive medical details through the website.\n\nAccess to submitted information should be limited to staff who need it to respond. Contact the center to ask about a privacy request or correction. This policy text should be reviewed against the organization’s actual retention, security and legal requirements before public use.",
+        "bn": "যোগাযোগ ফর্মে দেওয়া তথ্য সংশ্লিষ্ট জিজ্ঞাসার উত্তর দিতে এবং অনুরোধ করা পরবর্তী যোগাযোগ সমন্বয়ে ব্যবহৃত হয়। ওয়েবসাইটে জরুরি অনুরোধ বা অপ্রয়োজনীয় সংবেদনশীল চিকিৎসা-তথ্য দেবেন না।\n\nজমা দেওয়া তথ্যের প্রবেশাধিকার উত্তর দেওয়ার জন্য প্রয়োজনীয় কর্মীদের মধ্যে সীমিত রাখা উচিত। গোপনীয়তা বা তথ্য সংশোধনের অনুরোধ জানাতে কেন্দ্রে যোগাযোগ করুন। জনসমক্ষে ব্যবহারের আগে সংস্থার প্রকৃত তথ্য-সংরক্ষণ, নিরাপত্তা এবং আইনি নিয়মের সঙ্গে এই নীতির ভাষা যাচাই করুন।"
+      },
+      "status": "published",
+      "displayOrder": 3
+    },
+    {
+      "slug": "terms",
+      "title": {
+        "en": "Terms of Use",
+        "bn": "ব্যবহারের শর্তাবলি"
+      },
+      "type": "terms",
+      "excerpt": {
+        "en": "Website content is provided for general information about diagnostic services and patient preparation. It is not medical advice, a diagnosis or a substitute for consultation with a qualified professional.",
+        "bn": "ডায়াগনস্টিক সেবা ও রোগীর প্রস্তুতি সম্পর্কে সাধারণ তথ্য দেওয়ার জন্য এই ওয়েবসাইটের বিষয়বস্তু প্রকাশ করা হয়েছে। এটি চিকিৎসা পরামর্শ, রোগ নির্ণয় বা যোগ্য পেশাজীবীর সঙ্গে পরামর্শের বিকল্প নয়।"
+      },
+      "content": {
+        "en": "Website content is provided for general information about diagnostic services and patient preparation. It is not medical advice, a diagnosis or a substitute for consultation with a qualified professional.\n\nService availability, prices, opening hours and estimated report times can change. Confirm current details directly with the center before relying on them. Use of this website must not interfere with its availability, security or lawful operation.",
+        "bn": "ডায়াগনস্টিক সেবা ও রোগীর প্রস্তুতি সম্পর্কে সাধারণ তথ্য দেওয়ার জন্য এই ওয়েবসাইটের বিষয়বস্তু প্রকাশ করা হয়েছে। এটি চিকিৎসা পরামর্শ, রোগ নির্ণয় বা যোগ্য পেশাজীবীর সঙ্গে পরামর্শের বিকল্প নয়।\n\nসেবার প্রাপ্যতা, মূল্য, খোলার সময় ও সম্ভাব্য রিপোর্টের সময় পরিবর্তিত হতে পারে। নির্ভর করার আগে বর্তমান তথ্য সরাসরি কেন্দ্র থেকে নিশ্চিত করুন। ওয়েবসাইটের প্রাপ্যতা, নিরাপত্তা বা আইনসম্মত পরিচালনায় বাধা সৃষ্টি করে এমন ব্যবহার করা যাবে না।"
+      },
+      "status": "published",
+      "displayOrder": 4
+    },
+    {
+      "slug": "services-overview",
+      "title": {
+        "en": "Services Overview",
+        "bn": "সেবার পরিচিতি"
+      },
+      "type": "custom",
+      "excerpt": {
+        "en": "Explore the service directory for information about laboratory testing, imaging, cardiac diagnostics, health screening and other listed services. Each service page describes its scope and provides a route to ask the center for current availability.",
+        "bn": "ল্যাবরেটরি পরীক্ষা, ইমেজিং, হৃদ্‌যন্ত্রের ডায়াগনস্টিক, স্বাস্থ্য স্ক্রিনিং এবং তালিকাভুক্ত অন্যান্য সেবা সম্পর্কে জানতে সেবা ডিরেক্টরি দেখুন। প্রতিটি সেবা পৃষ্ঠায় সেবার পরিধি ও বর্তমান প্রাপ্যতা জানতে যোগাযোগের পথ রয়েছে।"
+      },
+      "content": {
+        "en": "Explore the service directory for information about laboratory testing, imaging, cardiac diagnostics, health screening and other listed services. Each service page describes its scope and provides a route to ask the center for current availability.\n\nSome services require preparation, a referral or advance coordination. Confirm suitability, pricing, appointment availability and any clinical requirements with the center and your healthcare professional.",
+        "bn": "ল্যাবরেটরি পরীক্ষা, ইমেজিং, হৃদ্‌যন্ত্রের ডায়াগনস্টিক, স্বাস্থ্য স্ক্রিনিং এবং তালিকাভুক্ত অন্যান্য সেবা সম্পর্কে জানতে সেবা ডিরেক্টরি দেখুন। প্রতিটি সেবা পৃষ্ঠায় সেবার পরিধি ও বর্তমান প্রাপ্যতা জানতে যোগাযোগের পথ রয়েছে।\n\nকিছু সেবার জন্য প্রস্তুতি, রেফারেল বা আগে থেকে সমন্বয় প্রয়োজন হতে পারে। উপযোগিতা, মূল্য, অ্যাপয়েন্টমেন্ট এবং চিকিৎসা-সংক্রান্ত শর্ত কেন্দ্র ও আপনার স্বাস্থ্যসেবা পেশাজীবীর সঙ্গে নিশ্চিত করুন।"
+      },
+      "status": "published",
+      "displayOrder": 5
+    },
+    {
+      "slug": "diagnostics-guide",
+      "title": {
+        "en": "Diagnostic Test Information",
+        "bn": "ডায়াগনস্টিক পরীক্ষা তথ্য"
+      },
+      "type": "custom",
+      "excerpt": {
+        "en": "Review the diagnostic test listing for the specimen type, preparation notes and estimated report timing shown for each test. These details are informational and may change with laboratory protocols.",
+        "bn": "প্রতিটি পরীক্ষার জন্য দেখানো নমুনার ধরন, প্রস্তুতির নির্দেশনা এবং সম্ভাব্য রিপোর্টের সময় জানতে ডায়াগনস্টিক পরীক্ষার তালিকা দেখুন। এসব তথ্য সাধারণ নির্দেশনা এবং ল্যাবরেটরির প্রোটোকল অনুযায়ী পরিবর্তিত হতে পারে।"
+      },
+      "content": {
+        "en": "Review the diagnostic test listing for the specimen type, preparation notes and estimated report timing shown for each test. These details are informational and may change with laboratory protocols.\n\nFollow the instructions given by your clinician or the center. Do not stop or change medication for a test unless a qualified professional tells you to do so. Confirm collection times, fees and report availability before your visit.",
+        "bn": "প্রতিটি পরীক্ষার জন্য দেখানো নমুনার ধরন, প্রস্তুতির নির্দেশনা এবং সম্ভাব্য রিপোর্টের সময় জানতে ডায়াগনস্টিক পরীক্ষার তালিকা দেখুন। এসব তথ্য সাধারণ নির্দেশনা এবং ল্যাবরেটরির প্রোটোকল অনুযায়ী পরিবর্তিত হতে পারে।\n\nচিকিৎসক বা কেন্দ্রের নির্দেশনা অনুসরণ করুন। যোগ্য পেশাজীবীর নির্দেশ ছাড়া পরীক্ষার জন্য ওষুধ বন্ধ বা পরিবর্তন করবেন না। ভিজিটের আগে নমুনা সংগ্রহের সময়, ফি ও রিপোর্ট পাওয়ার সময় নিশ্চিত করুন।"
+      },
+      "status": "published",
+      "displayOrder": 6
+    },
+    {
+      "slug": "home-collection-guide",
+      "title": {
+        "en": "Home Sample Collection",
+        "bn": "বাসায় নমুনা সংগ্রহ"
+      },
+      "type": "custom",
+      "excerpt": {
+        "en": "Home sample collection may require advance coordination and depends on service area, staffing and the type of test. Contact the center with your location and requested test to check availability.",
+        "bn": "বাড়িতে নমুনা সংগ্রহের জন্য আগে থেকে সমন্বয় লাগতে পারে এবং সেবার এলাকা, কর্মী ও পরীক্ষার ধরন অনুযায়ী প্রাপ্যতা নির্ভর করে। আপনার অবস্থান ও পরীক্ষার নাম জানিয়ে কেন্দ্রে যোগাযোগ করুন।"
+      },
+      "content": {
+        "en": "Home sample collection may require advance coordination and depends on service area, staffing and the type of test. Contact the center with your location and requested test to check availability.\n\nThe center will confirm preparation instructions, fees and a suitable collection time. Keep the sample collection area accessible and follow the instructions provided by the collection team.",
+        "bn": "বাড়িতে নমুনা সংগ্রহের জন্য আগে থেকে সমন্বয় লাগতে পারে এবং সেবার এলাকা, কর্মী ও পরীক্ষার ধরন অনুযায়ী প্রাপ্যতা নির্ভর করে। আপনার অবস্থান ও পরীক্ষার নাম জানিয়ে কেন্দ্রে যোগাযোগ করুন।\n\nকেন্দ্র প্রস্তুতির নির্দেশনা, ফি এবং উপযুক্ত সংগ্রহের সময় নিশ্চিত করবে। নমুনা সংগ্রহের স্থান সহজে প্রবেশযোগ্য রাখুন এবং সংগ্রহকারী দলের দেওয়া নির্দেশনা অনুসরণ করুন।"
+      },
+      "status": "published",
+      "displayOrder": 7
+    },
+    {
+      "slug": "health-checkup-guide",
+      "title": {
+        "en": "Health Checkup Information",
+        "bn": "স্বাস্থ্য পরীক্ষা তথ্য"
+      },
+      "type": "custom",
+      "excerpt": {
+        "en": "A health screening plan should be selected with regard to age, health history, symptoms and advice from a qualified healthcare professional. The tests listed on this website are not a substitute for an individualized clinical assessment.",
+        "bn": "বয়স, স্বাস্থ্য-ইতিহাস, উপসর্গ এবং যোগ্য স্বাস্থ্যসেবা পেশাজীবীর পরামর্শ অনুযায়ী স্বাস্থ্য স্ক্রিনিং পরিকল্পনা নির্বাচন করা উচিত। ওয়েবসাইটে তালিকাভুক্ত পরীক্ষা ব্যক্তিগত চিকিৎসা মূল্যায়নের বিকল্প নয়।"
+      },
+      "content": {
+        "en": "A health screening plan should be selected with regard to age, health history, symptoms and advice from a qualified healthcare professional. The tests listed on this website are not a substitute for an individualized clinical assessment.\n\nAsk the center which tests are currently available, whether preparation is required and how results are delivered. Discuss abnormal or concerning results with a qualified clinician.",
+        "bn": "বয়স, স্বাস্থ্য-ইতিহাস, উপসর্গ এবং যোগ্য স্বাস্থ্যসেবা পেশাজীবীর পরামর্শ অনুযায়ী স্বাস্থ্য স্ক্রিনিং পরিকল্পনা নির্বাচন করা উচিত। ওয়েবসাইটে তালিকাভুক্ত পরীক্ষা ব্যক্তিগত চিকিৎসা মূল্যায়নের বিকল্প নয়।\n\nকোন পরীক্ষা বর্তমানে পাওয়া যায়, প্রস্তুতি দরকার কি না এবং রিপোর্ট কীভাবে দেওয়া হয় তা কেন্দ্রে জেনে নিন। অস্বাভাবিক বা উদ্বেগজনক ফল যোগ্য চিকিৎসকের সঙ্গে আলোচনা করুন।"
+      },
+      "status": "published",
+      "displayOrder": 8
+    }
+  ],
+  "contactMessages": [],
+  "settings": {
+    "key": "settings",
+    "centerName": "PrimeCare Health Solutions",
+    "address": {
+      "en": "Kazi Tower, 60, SSK Road, Feni, 3900, Bangladesh",
+      "bn": "কাজী টাওয়ার, ৬০, এসএসকে রোড, ফেনী, ৩৯০০, বাংলাদেশ"
+    },
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "openingHours": [],
+    "socialLinks": {
+      "facebook": "",
+      "instagram": "",
+      "youtube": "",
+      "linkedin": "",
+      "x": ""
+    },
+    "logo": {
+      "url": "/images/logo.svg",
+      "publicId": ""
+    },
+    "favicon": {
+      "url": "/images/logo.svg",
+      "publicId": ""
+    },
+    "defaultLanguage": "en",
+    "currency": "BDT",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Kazi+Tower+60+SSK+Road+Feni+3900+Bangladesh"
+  },
+  "homepage": {
+    "key": "homepage",
+    "hero": {
+      "title": {
+        "en": "Diagnostic care you can trust",
+        "bn": "নির্ভরযোগ্য ডায়াগনস্টিক সেবা"
+      },
+      "subtitle": {
+        "en": "Accurate tests. Thoughtful care.",
+        "bn": "নির্ভুল পরীক্ষা। যত্নশীল সেবা।"
+      },
+      "description": {
+        "en": "Diagnostic services and patient guidance in the heart of Feni.",
+        "bn": "ফেনীর প্রাণকেন্দ্রে ডায়াগনস্টিক সেবা ও রোগী নির্দেশনা।"
+      },
+      "image": {
+        "url": "/images/primecare/homepage/about-lab.jpg",
+        "publicId": ""
+      },
+      "ctaLabel": {
+        "en": "Book an appointment",
+        "bn": "অ্যাপয়েন্টমেন্ট নিন"
+      },
+      "ctaLink": "/contact",
+      "imageAlt": {
+        "en": "A gloved laboratory worker prepares a specimen with a pipette.",
+        "bn": "পিপেট দিয়ে নমুনা প্রস্তুত করছেন গ্লাভস পরা একজন ল্যাবকর্মী।"
+      },
+      "secondaryCtaLabel": {
+        "en": "Explore diagnostic tests",
+        "bn": "ডায়াগনস্টিক টেস্ট দেখুন"
+      },
+      "secondaryCtaLink": "/tests"
+    },
+    "navigation": [
+      {
+        "label": {
+          "en": "Home",
+          "bn": "হোম"
+        },
+        "href": "/",
+        "enabled": true,
+        "displayOrder": 0
+      },
+      {
+        "label": {
+          "en": "Doctors",
+          "bn": "চিকিৎসক"
+        },
+        "href": "/doctors",
+        "enabled": true,
+        "displayOrder": 1
+      },
+      {
+        "label": {
+          "en": "Diagnostic tests",
+          "bn": "ডায়াগনস্টিক পরীক্ষা"
+        },
+        "href": "/tests",
+        "enabled": true,
+        "displayOrder": 2
+      },
+      {
+        "label": {
+          "en": "Departments",
+          "bn": "বিভাগসমূহ"
+        },
+        "href": "/departments",
+        "enabled": true,
+        "displayOrder": 3
+      },
+      {
+        "label": {
+          "en": "Services",
+          "bn": "সেবাসমূহ"
+        },
+        "href": "/services",
+        "enabled": true,
+        "displayOrder": 4
+      },
+      {
+        "label": {
+          "en": "About",
+          "bn": "আমাদের সম্পর্কে"
+        },
+        "href": "/about",
+        "enabled": true,
+        "displayOrder": 5
+      },
+      {
+        "label": {
+          "en": "Gallery",
+          "bn": "গ্যালারি"
+        },
+        "href": "/gallery",
+        "enabled": true,
+        "displayOrder": 6
+      },
+      {
+        "label": {
+          "en": "FAQs",
+          "bn": "সাধারণ প্রশ্ন"
+        },
+        "href": "/faqs",
+        "enabled": true,
+        "displayOrder": 7
+      },
+      {
+        "label": {
+          "en": "Contact",
+          "bn": "যোগাযোগ"
+        },
+        "href": "/contact",
+        "enabled": true,
+        "displayOrder": 8
+      }
+    ],
+    "featuredDoctorSlugs": [
+      "dr-samira-hossain",
+      "dr-farhan-ahmed",
+      "dr-nusrat-jahan",
+      "dr-rahim-uddin",
+      "dr-tanvir-kabir",
+      "dr-sadia-karim"
+    ],
+    "featuredTestSlugs": [
+      "cbc",
+      "fasting-blood-sugar",
+      "hba1c",
+      "ecg"
+    ],
+    "serviceSlugs": [
+      "home-sample-collection",
+      "digital-xray",
+      "ecg-service",
+      "ultrasonography",
+      "pathology-services",
+      "health-checkup",
+      "home-ecg",
+      "pre-employment-screening",
+      "digital-report"
+    ],
+    "sectionOrder": [
+      "hero",
+      "featuredDoctors",
+      "featuredTests",
+      "departments",
+      "services",
+      "healthPackages",
+      "about",
+      "whyChooseUs",
+      "facilities",
+      "gallery",
+      "testimonials",
+      "faq"
+    ],
+    "status": "published",
+    "whyChooseUs": [
+      {
+        "title": {
+          "en": "Clear test guidance",
+          "bn": "পরীক্ষার স্পষ্ট নির্দেশনা"
+        },
+        "description": {
+          "en": "Preparation and reporting information is easy to find.",
+          "bn": "প্রস্তুতি ও রিপোর্টের তথ্য সহজে পাওয়া যায়।"
+        },
+        "icon": "check-circle"
+      },
+      {
+        "title": {
+          "en": "Bilingual information",
+          "bn": "দ্বিভাষিক তথ্য"
+        },
+        "description": {
+          "en": "Key information is available in English and Bangla.",
+          "bn": "গুরুত্বপূর্ণ তথ্য বাংলা ও ইংরেজিতে রয়েছে।"
+        },
+        "icon": "languages"
+      },
+      {
+        "title": {
+          "en": "Coordinated diagnostic care",
+          "bn": "সমন্বিত ডায়াগনস্টিক সেবা"
+        },
+        "description": {
+          "en": "Services, departments and patient guidance are organized in one place.",
+          "bn": "সেবা, বিভাগ ও রোগী নির্দেশনা এক জায়গায় গুছিয়ে দেওয়া হয়েছে।"
+        },
+        "icon": "heart-pulse"
+      }
+    ],
+    "facilities": [
+      {
+        "title": {
+          "en": "Sample collection guidance",
+          "bn": "নমুনা সংগ্রহের নির্দেশনা"
+        },
+        "description": {
+          "en": "Review sample collection details and preparation guidance listed for each test.",
+          "bn": "প্রতিটি পরীক্ষার নমুনা সংগ্রহ ও প্রস্তুতির নির্দেশনা দেখুন।"
+        },
+        "icon": "flask-conical"
+      },
+      {
+        "title": {
+          "en": "Imaging service information",
+          "bn": "ইমেজিং সেবার তথ্য"
+        },
+        "description": {
+          "en": "Check listed imaging services and contact the center to confirm current arrangements.",
+          "bn": "তালিকাভুক্ত ইমেজিং সেবা দেখুন এবং বর্তমান ব্যবস্থা কেন্দ্র থেকে নিশ্চিত করুন।"
+        },
+        "icon": "scan"
+      },
+      {
+        "title": {
+          "en": "Patient guidance",
+          "bn": "রোগী নির্দেশনা"
+        },
+        "description": {
+          "en": "Find contact options, visit information and report collection guidance in one place.",
+          "bn": "যোগাযোগের উপায়, ভিজিটের তথ্য ও রিপোর্ট সংগ্রহের নির্দেশনা এক জায়গায় দেখুন।"
+        },
+        "icon": "messages-square"
+      }
+    ],
+    "galleryTitles": [
+      "Representative image: Clinical Laboratory",
+      "Representative image: Diagnostic Imaging Suite",
+      "Representative image: Sample Collection Room",
+      "Representative image: Specimen Processing",
+      "Representative image: Digital Radiography",
+      "Representative image: Cardiac Diagnostics",
+      "Representative image: Laboratory Equipment",
+      "Representative image: Health Assessment Area"
+    ],
+    "testimonialNames": [],
+    "faqQuestions": [
+      "How should I prepare for a diagnostic test?",
+      "How do I request a doctor appointment?",
+      "When will my report be ready?",
+      "Is home sample collection available?",
+      "What are the center opening hours?",
+      "Do I need to book before visiting?",
+      "Which sample types are used?",
+      "Which payment methods are available?"
+    ],
+    "about": {
+      "overview": {
+        "en": "PrimeCare Health Solutions provides diagnostic testing information and patient guidance through a coordinated local service.",
+        "bn": "প্রাইমকেয়ার হেলথ সলিউশনস সমন্বিত স্থানীয় সেবার মাধ্যমে ডায়াগনস্টিক পরীক্ষার তথ্য ও রোগী নির্দেশনা দেয়।"
+      },
+      "mission": {
+        "en": "Help people understand diagnostic services, test preparation and the steps involved in accessing care.",
+        "bn": "ডায়াগনস্টিক সেবা, পরীক্ষার প্রস্তুতি এবং সেবা গ্রহণের ধাপগুলো বুঝতে মানুষকে সহায়তা করা।"
+      },
+      "vision": {
+        "en": "Make clear, considerate diagnostic care easier to find and navigate for the communities we serve.",
+        "bn": "আমাদের সেবাপ্রাপ্ত এলাকার মানুষের জন্য স্পষ্ট ও যত্নশীল ডায়াগনস্টিক সেবা খুঁজে পাওয়া ও গ্রহণ করা সহজ করা।"
+      },
+      "image": {
+        "url": "/images/primecare/tests/diagnostic-10.jpg",
+        "publicId": ""
+      },
+      "imageAlt": {
+        "en": "A laboratory technician working with diagnostic samples and bench equipment.",
+        "bn": "ডায়াগনস্টিক নমুনা ও ল্যাব যন্ত্রপাতি নিয়ে কাজ করছেন একজন ল্যাব টেকনিশিয়ান।"
+      }
+    },
+    "healthPackages": [
+      {
+        "slug": "essential-wellness-panel",
+        "name": {
+          "en": "Essential Wellness Panel",
+          "bn": "প্রয়োজনীয় স্বাস্থ্য পরীক্ষা প্যানেল"
+        },
+        "audience": {
+          "en": "For adults planning a general health review with a clinician.",
+          "bn": "চিকিৎসকের সঙ্গে সাধারণ স্বাস্থ্য পর্যালোচনার পরিকল্পনায় থাকা প্রাপ্তবয়স্কদের জন্য।"
+        },
+        "description": {
+          "en": "A grouped set of commonly requested blood and urine tests for a broader health review.",
+          "bn": "স্বাস্থ্য পর্যালোচনার জন্য প্রচলিত রক্ত ও প্রস্রাব পরীক্ষার একটি সমন্বিত প্যাকেজ।"
+        },
+        "details": {
+          "en": "Includes CBC, fasting blood sugar, lipid profile and urine R/E. The listed price is the sum of the current included-test prices; no package discount is applied.",
+          "bn": "CBC, ফাস্টিং ব্লাড সুগার, লিপিড প্রোফাইল এবং ইউরিন R/E অন্তর্ভুক্ত। প্রদর্শিত মূল্য অন্তর্ভুক্ত পরীক্ষাগুলোর বর্তমান মূল্যের যোগফল; কোনো প্যাকেজ ছাড় প্রয়োগ করা হয়নি।"
+        },
+        "image": {
+          "url": "/images/primecare/tests/diagnostic-07.jpg",
+          "publicId": ""
+        },
+        "testSlugs": [
+          "cbc",
+          "fasting-blood-sugar",
+          "lipid-profile",
+          "urine-re"
+        ],
+        "price": 1980,
+        "discountPrice": null,
+        "status": "published",
+        "displayOrder": 1
+      },
+      {
+        "slug": "metabolic-health-panel",
+        "name": {
+          "en": "Metabolic Health Panel",
+          "bn": "মেটাবলিক স্বাস্থ্য প্যানেল"
+        },
+        "audience": {
+          "en": "For people whose clinician has recommended metabolic and liver markers.",
+          "bn": "যাঁদের চিকিৎসক মেটাবলিক ও লিভার সংক্রান্ত পরীক্ষা পরামর্শ দিয়েছেন তাঁদের জন্য।"
+        },
+        "description": {
+          "en": "Combines glucose, long-term glucose, lipid and liver-function testing.",
+          "bn": "গ্লুকোজ, দীর্ঘমেয়াদি গ্লুকোজ, লিপিড ও লিভার ফাংশন পরীক্ষা একত্র করে।"
+        },
+        "details": {
+          "en": "Includes fasting blood sugar, HbA1c, lipid profile and liver function tests. Follow the ordering clinician’s preparation instructions. The listed price is the sum of the current included-test prices; no package discount is applied.",
+          "bn": "ফাস্টিং ব্লাড সুগার, HbA1c, লিপিড প্রোফাইল এবং লিভার ফাংশন পরীক্ষা অন্তর্ভুক্ত। প্রস্তুতির জন্য চিকিৎসকের নির্দেশনা অনুসরণ করুন। প্রদর্শিত মূল্য অন্তর্ভুক্ত পরীক্ষাগুলোর বর্তমান মূল্যের যোগফল; কোনো প্যাকেজ ছাড় প্রয়োগ করা হয়নি।"
+        },
+        "image": {
+          "url": "/images/primecare/tests/diagnostic-10.jpg",
+          "publicId": ""
+        },
+        "testSlugs": [
+          "fasting-blood-sugar",
+          "hba1c",
+          "lipid-profile",
+          "liver-function"
+        ],
+        "price": 3330,
+        "discountPrice": null,
+        "status": "published",
+        "displayOrder": 2
+      },
+      {
+        "slug": "heart-health-panel",
+        "name": {
+          "en": "Heart Health Panel",
+          "bn": "হৃদ্‌স্বাস্থ্য প্যানেল"
+        },
+        "audience": {
+          "en": "For adults arranging clinician-guided heart-health assessment.",
+          "bn": "চিকিৎসকের পরামর্শে হৃদ্‌স্বাস্থ্য মূল্যায়নের ব্যবস্থা করছেন এমন প্রাপ্তবয়স্কদের জন্য।"
+        },
+        "description": {
+          "en": "Pairs ECG with selected blood tests often considered during a heart-health review.",
+          "bn": "হৃদ্‌স্বাস্থ্য পর্যালোচনায় ব্যবহৃত ECG ও নির্বাচিত রক্ত পরীক্ষার সমন্বয়।"
+        },
+        "details": {
+          "en": "Includes ECG, lipid profile, CBC and creatinine. The package does not replace consultation or clinical interpretation. The listed price is the sum of the current included-test prices; no package discount is applied.",
+          "bn": "ECG, লিপিড প্রোফাইল, CBC এবং ক্রিয়েটিনিন অন্তর্ভুক্ত। এই প্যাকেজ চিকিৎসকের পরামর্শ বা ক্লিনিক্যাল ব্যাখ্যার বিকল্প নয়। প্রদর্শিত মূল্য অন্তর্ভুক্ত পরীক্ষাগুলোর বর্তমান মূল্যের যোগফল; কোনো প্যাকেজ ছাড় প্রয়োগ করা হয়নি।"
+        },
+        "image": {
+          "url": "/images/primecare/tests/diagnostic-02.jpg",
+          "publicId": ""
+        },
+        "testSlugs": [
+          "ecg",
+          "lipid-profile",
+          "cbc",
+          "creatinine"
+        ],
+        "price": 2400,
+        "discountPrice": null,
+        "status": "published",
+        "displayOrder": 3
+      }
+    ],
+    "seo": {
+      "metaTitle": {
+        "en": "Diagnostic Tests and Health Services",
+        "bn": "ডায়াগনস্টিক টেস্ট ও স্বাস্থ্যসেবা"
+      },
+      "metaDescription": {
+        "en": "Explore diagnostic test information, preparation guidance, services and contact options from PrimeCare Health Solutions.",
+        "bn": "প্রাইমকেয়ার হেলথ সলিউশনসের ডায়াগনস্টিক পরীক্ষার তথ্য, প্রস্তুতি নির্দেশনা, সেবা ও যোগাযোগের উপায় দেখুন।"
+      },
+      "keywords": [
+        "diagnostic tests",
+        "health screening",
+        "Feni diagnostics",
+        "patient guidance"
+      ],
+      "ogImage": {
+        "url": "/images/primecare/homepage/about-lab.jpg",
+        "publicId": ""
+      }
+    },
+    "doctorHeroSlides": [
+      {
+        "doctorSlug": "dr-samira-hossain",
+        "enabled": true,
+        "displayOrder": 0,
+        "description": {
+          "en": "",
+          "bn": ""
+        }
+      },
+      {
+        "doctorSlug": "dr-farhan-ahmed",
+        "enabled": true,
+        "displayOrder": 1,
+        "description": {
+          "en": "",
+          "bn": ""
+        }
+      },
+      {
+        "doctorSlug": "dr-nusrat-jahan",
+        "enabled": true,
+        "displayOrder": 2,
+        "description": {
+          "en": "",
+          "bn": ""
+        }
+      },
+      {
+        "doctorSlug": "dr-rahim-uddin",
+        "enabled": true,
+        "displayOrder": 3,
+        "description": {
+          "en": "",
+          "bn": ""
+        }
+      },
+      {
+        "doctorSlug": "dr-tanvir-kabir",
+        "enabled": true,
+        "displayOrder": 4,
+        "description": {
+          "en": "",
+          "bn": ""
+        }
+      },
+      {
+        "doctorSlug": "dr-sadia-karim",
+        "enabled": true,
+        "displayOrder": 5,
+        "description": {
+          "en": "",
+          "bn": ""
+        }
+      }
+    ]
+  },
+  "activityLogExamples": [],
+  "roles": [
+    {
+      "name": "content_editor",
+      "label": "Content Editor",
+      "description": "Can maintain approved public content.",
+      "permissions": [
+        "doctors.view",
+        "doctors.update",
+        "departments.view",
+        "tests.view",
+        "tests.update",
+        "services.view",
+        "pages.view",
+        "gallery.view",
+        "faqs.view",
+        "testimonials.view"
+      ],
+      "isSystem": false
+    },
+    {
+      "name": "message_coordinator",
+      "label": "Message Coordinator",
+      "description": "Can review and update contact inquiries.",
+      "permissions": [
+        "contactMessages.view",
+        "contactMessages.update"
+      ],
+      "isSystem": false
+    },
+    {
+      "name": "read_only",
+      "label": "Read Only",
+      "description": "Can review selected content records.",
+      "permissions": [
+        "doctors.view",
+        "departments.view",
+        "tests.view",
+        "services.view",
+        "pages.view",
+        "gallery.view",
+        "faqs.view",
+        "testimonials.view"
+      ],
+      "isSystem": false
+    }
+  ],
+  "$schemaNotes": "undefined Homepage relationship arrays use stable slug/title keys for resolution to document ids. Users and passwords are excluded because Better Auth owns those records."
+}

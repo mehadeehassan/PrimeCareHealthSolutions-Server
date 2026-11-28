@@ -1,0 +1,932 @@
+{
+  "departments": [
+    {
+      "slug": "clinical-biochemistry",
+      "code": "BIOCHEM",
+      "name": {
+        "en": "Clinical Biochemistry",
+        "bn": "ক্লিনিক্যাল বায়োকেমিস্ট্রি"
+      },
+      "categories": [
+        {
+          "slug": "diabetes",
+          "name": {
+            "en": "Diabetes",
+            "bn": "ডায়াবেটিস"
+          },
+          "tests": [
+            [
+              "FBS",
+              "Fasting Blood Sugar",
+              "খালি পেটে রক্তের শর্করা"
+            ],
+            [
+              "RBS",
+              "Random Blood Sugar",
+              "যেকোনো সময় রক্তের শর্করা"
+            ],
+            [
+              "HbA1c",
+              "HbA1c",
+              "এইচবিএ১সি"
+            ]
+          ]
+        },
+        {
+          "slug": "liver-function",
+          "name": {
+            "en": "Liver Function",
+            "bn": "লিভার ফাংশন"
+          },
+          "tests": [
+            [
+              "sgpt-alt",
+              "SGPT / ALT",
+              "এসজিপিটি / এএলটি"
+            ],
+            [
+              "sgot-ast",
+              "SGOT / AST",
+              "এসজিওটি / এএসটি"
+            ],
+            [
+              "albumin-serum",
+              "Serum Albumin",
+              "সিরাম অ্যালবুমিন"
+            ],
+            [
+              "liver-function-panel",
+              "Liver Function Test",
+              "লিভার ফাংশন পরীক্ষা"
+            ],
+            [
+              "serum-bilirubin",
+              "Serum Bilirubin",
+              "সিরাম বিলিরুবিন"
+            ]
+          ]
+        },
+        {
+          "slug": "kidney-function",
+          "name": {
+            "en": "Kidney Function",
+            "bn": "কিডনি ফাংশন"
+          },
+          "tests": [
+            [
+              "serum-creatinine",
+              "Serum Creatinine",
+              "সিরাম ক্রিয়েটিনিন"
+            ],
+            [
+              "urea",
+              "Urea",
+              "ইউরিয়া"
+            ],
+            [
+              "uric-acid",
+              "Uric Acid",
+              "ইউরিক অ্যাসিড"
+            ],
+            [
+              "kidney-function-panel",
+              "Kidney Function Test",
+              "কিডনি ফাংশন পরীক্ষা"
+            ]
+          ]
+        },
+        {
+          "slug": "lipid-profile",
+          "name": {
+            "en": "Lipid Profile",
+            "bn": "লিপিড প্রোফাইল"
+          },
+          "tests": [
+            [
+              "cholesterol-total",
+              "Cholesterol, Total",
+              "কোলেস্টেরল, মোট"
+            ],
+            [
+              "triglycerides",
+              "Triglycerides",
+              "ট্রাইগ্লিসারাইড"
+            ],
+            [
+              "lipid-profile-panel",
+              "Lipid Profile",
+              "লিপিড প্রোফাইল"
+            ]
+          ]
+        },
+        {
+          "slug": "electrolytes",
+          "name": {
+            "en": "Electrolytes",
+            "bn": "ইলেক্ট্রোলাইট"
+          },
+          "tests": [
+            [
+              "electrolytes",
+              "Serum Electrolytes",
+              "সিরাম ইলেক্ট্রোলাইট"
+            ]
+          ]
+        },
+        {
+          "slug": "cardiac-markers",
+          "name": {
+            "en": "Cardiac Markers",
+            "bn": "কার্ডিয়াক মার্কার"
+          },
+          "tests": [
+            [
+              "troponin-i",
+              "Troponin I",
+              "ট্রোপোনিন আই"
+            ],
+            [
+              "ck-mb",
+              "CK-MB",
+              "সিকে-এমবি"
+            ]
+          ]
+        },
+        {
+          "slug": "vitamins-minerals",
+          "name": {
+            "en": "Vitamins & Minerals",
+            "bn": "ভিটামিন ও খনিজ"
+          },
+          "tests": [
+            [
+              "vitamin-d",
+              "Vitamin D",
+              "ভিটামিন ডি"
+            ],
+            [
+              "vitamin-b12",
+              "Vitamin B12",
+              "ভিটামিন বি১২"
+            ],
+            [
+              "serum-calcium",
+              "Serum Calcium",
+              "সিরাম ক্যালসিয়াম"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hormone-endocrinology",
+      "code": "ENDO",
+      "name": {
+        "en": "Hormone & Endocrinology",
+        "bn": "হরমোন ও এন্ডোক্রাইনোলজি"
+      },
+      "categories": [
+        {
+          "slug": "thyroid-profile",
+          "name": {
+            "en": "Thyroid Profile",
+            "bn": "থাইরয়েড প্রোফাইল"
+          },
+          "tests": [
+            [
+              "tsh",
+              "TSH",
+              "টিএসএইচ"
+            ],
+            [
+              "ft3",
+              "FT3",
+              "এফটি৩"
+            ],
+            [
+              "ft4",
+              "FT4",
+              "এফটি৪"
+            ],
+            [
+              "thyroid-panel",
+              "Thyroid Panel (T3, T4, TSH)",
+              "থাইরয়েড প্যানেল (টি৩, টি৪, টিএসএইচ)"
+            ]
+          ]
+        },
+        {
+          "slug": "reproductive-hormones",
+          "name": {
+            "en": "Reproductive Hormones",
+            "bn": "প্রজনন হরমোন"
+          },
+          "tests": [
+            [
+              "fsh",
+              "FSH",
+              "এফএসএইচ"
+            ],
+            [
+              "lh",
+              "LH",
+              "এলএইচ"
+            ],
+            [
+              "prolactin",
+              "Prolactin",
+              "প্রোল্যাক্টিন"
+            ],
+            [
+              "estradiol",
+              "Estradiol",
+              "এস্ট্রাডিওল"
+            ],
+            [
+              "progesterone",
+              "Progesterone",
+              "প্রোজেস্টেরন"
+            ],
+            [
+              "beta-hcg",
+              "Beta hCG",
+              "বিটা এইচসিজি"
+            ]
+          ]
+        },
+        {
+          "slug": "male-hormones",
+          "name": {
+            "en": "Male Hormones",
+            "bn": "পুরুষ হরমোন"
+          },
+          "tests": [
+            [
+              "testosterone",
+              "Testosterone",
+              "টেস্টোস্টেরন"
+            ]
+          ]
+        },
+        {
+          "slug": "female-hormones",
+          "name": {
+            "en": "Female Hormones",
+            "bn": "নারী হরমোন"
+          },
+          "tests": [
+            [
+              "amh",
+              "AMH",
+              "এএমএইচ"
+            ]
+          ]
+        },
+        {
+          "slug": "pituitary-hormones",
+          "name": {
+            "en": "Pituitary Hormones",
+            "bn": "পিটুইটারি হরমোন"
+          },
+          "tests": [
+            [
+              "growth-hormone",
+              "Growth Hormone",
+              "গ্রোথ হরমোন"
+            ]
+          ]
+        },
+        {
+          "slug": "adrenal-hormones",
+          "name": {
+            "en": "Adrenal Hormones",
+            "bn": "অ্যাড্রিনাল হরমোন"
+          },
+          "tests": [
+            [
+              "cortisol",
+              "Cortisol",
+              "কর্টিসল"
+            ]
+          ]
+        },
+        {
+          "slug": "fertility-tests",
+          "name": {
+            "en": "Fertility Tests",
+            "bn": "ফার্টিলিটি পরীক্ষা"
+          },
+          "tests": [
+            [
+              "amh",
+              "AMH",
+              "এএমএইচ"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hematology",
+      "code": "HEMA",
+      "name": {
+        "en": "Hematology",
+        "bn": "হেমাটোলজি"
+      },
+      "categories": [
+        {
+          "slug": "complete-blood-count",
+          "name": {
+            "en": "Complete Blood Count",
+            "bn": "সম্পূর্ণ রক্ত গণনা"
+          },
+          "tests": [
+            [
+              "cbc",
+              "Complete Blood Count (CBC)",
+              "সম্পূর্ণ রক্ত গণনা (সিবিসি)"
+            ]
+          ]
+        },
+        {
+          "slug": "blood-cell-analysis",
+          "name": {
+            "en": "Blood Cell Analysis",
+            "bn": "রক্তকণিকা বিশ্লেষণ"
+          },
+          "tests": [
+            [
+              "reticulocyte-count",
+              "Reticulocyte Count",
+              "রেটিকুলোসাইট গণনা"
+            ]
+          ]
+        },
+        {
+          "slug": "hemoglobin-tests",
+          "name": {
+            "en": "Hemoglobin Tests",
+            "bn": "হিমোগ্লোবিন পরীক্ষা"
+          },
+          "tests": [
+            [
+              "hemoglobin",
+              "Hemoglobin",
+              "হিমোগ্লোবিন"
+            ]
+          ]
+        },
+        {
+          "slug": "blood-grouping",
+          "name": {
+            "en": "Blood Grouping",
+            "bn": "রক্তের গ্রুপ নির্ণয়"
+          },
+          "tests": [
+            [
+              "abo-rh-typing",
+              "ABO & Rh Typing",
+              "এবিও ও আরএইচ টাইপিং"
+            ]
+          ]
+        },
+        {
+          "slug": "peripheral-blood-film",
+          "name": {
+            "en": "Peripheral Blood Film",
+            "bn": "পেরিফেরাল ব্লাড ফিল্ম"
+          },
+          "tests": [
+            [
+              "peripheral-blood-film",
+              "Peripheral Blood Film",
+              "পেরিফেরাল ব্লাড ফিল্ম"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "immunology-serology",
+      "code": "IMMUNO",
+      "name": {
+        "en": "Immunology & Serology",
+        "bn": "ইমিউনোলজি ও সেরোলজি"
+      },
+      "categories": [
+        {
+          "slug": "infectious-disease-screening",
+          "name": {
+            "en": "Infectious Disease Screening",
+            "bn": "সংক্রামক রোগ স্ক্রিনিং"
+          },
+          "tests": [
+            [
+              "hbsag",
+              "HBsAg",
+              "এইচবিএসএজি"
+            ],
+            [
+              "anti-hcv",
+              "Anti-HCV",
+              "অ্যান্টি-এইচসিভি"
+            ],
+            [
+              "widal-test",
+              "Widal Test",
+              "উইডাল টেস্ট"
+            ],
+            [
+              "dengue-ns1",
+              "Dengue NS1 Antigen",
+              "ডেঙ্গু এনএস১ অ্যান্টিজেন"
+            ]
+          ]
+        },
+        {
+          "slug": "autoimmune-tests",
+          "name": {
+            "en": "Autoimmune Tests",
+            "bn": "অটোইমিউন পরীক্ষা"
+          },
+          "tests": [
+            [
+              "ana",
+              "ANA",
+              "এএনএ"
+            ],
+            [
+              "rheumatoid-factor",
+              "Rheumatoid Factor",
+              "রিউমাটয়েড ফ্যাক্টর"
+            ]
+          ]
+        },
+        {
+          "slug": "allergy-tests",
+          "name": {
+            "en": "Allergy Tests",
+            "bn": "অ্যালার্জি পরীক্ষা"
+          },
+          "tests": [
+            [
+              "ige-total",
+              "IgE, Total",
+              "আইজিই, মোট"
+            ]
+          ]
+        },
+        {
+          "slug": "viral-markers",
+          "name": {
+            "en": "Viral Markers",
+            "bn": "ভাইরাল মার্কার"
+          },
+          "tests": [
+            [
+              "anti-hiv",
+              "Anti-HIV",
+              "অ্যান্টি-এইচআইভি"
+            ]
+          ]
+        },
+        {
+          "slug": "antibody-tests",
+          "name": {
+            "en": "Antibody Tests",
+            "bn": "অ্যান্টিবডি পরীক্ষা"
+          },
+          "tests": [
+            [
+              "crp",
+              "C-Reactive Protein (CRP)",
+              "সি-রিঅ্যাকটিভ প্রোটিন (সিআরপি)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "clinical-pathology",
+      "code": "CPATH",
+      "name": {
+        "en": "Clinical Pathology",
+        "bn": "ক্লিনিক্যাল প্যাথলজি"
+      },
+      "categories": [
+        {
+          "slug": "urine-tests",
+          "name": {
+            "en": "Urine Tests",
+            "bn": "প্রস্রাব পরীক্ষা"
+          },
+          "tests": [
+            [
+              "urine-rme",
+              "Urine R/E",
+              "প্রস্রাব আর/ই"
+            ],
+            [
+              "urine-culture",
+              "Urine Culture",
+              "প্রস্রাব কালচার"
+            ]
+          ]
+        },
+        {
+          "slug": "stool-tests",
+          "name": {
+            "en": "Stool Tests",
+            "bn": "মল পরীক্ষা"
+          },
+          "tests": [
+            [
+              "stool-rme",
+              "Stool R/E",
+              "মল আর/ই"
+            ]
+          ]
+        },
+        {
+          "slug": "body-fluid-analysis",
+          "name": {
+            "en": "Body Fluid Analysis",
+            "bn": "শরীরের তরল বিশ্লেষণ"
+          },
+          "tests": [
+            [
+              "body-fluid-analysis",
+              "Body Fluid Analysis",
+              "শরীরের তরল বিশ্লেষণ"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "microbiology",
+      "code": "MICRO",
+      "name": {
+        "en": "Microbiology",
+        "bn": "মাইক্রোবায়োলজি"
+      },
+      "categories": [
+        {
+          "slug": "culture-sensitivity",
+          "name": {
+            "en": "Culture & Sensitivity",
+            "bn": "কালচার ও সেনসিটিভিটি"
+          },
+          "tests": [
+            [
+              "blood-culture",
+              "Blood Culture & Sensitivity",
+              "রক্ত কালচার ও সেনসিটিভিটি"
+            ],
+            [
+              "urine-culture-sensitivity",
+              "Urine Culture & Sensitivity",
+              "প্রস্রাব কালচার ও সেনসিটিভিটি"
+            ]
+          ]
+        },
+        {
+          "slug": "bacteriology",
+          "name": {
+            "en": "Bacteriology",
+            "bn": "ব্যাকটেরিওলজি"
+          },
+          "tests": [
+            [
+              "gram-stain",
+              "Gram Stain",
+              "গ্রাম স্টেইন"
+            ]
+          ]
+        },
+        {
+          "slug": "mycology",
+          "name": {
+            "en": "Mycology",
+            "bn": "মাইকোলজি"
+          },
+          "tests": [
+            [
+              "fungal-culture",
+              "Fungal Culture",
+              "ফাঙ্গাল কালচার"
+            ]
+          ]
+        },
+        {
+          "slug": "parasitology",
+          "name": {
+            "en": "Parasitology",
+            "bn": "প্যারাসাইটোলজি"
+          },
+          "tests": [
+            [
+              "malaria-parasite",
+              "Malaria Parasite",
+              "ম্যালেরিয়া পরজীবী পরীক্ষা"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "coagulation",
+      "code": "COAG",
+      "name": {
+        "en": "Coagulation",
+        "bn": "কোয়াগুলেশন"
+      },
+      "categories": [
+        {
+          "slug": "clotting-profile",
+          "name": {
+            "en": "Clotting Profile",
+            "bn": "ক্লটিং প্রোফাইল"
+          },
+          "tests": [
+            [
+              "pt-inr",
+              "PT / INR",
+              "পিটি / আইএনআর"
+            ],
+            [
+              "aptt",
+              "aPTT",
+              "এপিটিটি"
+            ]
+          ]
+        },
+        {
+          "slug": "bleeding-profile",
+          "name": {
+            "en": "Bleeding Profile",
+            "bn": "ব্লিডিং প্রোফাইল"
+          },
+          "tests": [
+            [
+              "bleeding-time",
+              "Bleeding Time",
+              "ব্লিডিং টাইম"
+            ],
+            [
+              "clotting-time",
+              "Clotting Time",
+              "ক্লটিং টাইম"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "molecular-diagnostics",
+      "code": "MOLEC",
+      "name": {
+        "en": "Molecular Diagnostics",
+        "bn": "মলিকিউলার ডায়াগনস্টিকস"
+      },
+      "categories": [
+        {
+          "slug": "pcr",
+          "name": {
+            "en": "PCR",
+            "bn": "পিসিআর"
+          },
+          "tests": [
+            [
+              "pcr-test",
+              "PCR Test",
+              "পিসিআর পরীক্ষা"
+            ]
+          ]
+        },
+        {
+          "slug": "viral-load",
+          "name": {
+            "en": "Viral Load",
+            "bn": "ভাইরাল লোড"
+          },
+          "tests": [
+            [
+              "viral-load-test",
+              "Viral Load Test",
+              "ভাইরাল লোড পরীক্ষা"
+            ]
+          ]
+        },
+        {
+          "slug": "genetic-molecular-tests",
+          "name": {
+            "en": "Genetic / Molecular Tests",
+            "bn": "জেনেটিক / মলিকিউলার পরীক্ষা"
+          },
+          "tests": [
+            [
+              "molecular-test",
+              "Molecular Diagnostic Test",
+              "মলিকিউলার ডায়াগনস্টিক পরীক্ষা"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "histopathology-cytology",
+      "code": "HISTO",
+      "name": {
+        "en": "Histopathology & Cytology",
+        "bn": "হিস্টোপ্যাথোলজি ও সাইটোলজি"
+      },
+      "categories": [
+        {
+          "slug": "biopsy",
+          "name": {
+            "en": "Biopsy",
+            "bn": "বায়োপসি"
+          },
+          "tests": [
+            [
+              "histopathology-biopsy",
+              "Histopathology (Biopsy)",
+              "হিস্টোপ্যাথোলজি (বায়োপসি)"
+            ]
+          ]
+        },
+        {
+          "slug": "fnac",
+          "name": {
+            "en": "FNAC",
+            "bn": "এফএনএসি"
+          },
+          "tests": [
+            [
+              "fnac-test",
+              "FNAC",
+              "এফএনএসি"
+            ]
+          ]
+        },
+        {
+          "slug": "cytology",
+          "name": {
+            "en": "Cytology",
+            "bn": "সাইটোলজি"
+          },
+          "tests": [
+            [
+              "cytology-test",
+              "Cytology Test",
+              "সাইটোলজি পরীক্ষা"
+            ],
+            [
+              "pap-smear",
+              "Pap Smear",
+              "প্যাপ স্মিয়ার"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "blood-bank-transfusion",
+      "code": "BBANK",
+      "name": {
+        "en": "Blood Bank & Transfusion",
+        "bn": "ব্লাড ব্যাংক ও ট্রান্সফিউশন"
+      },
+      "categories": [
+        {
+          "slug": "blood-bank-grouping",
+          "name": {
+            "en": "Blood Grouping",
+            "bn": "রক্তের গ্রুপ নির্ণয়"
+          },
+          "tests": [
+            [
+              "blood-grouping",
+              "Blood Grouping",
+              "রক্তের গ্রুপ নির্ণয়"
+            ]
+          ]
+        },
+        {
+          "slug": "cross-matching",
+          "name": {
+            "en": "Cross Matching",
+            "bn": "ক্রসম্যাচিং"
+          },
+          "tests": [
+            [
+              "cross-match",
+              "Cross Match",
+              "ক্রসম্যাচ"
+            ]
+          ]
+        },
+        {
+          "slug": "compatibility-testing",
+          "name": {
+            "en": "Compatibility Testing",
+            "bn": "কম্প্যাটিবিলিটি পরীক্ষা"
+          },
+          "tests": [
+            [
+              "compatibility-test",
+              "Compatibility Testing",
+              "কম্প্যাটিবিলিটি পরীক্ষা"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "radiology-imaging",
+      "code": "RAD",
+      "name": {
+        "en": "Radiology & Imaging",
+        "bn": "রেডিওলজি ও ইমেজিং"
+      },
+      "categories": [
+        {
+          "slug": "electrocardiography",
+          "name": {
+            "en": "Electrocardiography",
+            "bn": "ইলেক্ট্রোকার্ডিওগ্রাফি"
+          },
+          "tests": [
+            [
+              "ecg",
+              "ECG (12 Lead)",
+              "ইসিজি (১২ লিড)"
+            ]
+          ]
+        },
+        {
+          "slug": "cardiac-imaging",
+          "name": {
+            "en": "Cardiac Imaging",
+            "bn": "কার্ডিয়াক ইমেজিং"
+          },
+          "tests": [
+            [
+              "echo",
+              "Echocardiogram (2D Echo)",
+              "ইকোকার্ডিওগ্রাম (২ডি ইকো)"
+            ]
+          ]
+        },
+        {
+          "slug": "cardiac-monitoring",
+          "name": {
+            "en": "Cardiac Monitoring",
+            "bn": "কার্ডিয়াক মনিটরিং"
+          },
+          "tests": [
+            [
+              "holter",
+              "Holter Monitoring (24 Hour)",
+              "হোল্টার মনিটরিং (২৪ ঘণ্টা)"
+            ]
+          ]
+        },
+        {
+          "slug": "radiography",
+          "name": {
+            "en": "Radiography",
+            "bn": "রেডিওগ্রাফি"
+          },
+          "tests": [
+            [
+              "chest-xray",
+              "Chest X-Ray (PA View)",
+              "চেস্ট এক্স-রে (পিএ ভিউ)"
+            ],
+            [
+              "xray-knee",
+              "X-Ray Knee (AP & Lateral)",
+              "হাঁটুর এক্স-রে (এপি ও ল্যাটারাল)"
+            ]
+          ]
+        },
+        {
+          "slug": "ultrasound",
+          "name": {
+            "en": "Ultrasound",
+            "bn": "আল্ট্রাসাউন্ড"
+          },
+          "tests": [
+            [
+              "ultrasound-abdomen",
+              "Ultrasound Whole Abdomen",
+              "সম্পূর্ণ পেটের আল্ট্রাসাউন্ড"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
