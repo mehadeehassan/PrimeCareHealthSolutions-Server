@@ -1,6 +1,6 @@
 // Shared application bootstrap: validates configuration, connects to MongoDB,
 // prepares default records, and creates the Express application once per process.
-import { env } from './Config/Env.js';
+import { env, validateEnv } from './Config/Env.js';
 import { connectDatabase } from './Config/Database.js';
 import { RoleService } from './Service/RoleService.js';
 import { SettingService } from './Service/SettingService.js';
@@ -12,6 +12,7 @@ let closeAuthDbFn = null;
 export async function getInitializedApp() {
   if (!appPromise) {
     appPromise = (async () => {
+      validateEnv();
       if (env.isProduction && env.allowBootstrapSignup) {
         throw new Error('ALLOW_BOOTSTRAP_SIGNUP must be false in production.');
       }

@@ -5,20 +5,26 @@ import { fileURLToPath } from 'node:url';
 
 dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)) });
 
-const requiredVariables = ['MONGODB_URL', 'BETTER_AUTH_SECRET', 'BETTER_AUTH_URL'];
+const requiredVariables = ['MONGODB_URL', 'DATABASE_NAME', 'BETTER_AUTH_SECRET', 'BETTER_AUTH_URL'];
 
-const missingVariables = requiredVariables.filter(
-  (name) => typeof process.env[name] !== 'string' || process.env[name].trim() === '',
-);
-
-if (missingVariables.length) {
-  throw new Error(
-    `Missing required environment variable(s): ${missingVariables.join(', ')}. See backend/.env.example.`,
+export function validateEnv() {
+  const missingVariables = requiredVariables.filter(
+    (name) => typeof process.env[name] !== 'string' || process.env[name].trim() === '',
   );
+
+  if (missingVariables.length) {
+    throw new Error(
+      `Missing required environment variable(s): ${missingVariables.join(', ')}. See backend/.env.example.`,
+    );
+  }
+
+  if (Buffer.byteLength(process.env.BETTER_AUTH_SECRET, 'utf8') < 32) {
+    throw new Error('BETTER_AUTH_SECRET must be at least 32 characters long.');
+  }
 }
 
-if (Buffer.byteLength(process.env.BETTER_AUTH_SECRET, 'utf8') < 32) {
-  throw new Error('BETTER_AUTH_SECRET must be at least 32 characters long.');
+if (!process.env.VERCEL) {
+  validateEnv();
 }
 
 function listFromEnv(value, fallback = []) {
