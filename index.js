@@ -1,31 +1,16 @@
-// Server entry point: connect to MongoDB, prepare default data, then listen.
+// Server entry point: supports both standalone HTTP server startup and
+// serverless invocation on platforms such as Vercel.
+import { realpathSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { fileURLToPath } from 'node:url';
 import { env } from './Config/Env.js';
-import { connectDatabase, disconnectDatabase } from './Config/Database.js';
-import { RoleService } from './Service/RoleService.js';
-import { SettingService } from './Service/SettingService.js';
-import { HomepageService } from './Service/HomepageService.js';
+import { disconnectDatabase } from './Config/Database.js';
+import { closeAuthDatabaseConnection, getInitializedApp, handleRequest } from './bootstrap.js';
+
+export default handleRequest;
 
 async function start() {
-  if (env.isProduction && env.allowBootstrapSignup) {
-    throw new Error('ALLOW_BOOTSTRAP_SIGNUP must be false in production.');
-  }
-
-  await connectDatabase();
-
-  // Idempotent setup. These calls only create data when it is missing.
-  await RoleService.ensureDefaultRoles();
-  await SettingService.getOrCreate();
-  await HomepageService.getOrCreate();
-
-  // Import the app (and Better Auth) after the database is ready so Better
-  // Auth creates its indexes against a live connection.
-  const [{ createApp }, { closeAuthDatabase }] = await Promise.all([
-    import('./app.js'),
-    import('./Config/Auth.js'),
-  ]);
-
-  const app = createApp();
+  const app = await getInitializedApp();
   const server = createServer(app);
 
   server.on('error', async (error) => {
@@ -39,7 +24,7 @@ async function start() {
 
     try {
       await disconnectDatabase();
-      await closeAuthDatabase();
+      await closeAuthDatabaseConnection();
     } catch (cleanupError) {
       console.error('Error cleaning up after server startup failure', cleanupError);
     }
@@ -59,7 +44,7 @@ async function start() {
     server.close(async () => {
       try {
         await disconnectDatabase();
-        await closeAuthDatabase();
+        await closeAuthDatabaseConnection();
       } catch (error) {
         console.error('Error during shutdown', error);
       }
@@ -74,7 +59,18 @@ async function start() {
   process.on('SIGTERM', () => shutdown('SIGTERM'));
 }
 
-start().catch((error) => {
-  console.error('Failed to start PrimeCare API', error);
-  process.exit(1);
-});
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (!process.env.VERCEL && isMainModule()) {
+  start().catch((error) => {
+    console.error('Failed to start PrimeCare API', error);
+    process.exit(1);
+  });
+}

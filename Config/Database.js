@@ -29,6 +29,10 @@ mongoose.set('toObject', {
 });
 
 export async function connectDatabase() {
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+
   const databaseName = env.databaseName;
   const target = parseMongoTarget(env.mongodbUrl);
   if (target.databaseName && target.databaseName !== databaseName) {
@@ -43,7 +47,7 @@ export async function connectDatabase() {
 
   await mongoose.connect(env.mongodbUrl, {
     dbName: databaseName,
-    serverSelectionTimeoutMS: 10000,
+    serverSelectionTimeoutMS: process.env.VERCEL === '1' ? 5000 : 10000,
   });
   // Build declared indexes (unique slugs, search fields, etc.).
   await Promise.all(Object.values(models).map((model) => model.init()));

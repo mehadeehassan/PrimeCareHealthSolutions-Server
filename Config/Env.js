@@ -66,7 +66,8 @@ export const env = {
   },
   get trustProxy() {
     const value = Number(process.env.TRUST_PROXY);
-    return Number.isFinite(value) && value > 0 ? value : false;
+    if (Number.isFinite(value) && value > 0) return value;
+    return process.env.VERCEL === '1' ? 1 : false;
   },
   get allowBootstrapSignup() {
     return process.env.ALLOW_BOOTSTRAP_SIGNUP === 'true';
