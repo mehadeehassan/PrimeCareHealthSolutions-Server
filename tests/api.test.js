@@ -91,6 +91,43 @@ test('public doctors list starts empty and is paginated', async () => {
   assert.equal(response.body.pagination.total, 0);
 });
 
+test('public page listing is paginated and never returns drafts', async () => {
+  const { Page } = await import('../Models/PageModel.js');
+  const suffix = Date.now().toString();
+  const publishedSlug = `seo-public-page-${suffix}`;
+  const draftSlug = `seo-draft-page-${suffix}`;
+
+  await Page.create([
+    {
+      title: { en: 'Public page', bn: 'প্রকাশিত পৃষ্ঠা' },
+      slug: publishedSlug,
+      status: 'published',
+      type: 'custom',
+      createdBy: 'internal-user-id',
+      updatedBy: 'internal-user-id',
+    },
+    {
+      title: { en: 'Draft page', bn: 'খসড়া পৃষ্ঠা' },
+      slug: draftSlug,
+      status: 'draft',
+      type: 'custom',
+    },
+  ]);
+
+  try {
+    const response = await request(app)
+      .get('/api/v1/pages?status=draft&page=1&limit=1')
+      .expect(200);
+
+    assert.equal(response.body.pagination.total, 1);
+    assert.deepEqual(response.body.data.map((page) => page.slug), [publishedSlug]);
+    assert.equal(response.body.data[0].createdBy, undefined);
+    assert.equal(response.body.data[0].updatedBy, undefined);
+  } finally {
+    await Page.deleteMany({ slug: { $in: [publishedSlug, draftSlug] } });
+  }
+});
+
 test('public contact form accepts a valid message', async () => {
   const response = await request(app)
     .post('/api/v1/contact-messages')
@@ -122,6 +159,50 @@ test('public contact form rejects invalid input', async () => {
   assert.match(response.body.message, /email/i);
 });
 
+test('translation catalogs are public, editable by permission, and preserve ICU messages', async () => {
+  const { Translation } = await import('../Models/TranslationModel.js');
+  await Translation.create({
+    key: 'messages',
+    messages: {
+      en: { common: { count: '{count, plural, one {# item} other {# items}}' } },
+      bn: { common: { count: '{count, plural, one {#টি} other {#টি}}' } },
+    },
+    sourceHash: 'test',
+  });
+
+  const english = await request(app).get('/api/v1/translations/en').expect(200);
+  assert.equal(english.body.data.locale, 'en');
+  assert.equal(
+    english.body.data.messages.common.count,
+    '{count, plural, one {# item} other {# items}}',
+  );
+  assert.match(english.headers['cache-control'], /max-age=60/);
+  await request(app).get('/api/v1/translations/fr').expect(400);
+
+  await request(app).get('/api/v1/admin/translations').expect(401);
+  await request(app)
+    .put('/api/v1/admin/translations')
+    .set(superAdminAuth())
+    .send({
+      messages: {
+        en: { common: { count: '{count, plural, one {# item} other {# items}}' } },
+        bn: { common: { count: '{count, plural, one {#টি} other {#টি}}' } },
+      },
+    })
+    .expect(200);
+
+  const bangla = await request(app).get('/api/v1/translations/bn').expect(200);
+  assert.equal(
+    bangla.body.data.messages.common.count,
+    '{count, plural, one {#টি} other {#টি}}',
+  );
+  await request(app)
+    .put('/api/v1/admin/translations')
+    .set(superAdminAuth())
+    .send({ messages: { en: { common: { count: 'Count' } }, bn: { common: {} } } })
+    .expect(400);
+});
+
 test('admin API rejects requests without a session', async () => {
   const response = await request(app).get('/api/v1/admin/dashboard').expect(401);
   assert.equal(response.body.success, false);
@@ -144,13 +225,13 @@ test('departments can be created and listed', async () => {
     .set(superAdminAuth())
     .send({
       name: { en: 'Cardiology', bn: 'কার্ডিওলজি' },
-      image: { url: '/images/primecare/facilities/clinic-care.jpg', publicId: '' },
+      image: { url: 'https://res.cloudinary.com/test-cloud/image/upload/clinic-care.jpg', publicId: '' },
     })
     .expect(201);
 
   departmentId = created.body.data.id;
   assert.equal(created.body.data.slug, 'cardiology');
-  assert.equal(created.body.data.image.url, '/images/primecare/facilities/clinic-care.jpg');
+  assert.equal(created.body.data.image.url, 'https://res.cloudinary.com/test-cloud/image/upload/clinic-care.jpg');
 
   const list = await request(app)
     .get('/api/v1/admin/departments')
@@ -224,21 +305,42 @@ test('tests without a code do not collide on the sparse unique index', async () 
       categoryIds: [categoryId, secondCategory.body.data.id],
       price: 500,
       status: 'published',
-      image: { url: '/images/primecare/tests/diagnostic-01.jpg', publicId: '' },
+      image: { url: 'https://res.cloudinary.com/test-cloud/image/upload/diagnostic-01.jpg', publicId: '' },
     })
     .expect(201);
   testId = first.body.data.id;
-  assert.equal(first.body.data.image.url, '/images/primecare/tests/diagnostic-01.jpg');
+  assert.equal(first.body.data.image.url, 'https://res.cloudinary.com/test-cloud/image/upload/diagnostic-01.jpg');
   assert.equal(first.body.data.categoryIds.length, 2);
 
   await request(app)
     .post('/api/v1/admin/tests')
     .set(superAdminAuth())
-    .send({ name: { en: 'Blood Sugar' }, departmentId: department.body.data.id, category: categoryId, price: 150 })
+    .send({
+      name: { en: 'Blood Sugar' },
+      departmentId: department.body.data.id,
+      category: categoryId,
+      price: 150,
+      availability: false,
+    })
     .expect(201);
 
   const list = await request(app).get('/api/v1/admin/tests').set(superAdminAuth()).expect(200);
   assert.equal(list.body.pagination.total, 2);
+  const secondTestId = list.body.data.find((item) => item.name.en === 'Blood Sugar').id;
+  await request(app)
+    .patch(`/api/v1/admin/tests/${secondTestId}/status`)
+    .set(superAdminAuth())
+    .send({ status: 'archived' })
+    .expect(200);
+
+  const dashboardCounts = (await request(app)
+    .get('/api/v1/admin/dashboard')
+    .set(superAdminAuth())
+    .expect(200)).body.data.counts;
+  assert.equal(dashboardCounts.tests, 2);
+  assert.deepEqual(dashboardCounts.testStatuses, { published: 1, draft: 0, archived: 1 });
+  assert.deepEqual(dashboardCounts.testAvailability, { available: 1, unavailable: 1 });
+
   const filtered = await request(app).get(`/api/v1/tests?category=${secondCategory.body.data.id}`).expect(200);
   assert.equal(filtered.body.pagination.total, 1);
   const reordered = await request(app).patch('/api/v1/admin/tests/reorder').set(superAdminAuth()).send({ ids: [list.body.data[1].id, list.body.data[0].id] }).expect(200);
@@ -316,7 +418,7 @@ test('homepage can be read publicly and updated by a super admin', async () => {
         slug: 'api-test-package', name: { en: 'API Test Package', bn: 'এপিআই টেস্ট প্যাকেজ' },
         audience: { en: 'Adults', bn: 'প্রাপ্তবয়স্ক' }, description: { en: 'A grouped test offer.', bn: 'একটি সমন্বিত পরীক্ষা প্যাকেজ।' },
         details: { en: 'Includes the created test.', bn: 'তৈরি করা পরীক্ষাটি অন্তর্ভুক্ত।' },
-        image: { url: '/images/test.svg', publicId: '' }, tests: [testId], price: 100, discountPrice: null,
+        image: { url: 'https://res.cloudinary.com/test-cloud/image/upload/package.jpg', publicId: '' }, tests: [testId], price: 100, discountPrice: null,
         status: 'published', displayOrder: 1,
       }],
       doctorHeroSlides: [{
@@ -364,7 +466,7 @@ test('homepage can be read publicly and updated by a super admin', async () => {
     .set(superAdminAuth())
     .send({ healthPackages: [{
       slug: 'invalid-reference-package', name: { en: 'Invalid package' },
-      image: { url: '/images/test.svg', publicId: '' }, tests: ['000000000000000000000000'],
+      image: { url: 'https://res.cloudinary.com/test-cloud/image/upload/test.jpg', publicId: '' }, tests: ['000000000000000000000000'],
       price: 100, status: 'published',
     }] })
     .expect(400);
@@ -384,6 +486,34 @@ test('image upload returns 503 when Cloudinary is not configured', async () => {
   assert.match(response.body.message, /not configured/i);
 });
 
+test('image upload rejects content whose bytes do not match its declared MIME type', async () => {
+  const response = await request(app)
+    .post('/api/v1/admin/uploads/image')
+    .set(superAdminAuth())
+    .field('folder', 'gallery')
+    .attach('image', Buffer.from('not an image'), {
+      filename: 'test.png',
+      contentType: 'image/png',
+    })
+    .expect(400);
+
+  assert.match(response.body.message, /contents do not match/i);
+});
+
+test('Cloudinary deletion refuses an image still referenced by a test', async () => {
+  const publicId = 'primecare/tests/referenced-image';
+  const { Test } = await import('../Models/TestModel.js');
+  await Test.updateOne({ _id: testId }, { $set: { 'image.publicId': publicId } });
+
+  const response = await request(app)
+    .delete('/api/v1/admin/uploads/image')
+    .set(superAdminAuth())
+    .send({ publicId })
+    .expect(409);
+
+  assert.match(response.body.message, /still referenced/i);
+});
+
 test('user management and custom role permissions', async () => {
   const role = await request(app)
     .post('/api/v1/admin/roles')
@@ -391,7 +521,7 @@ test('user management and custom role permissions', async () => {
     .send({
       name: 'content_editor',
       label: 'Content Editor',
-      permissions: ['doctors.view'],
+      permissions: ['doctors.view', 'tests.view'],
     })
     .expect(201);
   assert.equal(role.body.data.name, 'content_editor');
@@ -419,6 +549,13 @@ test('user management and custom role permissions', async () => {
   const editorAuth = { Authorization: `Bearer ${contentUserToken}` };
 
   await request(app).get('/api/v1/admin/doctors').set(editorAuth).expect(200);
+  await request(app).get('/api/v1/admin/tests').set(editorAuth).expect(200);
+  await request(app).post('/api/v1/admin/tests').set(editorAuth).send({}).expect(403);
+  await request(app).patch(`/api/v1/admin/tests/${testId}`).set(editorAuth).send({}).expect(403);
+  await request(app).delete(`/api/v1/admin/tests/${testId}`).set(editorAuth).expect(403);
+  await request(app).patch(`/api/v1/admin/tests/${testId}/review`).set(editorAuth).send({}).expect(403);
+  await request(app).post('/api/v1/admin/uploads/image').set(editorAuth).expect(403);
+  await request(app).get('/api/v1/admin/translations').set(editorAuth).expect(403);
 
   await request(app)
     .post('/api/v1/admin/roles')

@@ -34,6 +34,7 @@ try {
 
   const needsReview = [];
   const info = [];
+  const invalidTestClassifications = new Set();
 
   // --- Departments -------------------------------------------------------
   for (const dept of departments) {
@@ -65,27 +66,32 @@ try {
     const testId = idOf(test._id);
     const label = nameEn(test.name) || test.slug || testId;
     const deptId = idOf(test.departmentId);
-    const categoryIds = (test.categoryIds && test.categoryIds.length ? test.categoryIds : [test.category]).filter(Boolean).map(idOf);
 
     if (!deptId) {
       needsReview.push(`Test "${label}" (${testId}) has no department assigned.`);
+      invalidTestClassifications.add(testId);
     } else if (!departmentById.has(deptId)) {
       needsReview.push(`Test "${label}" (${testId}) references a missing department ${deptId}.`);
+      invalidTestClassifications.add(testId);
     }
 
-    if (categoryIds.length === 0) {
+    const assignedCategoryIds = [...new Set([test.category, ...(test.categoryIds || [])].filter(Boolean).map(idOf))];
+    if (assignedCategoryIds.length === 0) {
       needsReview.push(`Test "${label}" (${testId}) has no category assigned.`);
+      invalidTestClassifications.add(testId);
     }
-    for (const catId of categoryIds) {
+    for (const catId of assignedCategoryIds) {
       const cat = categoryById.get(catId);
       if (!cat) {
         needsReview.push(`Test "${label}" (${testId}) references a missing category ${catId}.`);
+        invalidTestClassifications.add(testId);
         continue;
       }
       const catDept = idOf(cat.departmentId);
       // Ambiguous: a test in department A using a category owned by department B.
       if (deptId && catDept && catDept !== deptId) {
         needsReview.push(`Test "${label}" (${testId}) is in department ${deptId} but category "${nameEn(cat.name)}" belongs to department ${catDept}.`);
+        invalidTestClassifications.add(testId);
       }
     }
 
@@ -122,7 +128,7 @@ try {
   console.log(`  departments: ${departments.length}`);
   console.log(`  categories:  ${categories.length}`);
   console.log(`  tests:       ${tests.length}`);
-  console.log(`  tests in proper Department + Category: ${tests.length - needsReview.filter((n) => n.includes('no department') || n.includes('no category') || n.includes('missing department') || n.includes('missing category')).length}/${tests.length}`);
+  console.log(`  tests in proper Department + Category: ${tests.length - invalidTestClassifications.size}/${tests.length}`);
 
   if (needsReview.length) {
     console.log(`\nNEEDS ADMIN REVIEW (${needsReview.length}):`);

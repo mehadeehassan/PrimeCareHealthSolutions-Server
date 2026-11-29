@@ -15,6 +15,7 @@ import { ContactMessageController } from '../Controller/ContactMessageController
 import { FaqController } from '../Controller/FaqController.js';
 import { TestimonialController } from '../Controller/TestimonialController.js';
 import { SettingController } from '../Controller/SettingController.js';
+import { TranslationController } from '../Controller/TranslationController.js';
 import {
   validateDoctorListQuery,
   validateDoctorSlugParam,
@@ -36,6 +37,7 @@ import {
   validateServiceSlugParam,
 } from '../Validation/ServiceValidation.js';
 import {
+  validatePageListQuery,
   validatePageSlugParam,
 } from '../Validation/PageValidation.js';
 import {
@@ -50,8 +52,15 @@ import {
 import {
   validateTestimonialListQuery,
 } from '../Validation/TestimonialValidation.js';
+import { validateTranslationLocaleParam } from '../Validation/TranslationValidation.js';
 
 export const publicRouter = express.Router();
+
+publicRouter.get(
+  '/translations/:locale',
+  validate({ params: validateTranslationLocaleParam }),
+  asyncHandler(TranslationController.getPublic),
+);
 
 publicRouter.get(
   '/doctors',
@@ -108,6 +117,11 @@ publicRouter.get(
   asyncHandler(ServiceController.getPublic),
 );
 
+publicRouter.get(
+  '/pages',
+  validate({ query: (query) => validatePageListQuery(query, null, { publicOnly: true }) }),
+  asyncHandler(PageController.listPublic),
+);
 publicRouter.get(
   '/pages/:slug',
   validate({ params: validatePageSlugParam }),

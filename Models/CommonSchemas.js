@@ -13,6 +13,13 @@ export const imageSchema = new mongoose.Schema(
   {
     url: { type: String, trim: true, default: '' },
     publicId: { type: String, trim: true, default: '' },
+    altText: { type: localizedTextSchema, default: () => ({ en: '', bn: '' }) },
+    originalFilename: { type: String, trim: true, default: '' },
+    resourceType: { type: String, enum: ['image'], default: 'image' },
+    width: { type: Number, min: 1, default: null },
+    height: { type: Number, min: 1, default: null },
+    format: { type: String, trim: true, default: '' },
+    bytes: { type: Number, min: 0, default: null },
   },
   { _id: false },
 );

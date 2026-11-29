@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { assertLocalDemoEnvironment } from './demo-safety.js';
 
 const DEMO_EMAIL = 'admin@primecare.test';
-const IMAGE = (name) => ({ url: `http://localhost:3000/images/${name}.svg`, publicId: '' });
+const IMAGE = () => ({ url: '', publicId: '' });
 const localized = (en, bn) => ({ en, bn });
 const credentialsFile = resolve(dirname(fileURLToPath(import.meta.url)), '../../docs/demo-credentials.local.md');
 
@@ -621,8 +621,8 @@ async function run() {
         instagram: 'https://example.test/primecare-demo',
         youtube: '', linkedin: '', x: '',
       },
-      logo: { url: 'http://localhost:3000/images/logo.svg', publicId: '' },
-      favicon: { url: 'http://localhost:3000/images/logo.svg', publicId: '' },
+      logo: IMAGE(),
+      favicon: IMAGE(),
       defaultLanguage: 'en',
       currency: 'BDT',
       mapLink: 'https://www.google.com/maps/search/?api=1&query=Kazi+Tower+60+SSK+Road+Feni+3900+Bangladesh',

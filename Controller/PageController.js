@@ -13,6 +13,14 @@ export const PageController = {
     return sendSuccess(res, page, { message: 'Page loaded.' });
   },
 
+  async listPublic(req, res) {
+    const result = await PageService.list(req.validated.query);
+    return sendSuccess(res, result.items, {
+      message: 'Pages loaded.',
+      pagination: result.pagination,
+    });
+  },
+
   async listAdmin(req, res) {
     const result = await PageService.list(req.validated.query);
     return sendSuccess(res, result.items, {

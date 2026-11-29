@@ -12,8 +12,18 @@
         "bn": "হৃদ্‌স্বাস্থ্য পরামর্শ ও হৃদ্‌রোগসংক্রান্ত পরীক্ষার ফল পর্যালোচনা।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-02.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941046/primecare/tests/diagnostic-02-8aea6f7c4f.jpg",
+        "publicId": "primecare/tests/diagnostic-02-8aea6f7c4f",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-02.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 44335,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "heart-pulse",
       "status": "active",
@@ -30,8 +40,18 @@
         "bn": "প্রাপ্তবয়স্কদের সাধারণ চিকিৎসা পরামর্শ ও সমন্বিত ডায়াগনস্টিক ফল পর্যালোচনা।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-06.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941048/primecare/departments/diagnostic-06-169413a243.jpg",
+        "publicId": "primecare/departments/diagnostic-06-169413a243",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-06.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 104284,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "stethoscope",
       "status": "active",
@@ -84,8 +104,18 @@
         "bn": "হাড়, জয়েন্ট ও চলাচলজনিত সমস্যার মূল্যায়ন ও সেবার তথ্য।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-08.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941049/primecare/tests/diagnostic-08-2f4de45c23.jpg",
+        "publicId": "primecare/tests/diagnostic-08-2f4de45c23",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-08.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 83625,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "bone",
       "status": "active",
@@ -102,8 +132,18 @@
         "bn": "স্নায়ুতন্ত্র ও স্নায়ুরোগসংক্রান্ত পরামর্শের তথ্য।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-11.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941050/primecare/departments/diagnostic-11-4a4d3e12a5.jpg",
+        "publicId": "primecare/departments/diagnostic-11-4a4d3e12a5",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-11.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 95408,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "brain",
       "status": "active",
@@ -158,8 +198,18 @@
         "bn": "রক্ত, প্রস্রাব ও অন্যান্য পরীক্ষার নমুনা ও প্রস্তুতির তথ্য।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-01.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941051/primecare/tests/diagnostic-01-cc2c2132c8.jpg",
+        "publicId": "primecare/tests/diagnostic-01-cc2c2132c8",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-01.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 137989,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "flask-conical",
       "status": "active",
@@ -177,8 +227,18 @@
         "bn": "রেডিওলজি ও আল্ট্রাসাউন্ড পরীক্ষার ভিজিট ও রিপোর্টের তথ্য।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-02.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941046/primecare/tests/diagnostic-02-8aea6f7c4f.jpg",
+        "publicId": "primecare/tests/diagnostic-02-8aea6f7c4f",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-02.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 44335,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "flask-conical",
       "status": "active",
@@ -196,8 +256,18 @@
         "bn": "চিকিৎসকের পরামর্শে হৃদ্‌স্পন্দন ও হৃদ্‌যন্ত্রের ইমেজিং পরীক্ষা।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-03.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941053/primecare/gallery/diagnostic-03-9f4d399642.jpg",
+        "publicId": "primecare/gallery/diagnostic-03-9f4d399642",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-03.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 131618,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "flask-conical",
       "status": "active",
@@ -215,8 +285,18 @@
         "bn": "চিকিৎসকের পরামর্শে হরমোনের পরীক্ষাগারভিত্তিক পরিমাপ।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-04.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941054/primecare/tests/diagnostic-04-e07c7aeae5.jpg",
+        "publicId": "primecare/tests/diagnostic-04-e07c7aeae5",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-04.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 104423,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "flask-conical",
       "status": "active",
@@ -234,8 +314,18 @@
         "bn": "সংগৃহীত নমুনায় অণুজীব শনাক্তে কালচারভিত্তিক পরীক্ষা।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+        "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-05.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 92018,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "flask-conical",
       "status": "active",
@@ -253,8 +343,18 @@
         "bn": "প্রজনন ও জরায়ুমুখের স্বাস্থ্যের সঙ্গে সম্পর্কিত ডায়াগনস্টিক সেবা।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-06.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941048/primecare/departments/diagnostic-06-169413a243.jpg",
+        "publicId": "primecare/departments/diagnostic-06-169413a243",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-06.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 104284,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "flask-conical",
       "status": "active",
@@ -272,8 +372,18 @@
         "bn": "চিকিৎসকের পরামর্শে স্ক্রিনিং ও নিয়মিত স্বাস্থ্য মূল্যায়নের বিকল্প।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-07.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941056/primecare/tests/diagnostic-07-a62d7f2041.jpg",
+        "publicId": "primecare/tests/diagnostic-07-a62d7f2041",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-07.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 54651,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "flask-conical",
       "status": "active",
@@ -291,8 +401,18 @@
         "bn": "স্নায়বিক স্বাস্থ্য মূল্যায়নে সহায়ক ডায়াগনস্টিক পরীক্ষা।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-08.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941049/primecare/tests/diagnostic-08-2f4de45c23.jpg",
+        "publicId": "primecare/tests/diagnostic-08-2f4de45c23",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-08.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 83625,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "flask-conical",
       "status": "active",
@@ -328,8 +448,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-01.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941058/primecare/doctors/consultant-01-934b617e9c.jpg",
+        "publicId": "primecare/doctors/consultant-01-934b617e9c",
+        "resourceType": "image",
+        "originalFilename": "consultant-01.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 123694,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -353,8 +483,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-01.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941058/primecare/doctors/consultant-01-934b617e9c.jpg",
+          "publicId": "primecare/doctors/consultant-01-934b617e9c",
+          "resourceType": "image",
+          "originalFilename": "consultant-01.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 123694,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -385,8 +525,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-02.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941059/primecare/doctors/consultant-02-1398e3bdb2.jpg",
+        "publicId": "primecare/doctors/consultant-02-1398e3bdb2",
+        "resourceType": "image",
+        "originalFilename": "consultant-02.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 94095,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -410,8 +560,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-02.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941059/primecare/doctors/consultant-02-1398e3bdb2.jpg",
+          "publicId": "primecare/doctors/consultant-02-1398e3bdb2",
+          "resourceType": "image",
+          "originalFilename": "consultant-02.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 94095,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -442,8 +602,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941060/primecare/doctors/consultant-05-2acdaf9a59.jpg",
+        "publicId": "primecare/doctors/consultant-05-2acdaf9a59",
+        "resourceType": "image",
+        "originalFilename": "consultant-05.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 67778,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -467,8 +637,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-05.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941060/primecare/doctors/consultant-05-2acdaf9a59.jpg",
+          "publicId": "primecare/doctors/consultant-05-2acdaf9a59",
+          "resourceType": "image",
+          "originalFilename": "consultant-05.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 67778,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -499,8 +679,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-04.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941061/primecare/doctors/consultant-04-7e654ef61f.jpg",
+        "publicId": "primecare/doctors/consultant-04-7e654ef61f",
+        "resourceType": "image",
+        "originalFilename": "consultant-04.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 87106,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -524,8 +714,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-04.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941061/primecare/doctors/consultant-04-7e654ef61f.jpg",
+          "publicId": "primecare/doctors/consultant-04-7e654ef61f",
+          "resourceType": "image",
+          "originalFilename": "consultant-04.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 87106,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -556,8 +756,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-03.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941063/primecare/doctors/consultant-03-5a869933ea.jpg",
+        "publicId": "primecare/doctors/consultant-03-5a869933ea",
+        "resourceType": "image",
+        "originalFilename": "consultant-03.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 74850,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -581,8 +791,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-03.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941063/primecare/doctors/consultant-03-5a869933ea.jpg",
+          "publicId": "primecare/doctors/consultant-03-5a869933ea",
+          "resourceType": "image",
+          "originalFilename": "consultant-03.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 74850,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -613,8 +833,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-09.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941064/primecare/doctors/consultant-09-c27f876e37.jpg",
+        "publicId": "primecare/doctors/consultant-09-c27f876e37",
+        "resourceType": "image",
+        "originalFilename": "consultant-09.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 60333,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -638,8 +868,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-09.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941064/primecare/doctors/consultant-09-c27f876e37.jpg",
+          "publicId": "primecare/doctors/consultant-09-c27f876e37",
+          "resourceType": "image",
+          "originalFilename": "consultant-09.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 60333,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -670,8 +910,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-07.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941066/primecare/doctors/consultant-07-73d0186179.jpg",
+        "publicId": "primecare/doctors/consultant-07-73d0186179",
+        "resourceType": "image",
+        "originalFilename": "consultant-07.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 111175,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -695,8 +945,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-07.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941066/primecare/doctors/consultant-07-73d0186179.jpg",
+          "publicId": "primecare/doctors/consultant-07-73d0186179",
+          "resourceType": "image",
+          "originalFilename": "consultant-07.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 111175,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -727,8 +987,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-08.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941067/primecare/doctors/consultant-08-ce20948b8f.jpg",
+        "publicId": "primecare/doctors/consultant-08-ce20948b8f",
+        "resourceType": "image",
+        "originalFilename": "consultant-08.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 49162,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -752,8 +1022,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-08.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941067/primecare/doctors/consultant-08-ce20948b8f.jpg",
+          "publicId": "primecare/doctors/consultant-08-ce20948b8f",
+          "resourceType": "image",
+          "originalFilename": "consultant-08.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 49162,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -784,8 +1064,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-10.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941069/primecare/doctors/consultant-10-8bbca2d441.jpg",
+        "publicId": "primecare/doctors/consultant-10-8bbca2d441",
+        "resourceType": "image",
+        "originalFilename": "consultant-10.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 95626,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -809,8 +1099,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-10.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941069/primecare/doctors/consultant-10-8bbca2d441.jpg",
+          "publicId": "primecare/doctors/consultant-10-8bbca2d441",
+          "resourceType": "image",
+          "originalFilename": "consultant-10.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 95626,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -841,8 +1141,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-06.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941070/primecare/doctors/consultant-06-61d68ccd29.jpg",
+        "publicId": "primecare/doctors/consultant-06-61d68ccd29",
+        "resourceType": "image",
+        "originalFilename": "consultant-06.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 48057,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -866,8 +1176,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-06.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941070/primecare/doctors/consultant-06-61d68ccd29.jpg",
+          "publicId": "primecare/doctors/consultant-06-61d68ccd29",
+          "resourceType": "image",
+          "originalFilename": "consultant-06.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 48057,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -898,8 +1218,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-17.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941072/primecare/doctors/consultant-17-f36f017753.jpg",
+        "publicId": "primecare/doctors/consultant-17-f36f017753",
+        "resourceType": "image",
+        "originalFilename": "consultant-17.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 72202,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -923,8 +1253,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-17.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941072/primecare/doctors/consultant-17-f36f017753.jpg",
+          "publicId": "primecare/doctors/consultant-17-f36f017753",
+          "resourceType": "image",
+          "originalFilename": "consultant-17.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 72202,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -955,8 +1295,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-11.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941073/primecare/doctors/consultant-11-d9147f31ec.jpg",
+        "publicId": "primecare/doctors/consultant-11-d9147f31ec",
+        "resourceType": "image",
+        "originalFilename": "consultant-11.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 90590,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -980,8 +1330,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-11.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941073/primecare/doctors/consultant-11-d9147f31ec.jpg",
+          "publicId": "primecare/doctors/consultant-11-d9147f31ec",
+          "resourceType": "image",
+          "originalFilename": "consultant-11.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 90590,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -1012,8 +1372,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-13.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941074/primecare/doctors/consultant-13-1bafec1d68.jpg",
+        "publicId": "primecare/doctors/consultant-13-1bafec1d68",
+        "resourceType": "image",
+        "originalFilename": "consultant-13.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 102501,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -1037,8 +1407,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-13.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941074/primecare/doctors/consultant-13-1bafec1d68.jpg",
+          "publicId": "primecare/doctors/consultant-13-1bafec1d68",
+          "resourceType": "image",
+          "originalFilename": "consultant-13.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 102501,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -1069,8 +1449,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-14.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941076/primecare/doctors/consultant-14-6bd78bc23d.jpg",
+        "publicId": "primecare/doctors/consultant-14-6bd78bc23d",
+        "resourceType": "image",
+        "originalFilename": "consultant-14.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 90458,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -1094,8 +1484,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-14.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941076/primecare/doctors/consultant-14-6bd78bc23d.jpg",
+          "publicId": "primecare/doctors/consultant-14-6bd78bc23d",
+          "resourceType": "image",
+          "originalFilename": "consultant-14.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 90458,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -1126,8 +1526,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-18.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941077/primecare/doctors/consultant-18-c330c9f148.jpg",
+        "publicId": "primecare/doctors/consultant-18-c330c9f148",
+        "resourceType": "image",
+        "originalFilename": "consultant-18.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 61383,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -1151,8 +1561,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-18.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941077/primecare/doctors/consultant-18-c330c9f148.jpg",
+          "publicId": "primecare/doctors/consultant-18-c330c9f148",
+          "resourceType": "image",
+          "originalFilename": "consultant-18.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 61383,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     },
@@ -1183,8 +1603,18 @@
       "registrationNumber": "",
       "registrationCouncil": "",
       "image": {
-        "url": "/images/primecare/doctors/consultant-15.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941078/primecare/doctors/consultant-15-a07ba7e0ae.jpg",
+        "publicId": "primecare/doctors/consultant-15-a07ba7e0ae",
+        "resourceType": "image",
+        "originalFilename": "consultant-15.jpg",
+        "width": 720,
+        "height": 900,
+        "format": "jpg",
+        "bytes": 95589,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "visitingSchedule": [],
       "appointmentPhone": "",
@@ -1208,8 +1638,18 @@
           "Feni"
         ],
         "ogImage": {
-          "url": "/images/primecare/doctors/consultant-15.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941078/primecare/doctors/consultant-15-a07ba7e0ae.jpg",
+          "publicId": "primecare/doctors/consultant-15-a07ba7e0ae",
+          "resourceType": "image",
+          "originalFilename": "consultant-15.jpg",
+          "width": 720,
+          "height": 900,
+          "format": "jpg",
+          "bytes": 95589,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         }
       }
     }
@@ -1243,8 +1683,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-07.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941056/primecare/tests/diagnostic-07-a62d7f2041.jpg",
+        "publicId": "primecare/tests/diagnostic-07-a62d7f2041",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-07.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 54651,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": true,
       "status": "published",
@@ -1278,8 +1728,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-10.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941080/primecare/tests/diagnostic-10-d87955ed95.jpg",
+        "publicId": "primecare/tests/diagnostic-10-d87955ed95",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-10.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 147097,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": true,
       "status": "published",
@@ -1313,8 +1773,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+        "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-05.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 92018,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": true,
       "status": "published",
@@ -1348,8 +1818,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-01.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941051/primecare/tests/diagnostic-01-cc2c2132c8.jpg",
+        "publicId": "primecare/tests/diagnostic-01-cc2c2132c8",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-01.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 137989,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1383,8 +1863,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-10.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941080/primecare/tests/diagnostic-10-d87955ed95.jpg",
+        "publicId": "primecare/tests/diagnostic-10-d87955ed95",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-10.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 147097,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1418,8 +1908,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+        "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-05.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 92018,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1453,8 +1953,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-10.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941080/primecare/tests/diagnostic-10-d87955ed95.jpg",
+        "publicId": "primecare/tests/diagnostic-10-d87955ed95",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-10.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 147097,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1488,8 +1998,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-01.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941051/primecare/tests/diagnostic-01-cc2c2132c8.jpg",
+        "publicId": "primecare/tests/diagnostic-01-cc2c2132c8",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-01.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 137989,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1523,8 +2043,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+        "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-05.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 92018,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1558,8 +2088,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-02.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941046/primecare/tests/diagnostic-02-8aea6f7c4f.jpg",
+        "publicId": "primecare/tests/diagnostic-02-8aea6f7c4f",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-02.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 44335,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": true,
       "status": "published",
@@ -1593,8 +2133,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-08.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941049/primecare/tests/diagnostic-08-2f4de45c23.jpg",
+        "publicId": "primecare/tests/diagnostic-08-2f4de45c23",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-08.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 83625,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1628,8 +2178,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-04.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941054/primecare/tests/diagnostic-04-e07c7aeae5.jpg",
+        "publicId": "primecare/tests/diagnostic-04-e07c7aeae5",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-04.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 104423,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1663,8 +2223,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-01.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941051/primecare/tests/diagnostic-01-cc2c2132c8.jpg",
+        "publicId": "primecare/tests/diagnostic-01-cc2c2132c8",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-01.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 137989,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1698,8 +2268,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-10.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941080/primecare/tests/diagnostic-10-d87955ed95.jpg",
+        "publicId": "primecare/tests/diagnostic-10-d87955ed95",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-10.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 147097,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1733,8 +2313,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+        "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-05.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 92018,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1768,8 +2358,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-01.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941051/primecare/tests/diagnostic-01-cc2c2132c8.jpg",
+        "publicId": "primecare/tests/diagnostic-01-cc2c2132c8",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-01.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 137989,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1803,8 +2403,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+        "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-05.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 92018,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1838,8 +2448,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-10.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941080/primecare/tests/diagnostic-10-d87955ed95.jpg",
+        "publicId": "primecare/tests/diagnostic-10-d87955ed95",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-10.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 147097,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1873,8 +2493,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+        "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-05.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 92018,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1908,8 +2538,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-07.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941056/primecare/tests/diagnostic-07-a62d7f2041.jpg",
+        "publicId": "primecare/tests/diagnostic-07-a62d7f2041",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-07.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 54651,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1943,8 +2583,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+        "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-05.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 92018,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -1978,8 +2628,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-02.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941046/primecare/tests/diagnostic-02-8aea6f7c4f.jpg",
+        "publicId": "primecare/tests/diagnostic-02-8aea6f7c4f",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-02.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 44335,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -2013,8 +2673,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-09.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941081/primecare/gallery/diagnostic-09-fd6f73e564.jpg",
+        "publicId": "primecare/gallery/diagnostic-09-fd6f73e564",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-09.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 80584,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "published",
@@ -2048,8 +2718,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-01.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941051/primecare/tests/diagnostic-01-cc2c2132c8.jpg",
+        "publicId": "primecare/tests/diagnostic-01-cc2c2132c8",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-01.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 137989,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "draft",
@@ -2083,8 +2763,18 @@
         "diagnostic test"
       ],
       "image": {
-        "url": "/images/primecare/tests/diagnostic-08.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941049/primecare/tests/diagnostic-08-2f4de45c23.jpg",
+        "publicId": "primecare/tests/diagnostic-08-2f4de45c23",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-08.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 83625,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "featured": false,
       "status": "archived",
@@ -2107,8 +2797,18 @@
         "bn": "আপনার এলাকা ও নির্দিষ্ট পরীক্ষার জন্য বাসায় নমুনা সংগ্রহ করা যায় কি না কেন্দ্রে জেনে নিন।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-07.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941056/primecare/tests/diagnostic-07-a62d7f2041.jpg",
+        "publicId": "primecare/tests/diagnostic-07-a62d7f2041",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-07.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 54651,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "heart-pulse",
       "status": "published",
@@ -2130,8 +2830,18 @@
         "bn": "কোন এক্স-রে ভিউ দরকার, ভিজিটের ব্যবস্থা ও বর্তমান প্রাপ্যতা নিশ্চিত করতে কেন্দ্রে যোগাযোগ করুন।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-08.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941049/primecare/tests/diagnostic-08-2f4de45c23.jpg",
+        "publicId": "primecare/tests/diagnostic-08-2f4de45c23",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-08.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 83625,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "heart-pulse",
       "status": "published",
@@ -2153,8 +2863,18 @@
         "bn": "ECG পরীক্ষার সময় এবং ভিজিটের আগে চিকিৎসকের কোনো নির্দেশনা আছে কি না কেন্দ্রে জেনে নিন।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-02.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941046/primecare/tests/diagnostic-02-8aea6f7c4f.jpg",
+        "publicId": "primecare/tests/diagnostic-02-8aea6f7c4f",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-02.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 44335,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "heart-pulse",
       "status": "published",
@@ -2176,8 +2896,18 @@
         "bn": "প্রয়োজনীয় স্ক্যান, অ্যাপয়েন্টমেন্টের সময় ও প্রস্তুতির নির্দেশনা কেন্দ্র বা রেফারকারী চিকিৎসকের সঙ্গে নিশ্চিত করুন।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-04.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941054/primecare/tests/diagnostic-04-e07c7aeae5.jpg",
+        "publicId": "primecare/tests/diagnostic-04-e07c7aeae5",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-04.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 104423,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "heart-pulse",
       "status": "published",
@@ -2199,8 +2929,18 @@
         "bn": "নমুনা ও রিপোর্টের তথ্যের জন্য প্রতিটি পরীক্ষার বিবরণ দেখুন; প্রস্তুতি পরীক্ষার নির্দেশনাকারী চিকিৎসকের সঙ্গে নিশ্চিত করুন।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+        "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-05.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 92018,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "heart-pulse",
       "status": "published",
@@ -2222,8 +2962,18 @@
         "bn": "বর্তমানে কোন স্ক্রিনিং বিকল্প ও পরীক্ষা অন্তর্ভুক্ত আছে জেনে নিন; যোগ্য চিকিৎসকের পরামর্শে পরীক্ষা বেছে নিন।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-02.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941046/primecare/tests/diagnostic-02-8aea6f7c4f.jpg",
+        "publicId": "primecare/tests/diagnostic-02-8aea6f7c4f",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-02.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 44335,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "heart-pulse",
       "status": "published",
@@ -2245,8 +2995,18 @@
         "bn": "সেবার এলাকা, সময়সূচি এবং বাসায় ECG সেবা পাওয়া যায় কি না নিশ্চিত করতে কেন্দ্রে যোগাযোগ করুন।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-06.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941048/primecare/departments/diagnostic-06-169413a243.jpg",
+        "publicId": "primecare/departments/diagnostic-06-169413a243",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-06.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 104284,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "heart-pulse",
       "status": "published",
@@ -2268,8 +3028,18 @@
         "bn": "প্রয়োজনীয় পরীক্ষা, সম্মতি প্রক্রিয়া, অ্যাপয়েন্টমেন্ট ও রিপোর্টের ব্যবস্থা কেন্দ্রে নিশ্চিত করুন।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+        "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-05.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 92018,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "heart-pulse",
       "status": "published",
@@ -2291,8 +3061,18 @@
         "bn": "আপনার পরীক্ষার রিপোর্ট দেখার বা সংগ্রহের কোন পদ্ধতি উপলভ্য তা কেন্দ্রে জেনে নিন।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-09.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941081/primecare/gallery/diagnostic-09-fd6f73e564.jpg",
+        "publicId": "primecare/gallery/diagnostic-09-fd6f73e564",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-09.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 80584,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "heart-pulse",
       "status": "published",
@@ -2314,8 +3094,18 @@
         "bn": "আপনার বয়স, স্বাস্থ্য-ইতিহাস ও উদ্বেগ বিবেচনা করতে পারেন এমন যোগ্য স্বাস্থ্যসেবা পেশাজীবীর সঙ্গে স্ক্রিনিং নিয়ে আলোচনা করুন।"
       },
       "image": {
-        "url": "/images/primecare/facilities/clinic-care.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941081/primecare/gallery/diagnostic-09-fd6f73e564.jpg",
+        "publicId": "primecare/gallery/diagnostic-09-fd6f73e564",
+        "resourceType": "image",
+        "originalFilename": "clinic-care.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 80584,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "icon": "heart-pulse",
       "status": "draft",
@@ -2331,8 +3121,18 @@
       },
       "category": "Facilities",
       "image": {
-        "url": "/images/primecare/facilities/diagnostic-center.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941083/primecare/gallery/diagnostic-center-842727d06f.jpg",
+        "publicId": "primecare/gallery/diagnostic-center-842727d06f",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-center.jpg",
+        "width": 1400,
+        "height": 1000,
+        "format": "jpg",
+        "bytes": 213110,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating reception and patient guidance; this is not a photograph of the PrimeCare premises.",
@@ -2348,8 +3148,18 @@
       },
       "category": "Laboratory",
       "image": {
-        "url": "/images/primecare/tests/diagnostic-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+        "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-05.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 92018,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating clinical laboratory; this is not a photograph of the PrimeCare premises.",
@@ -2365,8 +3175,18 @@
       },
       "category": "Imaging",
       "image": {
-        "url": "/images/primecare/tests/diagnostic-11.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941050/primecare/departments/diagnostic-11-4a4d3e12a5.jpg",
+        "publicId": "primecare/departments/diagnostic-11-4a4d3e12a5",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-11.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 95408,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating diagnostic imaging suite; this is not a photograph of the PrimeCare premises.",
@@ -2382,8 +3202,18 @@
       },
       "category": "Patient Services",
       "image": {
-        "url": "/images/primecare/facilities/diagnostic-center.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941083/primecare/gallery/diagnostic-center-842727d06f.jpg",
+        "publicId": "primecare/gallery/diagnostic-center-842727d06f",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-center.jpg",
+        "width": 1400,
+        "height": 1000,
+        "format": "jpg",
+        "bytes": 213110,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating patient waiting area; this is not a photograph of the PrimeCare premises.",
@@ -2399,8 +3229,18 @@
       },
       "category": "Facilities",
       "image": {
-        "url": "/images/primecare/tests/diagnostic-07.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941056/primecare/tests/diagnostic-07-a62d7f2041.jpg",
+        "publicId": "primecare/tests/diagnostic-07-a62d7f2041",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-07.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 54651,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating sample collection room; this is not a photograph of the PrimeCare premises.",
@@ -2416,8 +3256,18 @@
       },
       "category": "Laboratory",
       "image": {
-        "url": "/images/primecare/homepage/about-lab.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941084/primecare/homepage/about-lab-c2e105e3ec.jpg",
+        "publicId": "primecare/homepage/about-lab-c2e105e3ec",
+        "resourceType": "image",
+        "originalFilename": "about-lab.jpg",
+        "width": 1400,
+        "height": 1000,
+        "format": "jpg",
+        "bytes": 184681,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating specimen processing; this is not a photograph of the PrimeCare premises.",
@@ -2433,8 +3283,18 @@
       },
       "category": "Imaging",
       "image": {
-        "url": "/images/primecare/tests/diagnostic-08.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941049/primecare/tests/diagnostic-08-2f4de45c23.jpg",
+        "publicId": "primecare/tests/diagnostic-08-2f4de45c23",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-08.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 83625,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating digital radiography; this is not a photograph of the PrimeCare premises.",
@@ -2450,8 +3310,18 @@
       },
       "category": "Patient Services",
       "image": {
-        "url": "/images/primecare/tests/diagnostic-02.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941046/primecare/tests/diagnostic-02-8aea6f7c4f.jpg",
+        "publicId": "primecare/tests/diagnostic-02-8aea6f7c4f",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-02.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 44335,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating cardiac diagnostics; this is not a photograph of the PrimeCare premises.",
@@ -2467,8 +3337,18 @@
       },
       "category": "Facilities",
       "image": {
-        "url": "/images/primecare/tests/diagnostic-03.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941053/primecare/gallery/diagnostic-03-9f4d399642.jpg",
+        "publicId": "primecare/gallery/diagnostic-03-9f4d399642",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-03.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 131618,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating consultation room; this is not a photograph of the PrimeCare premises.",
@@ -2484,8 +3364,18 @@
       },
       "category": "Laboratory",
       "image": {
-        "url": "/images/primecare/tests/diagnostic-04.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941054/primecare/tests/diagnostic-04-e07c7aeae5.jpg",
+        "publicId": "primecare/tests/diagnostic-04-e07c7aeae5",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-04.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 104423,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating ultrasound suite; this is not a photograph of the PrimeCare premises.",
@@ -2501,8 +3391,18 @@
       },
       "category": "Imaging",
       "image": {
-        "url": "/images/primecare/facilities/clinic-care.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941081/primecare/gallery/diagnostic-09-fd6f73e564.jpg",
+        "publicId": "primecare/gallery/diagnostic-09-fd6f73e564",
+        "resourceType": "image",
+        "originalFilename": "clinic-care.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 80584,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating patient support desk; this is not a photograph of the PrimeCare premises.",
@@ -2518,8 +3418,18 @@
       },
       "category": "Patient Services",
       "image": {
-        "url": "/images/primecare/tests/diagnostic-10.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941080/primecare/tests/diagnostic-10-d87955ed95.jpg",
+        "publicId": "primecare/tests/diagnostic-10-d87955ed95",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-10.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 147097,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating laboratory equipment; this is not a photograph of the PrimeCare premises.",
@@ -2535,8 +3445,18 @@
       },
       "category": "Facilities",
       "image": {
-        "url": "/images/primecare/facilities/diagnostic-center.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941083/primecare/gallery/diagnostic-center-842727d06f.jpg",
+        "publicId": "primecare/gallery/diagnostic-center-842727d06f",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-center.jpg",
+        "width": 1400,
+        "height": 1000,
+        "format": "jpg",
+        "bytes": 213110,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating accessible entrance; this is not a photograph of the PrimeCare premises.",
@@ -2552,8 +3472,18 @@
       },
       "category": "Laboratory",
       "image": {
-        "url": "/images/primecare/tests/diagnostic-09.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941081/primecare/gallery/diagnostic-09-fd6f73e564.jpg",
+        "publicId": "primecare/gallery/diagnostic-09-fd6f73e564",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-09.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 80584,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating report collection; this is not a photograph of the PrimeCare premises.",
@@ -2569,8 +3499,18 @@
       },
       "category": "Imaging",
       "image": {
-        "url": "/images/primecare/tests/diagnostic-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+        "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-05.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 92018,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating quality control; this is not a photograph of the PrimeCare premises.",
@@ -2586,8 +3526,18 @@
       },
       "category": "Patient Services",
       "image": {
-        "url": "/images/primecare/facilities/diagnostic-center.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941083/primecare/gallery/diagnostic-center-842727d06f.jpg",
+        "publicId": "primecare/gallery/diagnostic-center-842727d06f",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-center.jpg",
+        "width": 1400,
+        "height": 1000,
+        "format": "jpg",
+        "bytes": 213110,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating imaging reception; this is not a photograph of the PrimeCare premises.",
@@ -2603,8 +3553,18 @@
       },
       "category": "Facilities",
       "image": {
-        "url": "/images/primecare/tests/diagnostic-06.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941048/primecare/departments/diagnostic-06-169413a243.jpg",
+        "publicId": "primecare/departments/diagnostic-06-169413a243",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-06.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 104284,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating health assessment area; this is not a photograph of the PrimeCare premises.",
@@ -2620,8 +3580,18 @@
       },
       "category": "Laboratory",
       "image": {
-        "url": "/images/primecare/facilities/diagnostic-center.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941083/primecare/gallery/diagnostic-center-842727d06f.jpg",
+        "publicId": "primecare/gallery/diagnostic-center-842727d06f",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-center.jpg",
+        "width": 1400,
+        "height": 1000,
+        "format": "jpg",
+        "bytes": 213110,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating patient lounge; this is not a photograph of the PrimeCare premises.",
@@ -2637,8 +3607,18 @@
       },
       "category": "Imaging",
       "image": {
-        "url": "/images/primecare/tests/diagnostic-03.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941053/primecare/gallery/diagnostic-03-9f4d399642.jpg",
+        "publicId": "primecare/gallery/diagnostic-03-9f4d399642",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-03.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 131618,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating consultation facilities; this is not a photograph of the PrimeCare premises.",
@@ -2654,8 +3634,18 @@
       },
       "category": "Patient Services",
       "image": {
-        "url": "/images/primecare/tests/diagnostic-05.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+        "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-05.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 92018,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "caption": {
         "en": "Representative image illustrating laboratory workflow; this is not a photograph of the PrimeCare premises.",
@@ -3210,12 +4200,32 @@
       "x": ""
     },
     "logo": {
-      "url": "/images/logo.svg",
-      "publicId": ""
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941085/primecare/site/logo.png",
+      "publicId": "primecare/site/logo",
+      "resourceType": "image",
+      "originalFilename": "logo.svg",
+      "width": 960,
+      "height": 224,
+      "format": "png",
+      "bytes": 31502,
+      "altText": {
+        "en": "",
+        "bn": ""
+      }
     },
     "favicon": {
-      "url": "/images/logo.svg",
-      "publicId": ""
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941085/primecare/site/logo.png",
+      "publicId": "primecare/site/logo",
+      "resourceType": "image",
+      "originalFilename": "logo.svg",
+      "width": 960,
+      "height": 224,
+      "format": "png",
+      "bytes": 31502,
+      "altText": {
+        "en": "",
+        "bn": ""
+      }
     },
     "defaultLanguage": "en",
     "currency": "BDT",
@@ -3237,8 +4247,18 @@
         "bn": "ফেনীর প্রাণকেন্দ্রে ডায়াগনস্টিক সেবা ও রোগী নির্দেশনা।"
       },
       "image": {
-        "url": "/images/primecare/homepage/about-lab.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941084/primecare/homepage/about-lab-c2e105e3ec.jpg",
+        "publicId": "primecare/homepage/about-lab-c2e105e3ec",
+        "resourceType": "image",
+        "originalFilename": "about-lab.jpg",
+        "width": 1400,
+        "height": 1000,
+        "format": "jpg",
+        "bytes": 184681,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "ctaLabel": {
         "en": "Book an appointment",
@@ -3483,8 +4503,18 @@
         "bn": "আমাদের সেবাপ্রাপ্ত এলাকার মানুষের জন্য স্পষ্ট ও যত্নশীল ডায়াগনস্টিক সেবা খুঁজে পাওয়া ও গ্রহণ করা সহজ করা।"
       },
       "image": {
-        "url": "/images/primecare/tests/diagnostic-10.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941080/primecare/tests/diagnostic-10-d87955ed95.jpg",
+        "publicId": "primecare/tests/diagnostic-10-d87955ed95",
+        "resourceType": "image",
+        "originalFilename": "diagnostic-10.jpg",
+        "width": 1000,
+        "height": 680,
+        "format": "jpg",
+        "bytes": 147097,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       },
       "imageAlt": {
         "en": "A laboratory technician working with diagnostic samples and bench equipment.",
@@ -3511,8 +4541,18 @@
           "bn": "CBC, ফাস্টিং ব্লাড সুগার, লিপিড প্রোফাইল এবং ইউরিন R/E অন্তর্ভুক্ত। প্রদর্শিত মূল্য অন্তর্ভুক্ত পরীক্ষাগুলোর বর্তমান মূল্যের যোগফল; কোনো প্যাকেজ ছাড় প্রয়োগ করা হয়নি।"
         },
         "image": {
-          "url": "/images/primecare/tests/diagnostic-07.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941056/primecare/tests/diagnostic-07-a62d7f2041.jpg",
+          "publicId": "primecare/tests/diagnostic-07-a62d7f2041",
+          "resourceType": "image",
+          "originalFilename": "diagnostic-07.jpg",
+          "width": 1000,
+          "height": 680,
+          "format": "jpg",
+          "bytes": 54651,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         },
         "testSlugs": [
           "cbc",
@@ -3544,8 +4584,18 @@
           "bn": "ফাস্টিং ব্লাড সুগার, HbA1c, লিপিড প্রোফাইল এবং লিভার ফাংশন পরীক্ষা অন্তর্ভুক্ত। প্রস্তুতির জন্য চিকিৎসকের নির্দেশনা অনুসরণ করুন। প্রদর্শিত মূল্য অন্তর্ভুক্ত পরীক্ষাগুলোর বর্তমান মূল্যের যোগফল; কোনো প্যাকেজ ছাড় প্রয়োগ করা হয়নি।"
         },
         "image": {
-          "url": "/images/primecare/tests/diagnostic-10.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941080/primecare/tests/diagnostic-10-d87955ed95.jpg",
+          "publicId": "primecare/tests/diagnostic-10-d87955ed95",
+          "resourceType": "image",
+          "originalFilename": "diagnostic-10.jpg",
+          "width": 1000,
+          "height": 680,
+          "format": "jpg",
+          "bytes": 147097,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         },
         "testSlugs": [
           "fasting-blood-sugar",
@@ -3577,8 +4627,18 @@
           "bn": "ECG, লিপিড প্রোফাইল, CBC এবং ক্রিয়েটিনিন অন্তর্ভুক্ত। এই প্যাকেজ চিকিৎসকের পরামর্শ বা ক্লিনিক্যাল ব্যাখ্যার বিকল্প নয়। প্রদর্শিত মূল্য অন্তর্ভুক্ত পরীক্ষাগুলোর বর্তমান মূল্যের যোগফল; কোনো প্যাকেজ ছাড় প্রয়োগ করা হয়নি।"
         },
         "image": {
-          "url": "/images/primecare/tests/diagnostic-02.jpg",
-          "publicId": ""
+          "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941046/primecare/tests/diagnostic-02-8aea6f7c4f.jpg",
+          "publicId": "primecare/tests/diagnostic-02-8aea6f7c4f",
+          "resourceType": "image",
+          "originalFilename": "diagnostic-02.jpg",
+          "width": 1000,
+          "height": 680,
+          "format": "jpg",
+          "bytes": 44335,
+          "altText": {
+            "en": "",
+            "bn": ""
+          }
         },
         "testSlugs": [
           "ecg",
@@ -3608,8 +4668,18 @@
         "patient guidance"
       ],
       "ogImage": {
-        "url": "/images/primecare/homepage/about-lab.jpg",
-        "publicId": ""
+        "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941084/primecare/homepage/about-lab-c2e105e3ec.jpg",
+        "publicId": "primecare/homepage/about-lab-c2e105e3ec",
+        "resourceType": "image",
+        "originalFilename": "about-lab.jpg",
+        "width": 1400,
+        "height": 1000,
+        "format": "jpg",
+        "bytes": 184681,
+        "altText": {
+          "en": "",
+          "bn": ""
+        }
       }
     },
     "doctorHeroSlides": [

@@ -103,12 +103,25 @@ async function validateSourceReferences(content) {
     }
     if (!value || typeof value !== 'object') return;
     if (typeof value.url === 'string' && Object.hasOwn(value, 'publicId') && value.url) {
-      if (!value.url.startsWith('/') || value.url.startsWith('//')) throw new Error(`${path} must use a local root-relative image path.`);
-      const file = resolve(frontendPublic, value.url.slice(1));
-      if (!file.startsWith(`${frontendPublic}${sep}`)) throw new Error(`${path} image path escapes frontend/public.`);
-      if (!checkedAssets.has(file)) {
-        try { await access(file); } catch { throw new Error(`${path} image does not exist: ${value.url}`); }
-        checkedAssets.add(file);
+      if (value.url.startsWith('/')) {
+        if (value.url.startsWith('//')) throw new Error(`${path} must use a same-origin image path.`);
+        const file = resolve(frontendPublic, value.url.slice(1));
+        if (!file.startsWith(`${frontendPublic}${sep}`)) throw new Error(`${path} image path escapes frontend/public.`);
+        if (!checkedAssets.has(file)) {
+          try { await access(file); } catch { throw new Error(`${path} image does not exist: ${value.url}`); }
+          checkedAssets.add(file);
+        }
+      } else {
+        let imageUrl;
+        try { imageUrl = new URL(value.url); } catch { throw new Error(`${path} must use a local image or secure Cloudinary URL.`); }
+        if (
+          imageUrl.protocol !== 'https:' ||
+          imageUrl.hostname !== 'res.cloudinary.com' ||
+          typeof value.publicId !== 'string' ||
+          !value.publicId.startsWith('primecare/')
+        ) {
+          throw new Error(`${path} must use a secure PrimeCare Cloudinary image URL.`);
+        }
       }
     }
     for (const [key, child] of Object.entries(value)) await visit(child, `${path}.${key}`);

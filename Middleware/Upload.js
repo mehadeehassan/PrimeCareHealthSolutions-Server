@@ -7,8 +7,8 @@ export const imageUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: IMAGE_UPLOAD_LIMIT_BYTES, files: 1 },
   fileFilter(_req, file, callback) {
-    if (!file.mimetype || !file.mimetype.startsWith('image/')) {
-      return callback(new AppError(400, 'Only image files can be uploaded.'));
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype)) {
+      return callback(new AppError(400, 'Only JPEG, PNG or WebP images can be uploaded.'));
     }
     return callback(null, true);
   },

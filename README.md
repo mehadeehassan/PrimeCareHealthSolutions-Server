@@ -107,6 +107,20 @@ npm run verify:atlas
 
 The Atlas migration accepts only MongoDB Atlas and the exact database name `primecare`. It verifies the selected database before importing, validates records through existing backend validators and services, resolves department/category/homepage references, preserves and skips administrator-managed content, and never deletes records. It does not create or alter Better Auth accounts, passwords, sessions, contact messages, or activity records. `verify:atlas` reports actual collection counts and checks content relationships. See `data/README.md` for source identities and image paths. The separate local database helper remains available only for isolated legacy/demo workflows.
 
+### Translation catalog migration and management
+
+The English and Bangla catalogs are stored together in the Atlas `translations` collection under the `messages` key. Before a production migration, create a private full-database backup outside the repository, then apply the idempotent migration and verify it:
+
+```bash
+NODE_ENV=development npm run backup:atlas -- --output-dir=/absolute/private/backup-directory
+NODE_ENV=development npm run migrate:translations -- --apply --source-dir=/absolute/private/catalog-source --backup-manifest=/absolute/private/backup-directory/backup.json.gz.manifest.json
+npm run verify:atlas
+```
+
+The translation migration refuses non-Atlas targets and any database other than `primecare`; writes require a verified private backup manifest. It preserves an existing valid catalog, enforces identical English/Bangla message keys, and additively grants `translations.view` and `translations.update` to the existing `admin` role. Public catalogs are served at `GET /api/v1/translations/:locale` with a 60-second public cache. Admins manage both catalogs through `GET` and `PUT` /api/v1/admin/translations; the Admin API enforces the respective permissions. The migration script has no repository source-file dependency: supply `en.json` and `bn.json` from a private archive or staging directory with `--source-dir`.
+
+Production database connections disable automatic collection and index creation and skip per-model initialization to avoid repeating that work in each serverless instance. Apply any new schema indexes through a deliberate database migration before deploying code that depends on them.
+
 ### Step 6 — Check it is alive
 
 ```bash
@@ -155,6 +169,8 @@ Never commit `.env`. It is already listed in `.gitignore`.
 | `npm run seed` | Creates default roles, settings and homepage content if missing. Safe to run repeatedly. |
 | `npm run seed:content` | Validates and idempotently migrates the structured website content to the explicitly named Atlas database. |
 | `npm run verify:atlas` | Reports actual collection counts from the explicitly named Atlas database. |
+| `npm run backup:atlas -- --output-dir=...` | Creates and verifies a private Extended JSON backup of Atlas documents, collection options, and indexes. |
+| `npm run migrate:translations -- --apply --source-dir=... --backup-manifest=...` | Idempotently imports the bilingual translation catalog to Atlas and grants the Admin role translation permissions. |
 | `npm run create-super-admin -- ...` | Creates the first Super Admin. |
 | `npm run create:demo-admin` | Creates the local-only `admin@primecare.test` demo Super Admin and prints its generated password. |
 | `npm run seed:demo` | Seeds fictional bilingual demo records for the Admin and public website. |
@@ -505,6 +521,14 @@ All admin endpoints are under `/api/v1/admin` and require a valid session plus t
 | `PATCH` | `/testimonials/:id` | `testimonials.update` |
 | `DELETE` | `/testimonials/:id` | `testimonials.delete` |
 | `PATCH` | `/testimonials/:id/visibility` | `testimonials.update` |
+
+#### Translation catalogs
+
+| Method | Path | Access |
+| --- | --- | --- |
+| `GET` | `/api/v1/translations/:locale` | Public (`en` or `bn` only) |
+| `GET` | `/translations` | `translations.view` |
+| `PUT` | `/translations` | `translations.update` |
 
 #### Settings, users, roles, logs and uploads
 

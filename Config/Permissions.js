@@ -15,6 +15,7 @@ export const PERMISSIONS = {
   contactMessages: ['view', 'update', 'delete'],
   faqs: ['view', 'create', 'update', 'delete', 'publish'],
   testimonials: ['view', 'create', 'update', 'delete'],
+  translations: ['view', 'update'],
   settings: ['view', 'update'],
   users: ['view', 'create', 'update', 'suspend'],
   roles: ['view', 'create', 'update', 'delete'],

@@ -18,6 +18,7 @@ import { SettingController } from '../Controller/SettingController.js';
 import { TestCategoryController } from '../Controller/TestCategoryController.js';
 import { TestController } from '../Controller/TestController.js';
 import { TestimonialController } from '../Controller/TestimonialController.js';
+import { TranslationController } from '../Controller/TranslationController.js';
 import { UploadController } from '../Controller/UploadController.js';
 import { UserController } from '../Controller/UserController.js';
 import { asyncHandler } from '../Middleware/AsyncHandler.js';
@@ -103,11 +104,13 @@ import {
   validateTestFeatured,
   validateTestIdParam,
   validateTestListQuery,
+  validateTestReviewStatus,
   validateTestStatus,
   validateReorderTests,
   validateUpdateTest,
 } from '../Validation/TestValidation.js';
 import { validateDeleteImageBody, validateUploadBody } from '../Validation/UploadValidation.js';
+import { validateTranslationUpdate } from '../Validation/TranslationValidation.js';
 import {
   validateCreateUser,
   validateSetUserRole,
@@ -121,6 +124,17 @@ export const adminRouter = express.Router();
 
 adminRouter.get('/me', asyncHandler(AuthController.me));
 adminRouter.post('/logout', asyncHandler(AuthController.logout));
+adminRouter.get(
+  '/translations',
+  requirePermission('translations.view'),
+  asyncHandler(TranslationController.getAdmin),
+);
+adminRouter.put(
+  '/translations',
+  requirePermission('translations.update'),
+  validate({ body: validateTranslationUpdate }),
+  asyncHandler(TranslationController.update),
+);
 adminRouter.get(
   '/dashboard',
   requirePermission('dashboard.view'),
@@ -264,6 +278,11 @@ adminRouter.get(
   validate({ query: (query) => validateTestListQuery(query, null) }),
   asyncHandler(TestController.listAdmin),
 );
+adminRouter.get(
+  '/tests/quality-summary',
+  requirePermission('tests.view'),
+  asyncHandler(TestController.qualitySummary),
+);
 adminRouter.post(
   '/tests',
   requirePermission('tests.create'),
@@ -271,6 +290,12 @@ adminRouter.post(
   asyncHandler(TestController.create),
 );
 adminRouter.patch('/tests/reorder', requirePermission('tests.update'), validate({ body: validateReorderTests }), asyncHandler(TestController.reorder));
+adminRouter.patch(
+  '/tests/:id/review',
+  requirePermission('tests.update'),
+  validate({ params: validateTestIdParam, body: validateTestReviewStatus }),
+  asyncHandler(TestController.setReviewStatus),
+);
 adminRouter.get(
   '/tests/:id',
   requirePermission('tests.view'),

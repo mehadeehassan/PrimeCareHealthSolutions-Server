@@ -4,6 +4,14 @@ import { v2 as cloudinary } from 'cloudinary';
 import { env } from './Env.js';
 import { AppError } from '../Utils/AppError.js';
 
+const UPLOAD_FOLDER_MAP = {
+  'test-categories': 'tests',
+  testimonials: 'testimonials',
+  packages: 'packages',
+  pages: 'site',
+  settings: 'site',
+};
+
 if (env.isCloudinaryConfigured) {
   cloudinary.config({
     cloud_name: env.cloudinary.cloudName,
@@ -24,7 +32,7 @@ export function assertCloudinaryConfigured() {
 
 export function uploadImageBuffer(buffer, folder) {
   assertCloudinaryConfigured();
-  const targetFolder = `${env.cloudinary.folder}/${folder}`;
+  const targetFolder = `${env.cloudinary.folder}/${UPLOAD_FOLDER_MAP[folder] || folder}`;
 
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
@@ -46,6 +54,8 @@ export function uploadImageBuffer(buffer, folder) {
           height: result.height,
           format: result.format,
           bytes: result.bytes,
+          originalFilename: result.original_filename,
+          resourceType: result.resource_type,
         });
       },
     );

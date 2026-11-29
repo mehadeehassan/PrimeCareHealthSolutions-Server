@@ -31,6 +31,39 @@ function nullableNumber(field, options = {}) {
   };
 }
 
+function clearableString(field, options = {}) {
+  const validate = stringField(field, options);
+  return (value) => (value === '' ? { value: '' } : validate(value));
+}
+
+function dataQualityExemptionsField(value) {
+  if (value === undefined || value === null) return { value: undefined };
+  if (!Array.isArray(value) || value.length > 2) {
+    return { error: 'dataQualityExemptions must be an array with at most two entries.' };
+  }
+  const seen = new Set();
+  const exemptions = [];
+  for (const entry of value) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      return { error: 'Each data quality exemption must be an object.' };
+    }
+    const field = enumField('field', ['sampleRequirements', 'image'], { required: true })(
+      entry.field,
+    );
+    if (field.error) return field;
+    if (seen.has(field.value)) {
+      return { error: 'Each data quality field may only have one exemption.' };
+    }
+    const reason = stringField('reason', { required: true, min: 5, max: 500 })(
+      entry.reason,
+    );
+    if (reason.error) return reason;
+    seen.add(field.value);
+    exemptions.push({ field: field.value, reason: reason.value });
+  }
+  return { value: exemptions };
+}
+
 const testRules = {
   name: localizedField('name', { required: true, max: 200 }),
   slug: slugField('slug'),
@@ -45,21 +78,22 @@ const testRules = {
   },
   testCode: stringField('testCode', { max: 50 }),
   shortDescription: localizedField('shortDescription', { max: 1000 }),
-  specimenType: stringField('specimenType', { max: 100 }),
-  sampleRequirements: stringField('sampleRequirements', { max: 1000 }),
-  preparationInstructions: stringField('preparationInstructions', { max: 5000 }),
-  preparationInstructionsBn: stringField('preparationInstructionsBn', { max: 5000 }),
+  specimenType: clearableString('specimenType', { max: 100 }),
+  sampleRequirements: clearableString('sampleRequirements', { max: 1000 }),
+  preparationInstructions: clearableString('preparationInstructions', { max: 5000 }),
+  preparationInstructionsBn: clearableString('preparationInstructionsBn', { max: 5000 }),
   availability: booleanField('availability'),
   popular: booleanField('popular'),
-  price: numberField('price', { min: 0, max: 10000000 }),
+  price: nullableNumber('price', { min: 0, max: 10000000 }),
   discountPrice: nullableNumber('discountPrice', { min: 0, max: 10000000 }),
   description: localizedField('description', { max: 10000 }),
   preparation: localizedField('preparation', { max: 5000 }),
   image: imageField('image'),
-  sampleType: stringField('sampleType', { max: 100 }),
-  reportingTime: stringField('reportingTime', { max: 100 }),
-  reportDeliveryTime: stringField('reportDeliveryTime', { max: 100 }),
-  reportDeliveryMinutes: numberField('reportDeliveryMinutes', { min: 0, max: 525600, integer: true }),
+  sampleType: clearableString('sampleType', { max: 100 }),
+  reportingTime: clearableString('reportingTime', { max: 100 }),
+  reportDeliveryTime: clearableString('reportDeliveryTime', { max: 100 }),
+  reportDeliveryMinutes: nullableNumber('reportDeliveryMinutes', { min: 0, max: 525600, integer: true }),
+  dataQualityExemptions: dataQualityExemptionsField,
   fastingRequired: booleanField('fastingRequired'),
   fastingHours: numberField('fastingHours', { min: 0, max: 72, integer: true }),
   fastingDuration: numberField('fastingDuration', { min: 0, max: 72, integer: true }),
@@ -86,7 +120,17 @@ export function validateTestListQuery(query, _req, { publicOnly = false } = {}) 
   const department = queryObjectId(query.department, 'department');
   const specimen = queryText(query.specimen, 'specimen', { max: 100 });
   const availability = queryBoolean(query.availability, 'availability');
-  for (const result of [pagination, search, category, featured, popular, minPrice, maxPrice, status, department, specimen, availability, sortBy, sortDirection]) {
+  const completeness = publicOnly
+    ? { value: undefined }
+    : queryEnum(query.completeness, 'completeness', ['complete', 'incomplete']);
+  const reviewStatus = publicOnly
+    ? { value: undefined }
+    : queryEnum(query.reviewStatus, 'reviewStatus', [
+        'needs_review',
+        'reviewed',
+        'not_reviewed',
+      ]);
+  for (const result of [pagination, search, category, featured, popular, minPrice, maxPrice, status, department, specimen, availability, completeness, reviewStatus, sortBy, sortDirection]) {
     if (result.error) return result;
   }
   return {
@@ -97,6 +141,8 @@ export function validateTestListQuery(query, _req, { publicOnly = false } = {}) 
       department: department.value,
       specimen: specimen.value,
       availability: availability.value,
+      completeness: completeness.value,
+      reviewStatus: reviewStatus.value,
       featured: featured.value,
       popular: popular.value,
       minPrice: minPrice.value,
@@ -143,6 +189,27 @@ export function validateTestFeatured(body) {
     return { error: 'featured must be true or false.' };
   }
   return { value: { featured: body.featured } };
+}
+
+export function validateTestReviewStatus(body) {
+  const status = enumField(
+    'reviewStatus',
+    ['needs_review', 'reviewed'],
+    { required: true },
+  )(body?.reviewStatus);
+  if (status.error) return status;
+  const reason = stringField('reviewReason', {
+    required: status.value === 'needs_review',
+    min: status.value === 'needs_review' ? 5 : 0,
+    max: 500,
+  })(body?.reviewReason);
+  if (reason.error) return reason;
+  return {
+    value: {
+      reviewStatus: status.value,
+      reviewReason: status.value === 'needs_review' ? reason.value : '',
+    },
+  };
 }
 
 export function validateTestIdParam(params) {

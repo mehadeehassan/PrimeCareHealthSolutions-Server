@@ -12,4 +12,5 @@ export { Faq } from './FaqModel.js';
 export { Testimonial } from './TestimonialModel.js';
 export { Setting } from './SettingModel.js';
 export { Role } from './RoleModel.js';
+export { Translation } from './TranslationModel.js';
 export { ActivityLog } from './ActivityLogModel.js';

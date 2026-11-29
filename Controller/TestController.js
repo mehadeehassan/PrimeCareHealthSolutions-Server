@@ -17,11 +17,16 @@ export const TestController = {
   },
 
   async listAdmin(req, res) {
-    const result = await TestService.list(req.validated.query);
+    const result = await TestService.listAdmin(req.validated.query);
     return sendSuccess(res, result.items, {
       message: 'Tests loaded.',
       pagination: result.pagination,
     });
+  },
+
+  async qualitySummary(_req, res) {
+    const summary = await TestService.qualitySummary();
+    return sendSuccess(res, summary, { message: 'Test data quality loaded.' });
   },
 
   async getPublic(req, res) {
@@ -103,6 +108,22 @@ export const TestController = {
       metadata: { featured: test.featured },
     });
     return sendSuccess(res, test, { message: 'Test featured status updated.' });
+  },
+  async setReviewStatus(req, res) {
+    const test = await TestService.setReviewStatus(
+      req.validated.params.id,
+      req.validated.body.reviewStatus,
+      req.validated.body.reviewReason,
+      req.auth.user,
+    );
+    await recordActivity(req, {
+      action: 'update',
+      resource: 'test',
+      resourceId: documentId(test),
+      description: `Changed test ${displayName(test)} review status to ${req.validated.body.reviewStatus}.`,
+      metadata: { reviewStatus: req.validated.body.reviewStatus },
+    });
+    return sendSuccess(res, test, { message: 'Test review status updated.' });
   },
   async reorder(req, res) {
     const result = await TestService.reorder(req.validated.body.ids, req.validated.body.categoryId);

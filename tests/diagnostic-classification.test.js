@@ -144,6 +144,98 @@ test('department cannot be deleted while it has categories or tests', async () =
   assert.equal(blocked.status, 409);
 });
 
+test('a test referenced by homepage content or a health package cannot be deleted', async () => {
+  const department = await createDepartment('Referenced Test Department');
+  const category = await createCategory('Referenced Test Category', department);
+  const created = await createTest({
+    name: { en: 'Referenced Test', bn: '' },
+    departmentId: department,
+    categoryIds: [category],
+    status: 'published',
+  }).expect(201);
+  const testId = created.body.data.id;
+  const { Homepage } = await import('../Models/HomepageModel.js');
+
+  await Homepage.create({
+    key: 'homepage',
+    featuredTests: [testId],
+    healthPackages: [
+      {
+        slug: 'referenced-test-package',
+        name: { en: 'Referenced test package' },
+        tests: [testId],
+        price: 0,
+      },
+    ],
+  });
+
+  await request(app)
+    .delete(`/api/v1/admin/tests/${testId}`)
+    .set(superAdminAuth())
+    .expect(409);
+
+  const { Test } = await import('../Models/TestModel.js');
+  assert.ok(await Test.findById(testId));
+});
+
+test('diagnostic tests reject duplicate codes and slugs and invalid prices', async () => {
+  const department = await createDepartment('Duplicate Validation Department');
+  const category = await createCategory('Duplicate Validation Category', department);
+  const base = {
+    departmentId: department,
+    categoryIds: [category],
+    name: { en: 'Unique Diagnostic Test', bn: 'অনন্য পরীক্ষা' },
+  };
+  await createTest({ ...base, code: 'UNIQUE-TEST', slug: 'unique-diagnostic-test' }).expect(201);
+  await createTest({ ...base, name: { en: 'Duplicate Code', bn: '' }, code: 'UNIQUE-TEST' }).expect(409);
+  await createTest({ ...base, name: { en: 'Duplicate Slug', bn: '' }, slug: 'unique-diagnostic-test' }).expect(409);
+  await createTest({ ...base, name: { en: 'Negative Price', bn: '' }, price: -1 }).expect(400);
+});
+
+test('partial test updates can clear optional quality fields without changing unrelated data', async () => {
+  const department = await createDepartment('Partial Update Department');
+  const category = await createCategory('Partial Update Category', department);
+  const created = await createTest({
+    name: { en: 'Partial Update Test', bn: 'আংশিক আপডেট পরীক্ষা' },
+    departmentId: department,
+    categoryIds: [category],
+    price: 250,
+    sampleRequirements: 'Fixture requirement text.',
+    reportDeliveryMinutes: 60,
+    image: {
+      url: 'https://res.cloudinary.com/test-cloud/image/upload/partial-update.jpg',
+      publicId: 'tests/partial-update',
+      altText: { en: 'Fixture image', bn: 'পরীক্ষার ছবি' },
+    },
+  }).expect(201);
+  const testId = created.body.data.id;
+
+  await request(app)
+    .patch(`/api/v1/admin/tests/${testId}`)
+    .set(superAdminAuth())
+    .send({
+      sampleRequirements: '',
+      price: null,
+      reportDeliveryMinutes: null,
+    })
+    .expect(200);
+
+  const updated = await request(app)
+    .get(`/api/v1/admin/tests/${testId}`)
+    .set(superAdminAuth())
+    .expect(200);
+  assert.equal(updated.body.data.sampleRequirements, '');
+  assert.equal(updated.body.data.price, null);
+  assert.equal(updated.body.data.priceConfigured, false);
+  assert.equal(updated.body.data.reportDeliveryMinutes, null);
+  assert.equal(updated.body.data.reportTimeConfigured, false);
+  assert.equal(updated.body.data.name.en, 'Partial Update Test');
+  assert.deepEqual(updated.body.data.image.altText, {
+    en: 'Fixture image',
+    bn: 'পরীক্ষার ছবি',
+  });
+});
+
 test('combined department + category + search filtering works and categories are department-scoped', async () => {
   const dept = await createDepartment('Filter Dept');
   const cat = await createCategory('Filter Cat', dept);
@@ -202,4 +294,122 @@ test('category reorder and department reorder are persisted', async () => {
   await request(app).patch('/api/v1/admin/test-categories/reorder').set(superAdminAuth()).send({ ids: [c2, c1], departmentId: dept }).expect(200);
   const list = await request(app).get(`/api/v1/test-categories?department=${dept}&limit=100&sortBy=displayOrder&sortDirection=asc`).expect(200);
   assert.deepEqual(list.body.data.map((c) => c.id), [c2, c1]);
+});
+
+test('Admin data-quality dashboard, filters, exemptions and review status are safe', async () => {
+  const department = await createDepartment('Quality Review Dept');
+  const category = await createCategory('Quality Review Category', department);
+  const created = await createTest({
+    name: { en: 'Quality Review Test', bn: 'গুণমান পর্যালোচনা পরীক্ষা' },
+    departmentId: department,
+    categoryIds: [category],
+    status: 'published',
+  }).expect(201);
+  const testId = created.body.data.id;
+  const slug = created.body.data.slug;
+
+  await request(app)
+    .get('/api/v1/admin/tests/quality-summary')
+    .expect(401);
+  await request(app)
+    .patch(`/api/v1/admin/tests/${testId}/review`)
+    .send({ reviewStatus: 'reviewed' })
+    .expect(401);
+  await request(app)
+    .patch(`/api/v1/admin/tests/${testId}/review`)
+    .set(superAdminAuth())
+    .send({ reviewStatus: 'needs_review', reviewReason: '' })
+    .expect(400);
+  const summary = await request(app)
+    .get('/api/v1/admin/tests/quality-summary')
+    .set(superAdminAuth())
+    .expect(200);
+  assert.ok(summary.body.data.total >= 1);
+  assert.ok(summary.body.data.missingPrice >= 1);
+
+  const incomplete = await request(app)
+    .get('/api/v1/admin/tests?search=Quality%20Review%20Test&completeness=incomplete&reviewStatus=needs_review')
+    .set(superAdminAuth())
+    .expect(200);
+  assert.equal(incomplete.body.pagination.total, 1);
+  assert.deepEqual(incomplete.body.data[0].dataQuality.missingFields, [
+    'price',
+    'sampleType',
+    'sampleRequirements',
+    'reportReadyTime',
+    'image',
+  ]);
+  assert.equal(incomplete.body.data[0].dataQuality.reviewStatus, 'needs_review');
+
+  const otherDepartment = await createDepartment('Quality Review Other Dept');
+  const otherCategory = await createCategory('Quality Review Other Category', otherDepartment);
+  const { Test } = await import('../Models/TestModel.js');
+  await Test.updateOne({ _id: testId }, { $set: { categoryIds: [otherCategory] } });
+  await request(app)
+    .patch(`/api/v1/admin/tests/${testId}/review`)
+    .set(superAdminAuth())
+    .send({ reviewStatus: 'reviewed' })
+    .expect(409);
+  await request(app)
+    .patch(`/api/v1/admin/tests/${testId}`)
+    .set(superAdminAuth())
+    .send({ categoryIds: [category] })
+    .expect(200);
+
+  await request(app)
+    .patch(`/api/v1/admin/tests/${testId}/review`)
+    .set(superAdminAuth())
+    .send({ reviewStatus: 'reviewed' })
+    .expect(200);
+
+  await request(app)
+    .patch(`/api/v1/admin/tests/${testId}`)
+    .set(superAdminAuth())
+    .send({
+      dataQualityExemptions: [{ field: 'price', reason: 'Not available.' }],
+    })
+    .expect(400);
+  await request(app)
+    .patch(`/api/v1/admin/tests/${testId}`)
+    .set(superAdminAuth())
+    .send({
+      dataQualityExemptions: [
+        { field: 'sampleRequirements', reason: 'No special requirements apply.' },
+        { field: 'image', reason: 'No illustrative image is maintained.' },
+      ],
+    })
+    .expect(200);
+
+  const reviewed = await request(app)
+    .get('/api/v1/admin/tests?search=Quality%20Review%20Test&reviewStatus=reviewed&completeness=incomplete')
+    .set(superAdminAuth())
+    .expect(200);
+  assert.equal(reviewed.body.pagination.total, 1);
+  assert.deepEqual(reviewed.body.data[0].dataQuality.missingFields, [
+    'price',
+    'sampleType',
+    'reportReadyTime',
+  ]);
+  assert.equal(reviewed.body.data[0].dataQuality.notApplicable.length, 2);
+
+  await request(app)
+    .patch(`/api/v1/admin/tests/${testId}`)
+    .set(superAdminAuth())
+    .send({ sampleRequirements: 'Test fixture value; not clinical guidance.' })
+    .expect(200);
+  const synchronized = await request(app)
+    .get(`/api/v1/tests/${slug}`)
+    .expect(200);
+  assert.equal(
+    synchronized.body.data.sampleRequirements,
+    'Test fixture value; not clinical guidance.',
+  );
+  assert.equal(Object.hasOwn(synchronized.body.data, 'dataQualityExemptions'), false);
+
+  for (const identifier of [slug, testId]) {
+    const publicTest = await request(app).get(`/api/v1/tests/${identifier}`).expect(200);
+    assert.equal(Object.hasOwn(publicTest.body.data, 'reviewStatus'), false);
+    assert.equal(Object.hasOwn(publicTest.body.data, 'reviewReason'), false);
+    assert.equal(Object.hasOwn(publicTest.body.data, 'dataQualityExemptions'), false);
+  }
 });

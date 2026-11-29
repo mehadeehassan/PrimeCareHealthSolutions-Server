@@ -14,10 +14,10 @@ import { UserRepository } from './UserRepository.js';
 export const DashboardRepository = {
   async getCounts() {
     const [
+      testMetrics,
       doctors,
       publishedDoctors,
       departments,
-      tests,
       testCategories,
       services,
       pages,
@@ -30,10 +30,34 @@ export const DashboardRepository = {
       users,
       activeAdmins,
     ] = await Promise.all([
+      Test.aggregate([
+        {
+          $group: {
+            _id: null,
+            total: { $sum: 1 },
+            published: {
+              $sum: { $cond: [{ $eq: ['$status', 'published'] }, 1, 0] },
+            },
+            draft: { $sum: { $cond: [{ $eq: ['$status', 'draft'] }, 1, 0] } },
+            archived: {
+              $sum: { $cond: [{ $eq: ['$status', 'archived'] }, 1, 0] },
+            },
+            available: {
+              $sum: {
+                $cond: [{ $eq: ['$availability', false] }, 0, 1],
+              },
+            },
+            unavailable: {
+              $sum: {
+                $cond: [{ $eq: ['$availability', false] }, 1, 0],
+              },
+            },
+          },
+        },
+      ]),
       Doctor.countDocuments({}),
       Doctor.countDocuments({ status: 'published' }),
       Department.countDocuments({}),
-      Test.countDocuments({}),
       TestCategory.countDocuments({}),
       Service.countDocuments({}),
       Page.countDocuments({}),
@@ -47,10 +71,28 @@ export const DashboardRepository = {
       UserRepository.countActiveAdmins(),
     ]);
 
+    const tests = testMetrics[0] ?? {
+      total: 0,
+      published: 0,
+      draft: 0,
+      archived: 0,
+      available: 0,
+      unavailable: 0,
+    };
+
     return {
       doctors: { total: doctors, published: publishedDoctors },
       departments,
-      tests,
+      tests: tests.total,
+      testStatuses: {
+        published: tests.published,
+        draft: tests.draft,
+        archived: tests.archived,
+      },
+      testAvailability: {
+        available: tests.available,
+        unavailable: tests.unavailable,
+      },
       testCategories,
       services,
       pages,

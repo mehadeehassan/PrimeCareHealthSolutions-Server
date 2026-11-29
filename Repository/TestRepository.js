@@ -2,10 +2,21 @@ import { Test } from '../Models/TestModel.js';
 import { escapeRegex, searchFilter } from '../Common/Validate.js';
 
 const categoryPopulate = [
-  { path: 'category', select: 'name slug status departmentId' },
-  { path: 'categoryIds', select: 'name slug status departmentId' },
+  {
+    path: 'category',
+    select: 'name slug status departmentId',
+    populate: { path: 'departmentId', select: 'name slug status' },
+  },
+  {
+    path: 'categoryIds',
+    select: 'name slug status departmentId',
+    populate: { path: 'departmentId', select: 'name slug status' },
+  },
   { path: 'departmentId', select: 'name slug status' },
 ];
+
+const INTERNAL_QUALITY_FIELDS =
+  '+dataQualityExemptions +reviewStatus +reviewReason +reviewedAt +reviewedBy';
 
 function buildQuery(filters = {}) {
   const conditions = [];
@@ -45,24 +56,44 @@ export const TestRepository = {
   create(data) {
     return Test.create(data);
   },
-  findById(id) {
-    return Test.findById(id).populate(categoryPopulate);
+  findById(id, { includeQuality = false } = {}) {
+    const record = Test.findById(id);
+    if (includeQuality) record.select(INTERNAL_QUALITY_FIELDS);
+    return record.populate(categoryPopulate);
   },
   findBySlug(slug) {
     return Test.findOne({ slug }).populate(categoryPopulate);
   },
-  async list(filters, { sort, skip, limit }) {
+  async list(filters, { sort, skip, limit, includeQuality = false }) {
     const query = buildQuery(filters);
+    const records = Test.find(query).populate(categoryPopulate).sort(sort).skip(skip).limit(limit);
+    if (includeQuality) records.select(INTERNAL_QUALITY_FIELDS);
     const [items, total] = await Promise.all([
-      Test.find(query).populate(categoryPopulate).sort(sort).skip(skip).limit(limit),
+      records,
       Test.countDocuments(query),
     ]);
     return { items, total };
   },
+  listForQuality(filters, sort) {
+    const query = buildQuery(filters);
+    return Test.find(query)
+      .select(INTERNAL_QUALITY_FIELDS)
+      .populate(categoryPopulate)
+      .sort(sort);
+  },
+  qualitySnapshot() {
+    return Test.find({})
+      .select(INTERNAL_QUALITY_FIELDS)
+      .populate(categoryPopulate)
+      .lean();
+  },
   updateById(id, data) {
-    return Test.findByIdAndUpdate(id, data, { returnDocument: 'after', runValidators: true }).populate(
-      categoryPopulate,
-    );
+    return Test.findByIdAndUpdate(id, data, {
+      returnDocument: 'after',
+      runValidators: true,
+    })
+      .select(INTERNAL_QUALITY_FIELDS)
+      .populate(categoryPopulate);
   },
   deleteById(id) {
     return Test.findByIdAndDelete(id);

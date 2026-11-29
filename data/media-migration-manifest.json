@@ -1,0 +1,678 @@
+{
+  "generatedAt": "2026-11-29T08:31:34.095Z",
+  "database": "primecare",
+  "backup": {
+    "file": "/Users/mehediahnaf/.copilot/session-state/1ef96265-d6b8-4bd6-8840-298528abef7e/files/primecare-atlas-primecare-backup-2026-11-29.json.gz",
+    "sha256": "9c9344400b022ecbcf535b593696d950092ec34a7d9947e944b6241f8540941d",
+    "recordCount": 264
+  },
+  "countsBefore": {
+    "doctors": 16,
+    "departments": 19,
+    "testcategories": 55,
+    "tests": 77,
+    "services": 10,
+    "galleries": 20,
+    "testimonials": 10,
+    "faqs": 15,
+    "pages": 8,
+    "homepages": 1,
+    "settings": 1
+  },
+  "countsAfter": {
+    "doctors": 16,
+    "departments": 19,
+    "testcategories": 55,
+    "tests": 77,
+    "services": 10,
+    "galleries": 20,
+    "testimonials": 10,
+    "faqs": 15,
+    "pages": 8,
+    "homepages": 1,
+    "settings": 1
+  },
+  "localReferencedPaths": 31,
+  "uniqueImageFiles": 30,
+  "duplicateFiles": 1,
+  "imagesByFolder": {
+    "tests": 7,
+    "departments": 2,
+    "gallery": 3,
+    "doctors": 16,
+    "homepage": 1,
+    "site": 1
+  },
+  "imageReferencesUpdated": 107,
+  "databaseDocumentsUpdated": 85,
+  "cloudinaryAssetsBefore": [
+    {
+      "publicId": "primecare/departments/diagnostic-06",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940924/primecare/departments/diagnostic-06.jpg",
+      "bytes": 104284,
+      "format": "jpg",
+      "width": 1000,
+      "height": 680
+    },
+    {
+      "publicId": "primecare/departments/diagnostic-11",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940928/primecare/departments/diagnostic-11.jpg",
+      "bytes": 95408,
+      "format": "jpg",
+      "width": 1000,
+      "height": 680
+    },
+    {
+      "publicId": "primecare/doctors/consultant-01",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940936/primecare/doctors/consultant-01.jpg",
+      "bytes": 123694,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-02",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940937/primecare/doctors/consultant-02.jpg",
+      "bytes": 94095,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-03",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940940/primecare/doctors/consultant-03.jpg",
+      "bytes": 74850,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-04",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940939/primecare/doctors/consultant-04.jpg",
+      "bytes": 87106,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-05",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940938/primecare/doctors/consultant-05.jpg",
+      "bytes": 67778,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-06",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940944/primecare/doctors/consultant-06.jpg",
+      "bytes": 48057,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-07",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940941/primecare/doctors/consultant-07.jpg",
+      "bytes": 111175,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-08",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940942/primecare/doctors/consultant-08.jpg",
+      "bytes": 49162,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-09",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940940/primecare/doctors/consultant-09.jpg",
+      "bytes": 60333,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-10",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940943/primecare/doctors/consultant-10.jpg",
+      "bytes": 95626,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-11",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940946/primecare/doctors/consultant-11.jpg",
+      "bytes": 90590,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-13",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940947/primecare/doctors/consultant-13.jpg",
+      "bytes": 102501,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-14",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940948/primecare/doctors/consultant-14.jpg",
+      "bytes": 90458,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-15",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940950/primecare/doctors/consultant-15.jpg",
+      "bytes": 95589,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-17",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940945/primecare/doctors/consultant-17.jpg",
+      "bytes": 72202,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/doctors/consultant-18",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940949/primecare/doctors/consultant-18.jpg",
+      "bytes": 61383,
+      "format": "jpg",
+      "width": 720,
+      "height": 900
+    },
+    {
+      "publicId": "primecare/gallery/diagnostic-03",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940931/primecare/gallery/diagnostic-03.jpg",
+      "bytes": 131618,
+      "format": "jpg",
+      "width": 1000,
+      "height": 680
+    },
+    {
+      "publicId": "primecare/gallery/diagnostic-09",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940952/primecare/gallery/diagnostic-09.jpg",
+      "bytes": 80584,
+      "format": "jpg",
+      "width": 1000,
+      "height": 680
+    },
+    {
+      "publicId": "primecare/gallery/diagnostic-center",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940953/primecare/gallery/diagnostic-center.jpg",
+      "bytes": 213110,
+      "format": "jpg",
+      "width": 1400,
+      "height": 1000
+    },
+    {
+      "publicId": "primecare/gallery/k1zqz6856mjtqmh2wk1h",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795693931/primecare/gallery/k1zqz6856mjtqmh2wk1h.png",
+      "bytes": 82,
+      "format": "png",
+      "width": 1,
+      "height": 1
+    },
+    {
+      "publicId": "primecare/homepage/about-lab",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940954/primecare/homepage/about-lab.jpg",
+      "bytes": 184681,
+      "format": "jpg",
+      "width": 1400,
+      "height": 1000
+    },
+    {
+      "publicId": "primecare/tests/diagnostic-01",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940929/primecare/tests/diagnostic-01.jpg",
+      "bytes": 137989,
+      "format": "jpg",
+      "width": 1000,
+      "height": 680
+    },
+    {
+      "publicId": "primecare/tests/diagnostic-02",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940923/primecare/tests/diagnostic-02.jpg",
+      "bytes": 44335,
+      "format": "jpg",
+      "width": 1000,
+      "height": 680
+    },
+    {
+      "publicId": "primecare/tests/diagnostic-04",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940932/primecare/tests/diagnostic-04.jpg",
+      "bytes": 104423,
+      "format": "jpg",
+      "width": 1000,
+      "height": 680
+    },
+    {
+      "publicId": "primecare/tests/diagnostic-05",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940933/primecare/tests/diagnostic-05.jpg",
+      "bytes": 92018,
+      "format": "jpg",
+      "width": 1000,
+      "height": 680
+    },
+    {
+      "publicId": "primecare/tests/diagnostic-07",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940934/primecare/tests/diagnostic-07.jpg",
+      "bytes": 54651,
+      "format": "jpg",
+      "width": 1000,
+      "height": 680
+    },
+    {
+      "publicId": "primecare/tests/diagnostic-08",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940925/primecare/tests/diagnostic-08.jpg",
+      "bytes": 83625,
+      "format": "jpg",
+      "width": 1000,
+      "height": 680
+    },
+    {
+      "publicId": "primecare/tests/diagnostic-10",
+      "url": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795940951/primecare/tests/diagnostic-10.jpg",
+      "bytes": 147097,
+      "format": "jpg",
+      "width": 1000,
+      "height": 680
+    }
+  ],
+  "uploaded": [
+    "primecare/tests/diagnostic-02-8aea6f7c4f",
+    "primecare/departments/diagnostic-06-169413a243",
+    "primecare/tests/diagnostic-08-2f4de45c23",
+    "primecare/departments/diagnostic-11-4a4d3e12a5",
+    "primecare/tests/diagnostic-01-cc2c2132c8",
+    "primecare/gallery/diagnostic-03-9f4d399642",
+    "primecare/tests/diagnostic-04-e07c7aeae5",
+    "primecare/tests/diagnostic-05-19dc881e4d",
+    "primecare/tests/diagnostic-07-a62d7f2041",
+    "primecare/doctors/consultant-01-934b617e9c",
+    "primecare/doctors/consultant-02-1398e3bdb2",
+    "primecare/doctors/consultant-05-2acdaf9a59",
+    "primecare/doctors/consultant-04-7e654ef61f",
+    "primecare/doctors/consultant-03-5a869933ea",
+    "primecare/doctors/consultant-09-c27f876e37",
+    "primecare/doctors/consultant-07-73d0186179",
+    "primecare/doctors/consultant-08-ce20948b8f",
+    "primecare/doctors/consultant-10-8bbca2d441",
+    "primecare/doctors/consultant-06-61d68ccd29",
+    "primecare/doctors/consultant-17-f36f017753",
+    "primecare/doctors/consultant-11-d9147f31ec",
+    "primecare/doctors/consultant-13-1bafec1d68",
+    "primecare/doctors/consultant-14-6bd78bc23d",
+    "primecare/doctors/consultant-18-c330c9f148",
+    "primecare/doctors/consultant-15-a07ba7e0ae",
+    "primecare/tests/diagnostic-10-d87955ed95",
+    "primecare/gallery/diagnostic-09-fd6f73e564",
+    "primecare/gallery/diagnostic-center-842727d06f",
+    "primecare/homepage/about-lab-c2e105e3ec",
+    "primecare/site/logo"
+  ],
+  "reused": [],
+  "failures": [],
+  "assets": [
+    {
+      "publicId": "primecare/tests/diagnostic-02-8aea6f7c4f",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941046/primecare/tests/diagnostic-02-8aea6f7c4f.jpg",
+      "originalFilename": "diagnostic-02.jpg",
+      "sha256": "8aea6f7c4fa495054b7e2e3bf5d3d4bb324a9470f730956822b1e1a448eef524",
+      "width": 1000,
+      "height": 680,
+      "format": "jpg",
+      "bytes": 44335
+    },
+    {
+      "publicId": "primecare/departments/diagnostic-06-169413a243",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941048/primecare/departments/diagnostic-06-169413a243.jpg",
+      "originalFilename": "diagnostic-06.jpg",
+      "sha256": "169413a243e8fd32c5d3e5b060cfe18fe755dee02a57ce1b606430ffc823ab67",
+      "width": 1000,
+      "height": 680,
+      "format": "jpg",
+      "bytes": 104284
+    },
+    {
+      "publicId": "primecare/tests/diagnostic-08-2f4de45c23",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941049/primecare/tests/diagnostic-08-2f4de45c23.jpg",
+      "originalFilename": "diagnostic-08.jpg",
+      "sha256": "2f4de45c231bfd52fe34a44c2fb46bfaf2caa96c7f41ea4b6ef608ad0e07d07c",
+      "width": 1000,
+      "height": 680,
+      "format": "jpg",
+      "bytes": 83625
+    },
+    {
+      "publicId": "primecare/departments/diagnostic-11-4a4d3e12a5",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941050/primecare/departments/diagnostic-11-4a4d3e12a5.jpg",
+      "originalFilename": "diagnostic-11.jpg",
+      "sha256": "4a4d3e12a558311da08bde3774caff63a8fab813ccb99e9d3509c3c345b9e166",
+      "width": 1000,
+      "height": 680,
+      "format": "jpg",
+      "bytes": 95408
+    },
+    {
+      "publicId": "primecare/tests/diagnostic-01-cc2c2132c8",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941051/primecare/tests/diagnostic-01-cc2c2132c8.jpg",
+      "originalFilename": "diagnostic-01.jpg",
+      "sha256": "cc2c2132c80d2daaffe14a191728682bbd61e5f62712019cc6709f847bd762e7",
+      "width": 1000,
+      "height": 680,
+      "format": "jpg",
+      "bytes": 137989
+    },
+    {
+      "publicId": "primecare/gallery/diagnostic-03-9f4d399642",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941053/primecare/gallery/diagnostic-03-9f4d399642.jpg",
+      "originalFilename": "diagnostic-03.jpg",
+      "sha256": "9f4d39964220310d20b52bb9aafae4c50d9149468e8debf18dc0f9a1bbde62fb",
+      "width": 1000,
+      "height": 680,
+      "format": "jpg",
+      "bytes": 131618
+    },
+    {
+      "publicId": "primecare/tests/diagnostic-04-e07c7aeae5",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941054/primecare/tests/diagnostic-04-e07c7aeae5.jpg",
+      "originalFilename": "diagnostic-04.jpg",
+      "sha256": "e07c7aeae5fd3cb77c8066116ea86e95207d0b5f8063c2b9bfb2988ea7503dfb",
+      "width": 1000,
+      "height": 680,
+      "format": "jpg",
+      "bytes": 104423
+    },
+    {
+      "publicId": "primecare/tests/diagnostic-05-19dc881e4d",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941055/primecare/tests/diagnostic-05-19dc881e4d.jpg",
+      "originalFilename": "diagnostic-05.jpg",
+      "sha256": "19dc881e4d897ff78d804766f9c815790aad3456b13f3396e2042bbd97759917",
+      "width": 1000,
+      "height": 680,
+      "format": "jpg",
+      "bytes": 92018
+    },
+    {
+      "publicId": "primecare/tests/diagnostic-07-a62d7f2041",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941056/primecare/tests/diagnostic-07-a62d7f2041.jpg",
+      "originalFilename": "diagnostic-07.jpg",
+      "sha256": "a62d7f2041b4655d3584021e7c6513604f66b97463b3cfa2ab25956680870e90",
+      "width": 1000,
+      "height": 680,
+      "format": "jpg",
+      "bytes": 54651
+    },
+    {
+      "publicId": "primecare/doctors/consultant-01-934b617e9c",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941058/primecare/doctors/consultant-01-934b617e9c.jpg",
+      "originalFilename": "consultant-01.jpg",
+      "sha256": "934b617e9c1a86dfe5a47a219954b23200d483078fc21b545b307b2472d933b5",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 123694
+    },
+    {
+      "publicId": "primecare/doctors/consultant-02-1398e3bdb2",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941059/primecare/doctors/consultant-02-1398e3bdb2.jpg",
+      "originalFilename": "consultant-02.jpg",
+      "sha256": "1398e3bdb26ae97e008d6a71adb1661a9deea1a87202702061f2adc6252863e9",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 94095
+    },
+    {
+      "publicId": "primecare/doctors/consultant-05-2acdaf9a59",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941060/primecare/doctors/consultant-05-2acdaf9a59.jpg",
+      "originalFilename": "consultant-05.jpg",
+      "sha256": "2acdaf9a5926d7ebd5f4c455e284337607f806cc750e898b7d3089023e957ca0",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 67778
+    },
+    {
+      "publicId": "primecare/doctors/consultant-04-7e654ef61f",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941061/primecare/doctors/consultant-04-7e654ef61f.jpg",
+      "originalFilename": "consultant-04.jpg",
+      "sha256": "7e654ef61f23882d904d0c7fcd1f500f607722aa0fade4741173dec56e56a2c4",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 87106
+    },
+    {
+      "publicId": "primecare/doctors/consultant-03-5a869933ea",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941063/primecare/doctors/consultant-03-5a869933ea.jpg",
+      "originalFilename": "consultant-03.jpg",
+      "sha256": "5a869933ea26e9046556a56d0afb4b43f6443e765139dac5f3df75da374c5b10",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 74850
+    },
+    {
+      "publicId": "primecare/doctors/consultant-09-c27f876e37",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941064/primecare/doctors/consultant-09-c27f876e37.jpg",
+      "originalFilename": "consultant-09.jpg",
+      "sha256": "c27f876e373f1746091b34dfb79568c5e78b1b90879d6815b96815578bb03ccd",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 60333
+    },
+    {
+      "publicId": "primecare/doctors/consultant-07-73d0186179",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941066/primecare/doctors/consultant-07-73d0186179.jpg",
+      "originalFilename": "consultant-07.jpg",
+      "sha256": "73d018617939c854318718eba9f35fe762a550681e1c5755c98478ccece2e3e4",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 111175
+    },
+    {
+      "publicId": "primecare/doctors/consultant-08-ce20948b8f",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941067/primecare/doctors/consultant-08-ce20948b8f.jpg",
+      "originalFilename": "consultant-08.jpg",
+      "sha256": "ce20948b8fff93a8080a9f3db717c9493f344744f250ba9df2d980ce5e945a93",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 49162
+    },
+    {
+      "publicId": "primecare/doctors/consultant-10-8bbca2d441",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941069/primecare/doctors/consultant-10-8bbca2d441.jpg",
+      "originalFilename": "consultant-10.jpg",
+      "sha256": "8bbca2d44147ad6d3c2bba96fc5929d7ccad26ecb84308061392e66680d77a3a",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 95626
+    },
+    {
+      "publicId": "primecare/doctors/consultant-06-61d68ccd29",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941070/primecare/doctors/consultant-06-61d68ccd29.jpg",
+      "originalFilename": "consultant-06.jpg",
+      "sha256": "61d68ccd299c434149ef2f10c6c582b00ecc41ed946215b090c5990621793d3a",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 48057
+    },
+    {
+      "publicId": "primecare/doctors/consultant-17-f36f017753",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941072/primecare/doctors/consultant-17-f36f017753.jpg",
+      "originalFilename": "consultant-17.jpg",
+      "sha256": "f36f017753d8bc68591b6cdbbd27a41873b3b0a814869de27aa71c23ebfd4b23",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 72202
+    },
+    {
+      "publicId": "primecare/doctors/consultant-11-d9147f31ec",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941073/primecare/doctors/consultant-11-d9147f31ec.jpg",
+      "originalFilename": "consultant-11.jpg",
+      "sha256": "d9147f31ec18fc2ae244c199ad5dac6da4ef4be8e520200feb0b7eadd824b92f",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 90590
+    },
+    {
+      "publicId": "primecare/doctors/consultant-13-1bafec1d68",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941074/primecare/doctors/consultant-13-1bafec1d68.jpg",
+      "originalFilename": "consultant-13.jpg",
+      "sha256": "1bafec1d68523267821781d609a9de86c19b213ee988d8a736ddbc41fd58295f",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 102501
+    },
+    {
+      "publicId": "primecare/doctors/consultant-14-6bd78bc23d",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941076/primecare/doctors/consultant-14-6bd78bc23d.jpg",
+      "originalFilename": "consultant-14.jpg",
+      "sha256": "6bd78bc23d67512171903e58b36c62f67a0d22daf9b9cf0f20c38bbd84b45a20",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 90458
+    },
+    {
+      "publicId": "primecare/doctors/consultant-18-c330c9f148",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941077/primecare/doctors/consultant-18-c330c9f148.jpg",
+      "originalFilename": "consultant-18.jpg",
+      "sha256": "c330c9f1485047bf73a897c3e617375178020dc004652c9ae3c62fa9d146ee6e",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 61383
+    },
+    {
+      "publicId": "primecare/doctors/consultant-15-a07ba7e0ae",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941078/primecare/doctors/consultant-15-a07ba7e0ae.jpg",
+      "originalFilename": "consultant-15.jpg",
+      "sha256": "a07ba7e0ae1bf09b29684a3e19031b616e5af1d2e05541a66b5edb2b01be694b",
+      "width": 720,
+      "height": 900,
+      "format": "jpg",
+      "bytes": 95589
+    },
+    {
+      "publicId": "primecare/tests/diagnostic-10-d87955ed95",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941080/primecare/tests/diagnostic-10-d87955ed95.jpg",
+      "originalFilename": "diagnostic-10.jpg",
+      "sha256": "d87955ed952d9fe12a93779645f3515a56c3e821c2ac0d9e759a9373ad6717e8",
+      "width": 1000,
+      "height": 680,
+      "format": "jpg",
+      "bytes": 147097
+    },
+    {
+      "publicId": "primecare/gallery/diagnostic-09-fd6f73e564",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941081/primecare/gallery/diagnostic-09-fd6f73e564.jpg",
+      "originalFilename": "diagnostic-09.jpg",
+      "sha256": "fd6f73e5642e59654dd1c633866cf7b055e811c794b330eabc3d30f1f87a7795",
+      "width": 1000,
+      "height": 680,
+      "format": "jpg",
+      "bytes": 80584
+    },
+    {
+      "publicId": "primecare/gallery/diagnostic-09-fd6f73e564",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941081/primecare/gallery/diagnostic-09-fd6f73e564.jpg",
+      "originalFilename": "clinic-care.jpg",
+      "sha256": "fd6f73e5642e59654dd1c633866cf7b055e811c794b330eabc3d30f1f87a7795",
+      "width": 1000,
+      "height": 680,
+      "format": "jpg",
+      "bytes": 80584
+    },
+    {
+      "publicId": "primecare/gallery/diagnostic-center-842727d06f",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941083/primecare/gallery/diagnostic-center-842727d06f.jpg",
+      "originalFilename": "diagnostic-center.jpg",
+      "sha256": "842727d06f977e3c0af5be62863a7100c251f13c9ed744176b983b6c367c30d9",
+      "width": 1400,
+      "height": 1000,
+      "format": "jpg",
+      "bytes": 213110
+    },
+    {
+      "publicId": "primecare/homepage/about-lab-c2e105e3ec",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941084/primecare/homepage/about-lab-c2e105e3ec.jpg",
+      "originalFilename": "about-lab.jpg",
+      "sha256": "c2e105e3ecd9f14ee32d08900dc0857314a5cfe4d6c5d32310f5d056ba041927",
+      "width": 1400,
+      "height": 1000,
+      "format": "jpg",
+      "bytes": 184681
+    },
+    {
+      "publicId": "primecare/site/logo",
+      "secureUrl": "https://res.cloudinary.com/dlfdkalpp/image/upload/v1795941085/primecare/site/logo.png",
+      "originalFilename": "logo.svg",
+      "sha256": "3a60a8bd5c4cfc7b0e9c43d390d3abe1941ad578d5dfd687d893a667a00fce72",
+      "width": 960,
+      "height": 224,
+      "format": "png",
+      "bytes": 31502
+    }
+  ],
+  "atlasLocalReferencesRemaining": 0,
+  "localFilesRemoved": true,
+  "localFileRemovalScope": "30 migrated content JPGs removed; the technical SVG logo and attribution documentation were retained.",
+  "localMediaBackup": {
+    "path": "/Users/mehediahnaf/.copilot/session-state/1ef96265-d6b8-4bd6-8840-298528abef7e/files/primecare-local-media-backup-2026-11-29.tar.gz",
+    "sha256": "313ace3117abae0a14f3a6e2708623430e6fcf006f3276b8d6adf990264e9c1a",
+    "verifiedImageFiles": 30
+  },
+  "cleanupManifest": "data/cleanup-manifest.json",
+  "duplicateAssetsRemoved": [
+    "primecare/tests/diagnostic-02",
+    "primecare/departments/diagnostic-06",
+    "primecare/tests/diagnostic-08",
+    "primecare/departments/diagnostic-11",
+    "primecare/tests/diagnostic-01",
+    "primecare/gallery/diagnostic-03",
+    "primecare/tests/diagnostic-04",
+    "primecare/tests/diagnostic-05",
+    "primecare/tests/diagnostic-07",
+    "primecare/doctors/consultant-01",
+    "primecare/doctors/consultant-02",
+    "primecare/doctors/consultant-05",
+    "primecare/doctors/consultant-04",
+    "primecare/doctors/consultant-03",
+    "primecare/doctors/consultant-09",
+    "primecare/doctors/consultant-07",
+    "primecare/doctors/consultant-08",
+    "primecare/doctors/consultant-10",
+    "primecare/doctors/consultant-06",
+    "primecare/doctors/consultant-17",
+    "primecare/doctors/consultant-11",
+    "primecare/doctors/consultant-13",
+    "primecare/doctors/consultant-14",
+    "primecare/doctors/consultant-18",
+    "primecare/doctors/consultant-15",
+    "primecare/tests/diagnostic-10",
+    "primecare/gallery/diagnostic-09",
+    "primecare/gallery/diagnostic-center",
+    "primecare/homepage/about-lab"
+  ],
+  "duplicateCleanupStatus": "verified",
+  "cloudinaryAssetsAfterCleanup": 31
+}

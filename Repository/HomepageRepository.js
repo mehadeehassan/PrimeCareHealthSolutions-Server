@@ -54,6 +54,11 @@ function populateOptions(publicOnly) {
 }
 
 export const HomepageRepository = {
+  hasTestReferences(id) {
+    return Homepage.exists({
+      $or: [{ featuredTests: id }, { 'healthPackages.tests': id }],
+    });
+  },
   find(publicOnly = false) {
     const query = { key: 'homepage' };
     if (publicOnly) query.status = 'published';

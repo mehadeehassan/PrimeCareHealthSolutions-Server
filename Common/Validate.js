@@ -186,7 +186,33 @@ export function imageField(field = 'image', { required = false } = {}) {
       return { value: { url: '', publicId: '' } };
     }
     if (!isSafeImageUrl(url)) return { error: `${describe(field)}.url must be a valid image URL or root-relative asset path.` };
-    return { value: { url, publicId } };
+    const altText = localizedField(`${field}.altText`, { max: 300 })(value.altText);
+    if (altText.error) return altText;
+    const originalFilename = stringField(`${field}.originalFilename`, { max: 255 })(value.originalFilename);
+    if (originalFilename.error) return originalFilename;
+    const resourceType = enumField(`${field}.resourceType`, ['image'])(value.resourceType);
+    if (resourceType.error) return resourceType;
+    const width = numberField(`${field}.width`, { min: 1, max: 20000, integer: true })(value.width);
+    if (width.error) return width;
+    const height = numberField(`${field}.height`, { min: 1, max: 20000, integer: true })(value.height);
+    if (height.error) return height;
+    const format = stringField(`${field}.format`, { max: 20 })(value.format);
+    if (format.error) return format;
+    const bytes = numberField(`${field}.bytes`, { min: 0, max: 100_000_000, integer: true })(value.bytes);
+    if (bytes.error) return bytes;
+    return {
+      value: {
+        url,
+        publicId,
+        ...(altText.value ? { altText: altText.value } : {}),
+        ...(originalFilename.value ? { originalFilename: originalFilename.value } : {}),
+        ...(resourceType.value ? { resourceType: resourceType.value } : {}),
+        ...(width.value !== undefined ? { width: width.value } : {}),
+        ...(height.value !== undefined ? { height: height.value } : {}),
+        ...(format.value ? { format: format.value } : {}),
+        ...(bytes.value !== undefined ? { bytes: bytes.value } : {}),
+      },
+    };
   };
 }
 

@@ -41,6 +41,8 @@ export const UPLOAD_FOLDERS = [
   'test-categories',
   'services',
   'gallery',
+  'testimonials',
+  'packages',
   'homepage',
   'pages',
   'settings',

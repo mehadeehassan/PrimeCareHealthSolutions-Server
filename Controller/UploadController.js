@@ -1,6 +1,5 @@
 import { sendSuccess, sendCreated } from '../Utils/Response.js';
 import { UploadService } from '../Service/UploadService.js';
-import { deleteImage } from '../Config/Cloudinary.js';
 import { recordActivity } from './ControllerUtils.js';
 
 export const UploadController = {
@@ -17,7 +16,7 @@ export const UploadController = {
   },
 
   async delete(req, res) {
-    const result = await deleteImage(req.validated.body.publicId);
+    const result = await UploadService.deleteImage(req.validated.body.publicId);
     await recordActivity(req, {
       action: 'delete',
       resource: 'upload',

@@ -26,10 +26,12 @@ const pageRules = {
   displayOrder: numberField('displayOrder', { min: 0, max: 100000, integer: true }),
 };
 
-export function validatePageListQuery(query) {
+export function validatePageListQuery(query, _req, { publicOnly = false } = {}) {
   const pagination = queryPagination(query);
   const search = queryText(query.search, 'search', { max: 120 });
-  const status = queryEnum(query.status, 'status', ['draft', 'published']);
+  const status = publicOnly
+    ? { value: 'published' }
+    : queryEnum(query.status, 'status', ['draft', 'published']);
   const type = queryEnum(query.type, 'type', PAGE_TYPES);
   if (search.error) return search;
   if (status.error) return status;
@@ -40,6 +42,7 @@ export function validatePageListQuery(query) {
       search: search.value,
       status: status.value,
       type: type.value,
+      publicOnly,
       sort: querySort(
         query,
         { displayOrder: 'displayOrder', title: 'title.en', createdAt: 'createdAt' },

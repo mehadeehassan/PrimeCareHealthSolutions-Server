@@ -28,8 +28,10 @@ export const PageRepository = {
   },
   async list(filters, { sort, skip, limit }) {
     const query = buildQuery(filters);
+    const itemsQuery = Page.find(query).sort(sort).skip(skip).limit(limit);
+    if (filters.publicOnly) itemsQuery.select('-createdBy -updatedBy');
     const [items, total] = await Promise.all([
-      Page.find(query).sort(sort).skip(skip).limit(limit),
+      itemsQuery,
       Page.countDocuments(query),
     ]);
     return { items, total };

@@ -6,7 +6,31 @@ import { Test } from '../Models/TestModel.js';
 import { TestRepository } from '../Repository/TestRepository.js';
 import { TestCategoryRepository } from '../Repository/TestCategoryRepository.js';
 import { DepartmentRepository } from '../Repository/DepartmentRepository.js';
+import { HomepageRepository } from '../Repository/HomepageRepository.js';
+import {
+  getTestDataQuality,
+  summarizeTestDataQuality,
+  withTestDataQuality,
+} from './TestDataQualityService.js';
 import { ensureFound } from './ActivityLogService.js';
+
+function normalizedExemptions(payload, existing = {}) {
+  const source = payload.dataQualityExemptions ?? existing.dataQualityExemptions ?? [];
+  const exemptions = Array.isArray(source) ? source : [];
+  const sampleRequirements =
+    payload.sampleRequirements === undefined
+      ? existing.sampleRequirements
+      : payload.sampleRequirements;
+  const image =
+    payload.image === undefined ? existing.image : payload.image;
+  return exemptions.filter((entry) => {
+    if (entry.field === 'sampleRequirements' && sampleRequirements?.trim()) {
+      return false;
+    }
+    if (entry.field === 'image' && image?.url?.trim()) return false;
+    return true;
+  });
+}
 
 async function verifyRelationships(payload, existing = {}) {
   const asId = (value) => value && typeof value === 'object' ? value.id || value._id : value;
@@ -64,6 +88,8 @@ export const TestService = {
       createdBy: actor.id,
       updatedBy: actor.id,
       publishedAt: payload.status === 'published' ? new Date() : null,
+      reviewStatus: 'needs_review',
+      dataQualityExemptions: normalizedExemptions(payload),
     });
   },
 
@@ -76,9 +102,51 @@ export const TestService = {
     return { items, pagination: paginationMeta(total, filters.page, filters.limit) };
   },
 
+  async listAdmin(filters) {
+    if (filters.completeness || filters.reviewStatus) {
+      const allItems = await TestRepository.listForQuality(filters, filters.sort);
+      let items = allItems.map(withTestDataQuality);
+      if (filters.completeness) {
+        items = items.filter(
+          (item) => item.dataQuality.completeness === filters.completeness,
+        );
+      }
+      if (filters.reviewStatus) {
+        items = items.filter(
+          (item) => item.dataQuality.reviewStatus === filters.reviewStatus,
+        );
+      }
+      const total = items.length;
+      const skip = filters.skip ?? (filters.page - 1) * filters.limit;
+      return {
+        items: items.slice(skip, skip + filters.limit),
+        pagination: paginationMeta(total, filters.page, filters.limit),
+      };
+    }
+
+    const { items, total } = await TestRepository.list(
+      filters,
+      {
+        sort: filters.sort,
+        skip: filters.skip,
+        limit: filters.limit,
+        includeQuality: true,
+      },
+    );
+    return {
+      items: items.map(withTestDataQuality),
+      pagination: paginationMeta(total, filters.page, filters.limit),
+    };
+  },
+
+  async qualitySummary() {
+    const tests = await TestRepository.qualitySnapshot();
+    return summarizeTestDataQuality(tests);
+  },
+
   async get(identifier, publicOnly = false) {
     const test = mongoose.isValidObjectId(identifier)
-      ? await TestRepository.findById(identifier)
+      ? await TestRepository.findById(identifier, { includeQuality: !publicOnly })
       : await TestRepository.findBySlug(identifier);
     ensureFound(test, 'Test');
     if (publicOnly && test.status !== 'published') {
@@ -88,7 +156,10 @@ export const TestService = {
   },
 
   async update(id, payload, actor) {
-    const existing = ensureFound(await TestRepository.findById(id), 'Test');
+    const existing = ensureFound(
+      await TestRepository.findById(id, { includeQuality: true }),
+      'Test',
+    );
     const relationships = await verifyRelationships(payload, existing);
     await verifyCode(payload.testCode || payload.code, id);
 
@@ -102,7 +173,12 @@ export const TestService = {
       if (duplicate) throw new AppError(409, 'A test with this slug already exists.');
     }
 
-    const data = { ...payload, ...relationships, updatedBy: actor.id };
+    const data = {
+      ...payload,
+      ...relationships,
+      updatedBy: actor.id,
+      dataQualityExemptions: normalizedExemptions(payload, existing),
+    };
     if (payload.price !== undefined) data.priceConfigured = payload.price !== null;
     if (payload.reportDeliveryMinutes !== undefined) data.reportTimeConfigured = payload.reportDeliveryMinutes !== null;
     if (payload.categoryIds) data.category = payload.categoryIds[0] || null;
@@ -116,8 +192,35 @@ export const TestService = {
     return TestRepository.updateById(id, data);
   },
 
+  async setReviewStatus(id, status, reason, actor) {
+    const existing = ensureFound(
+      await TestRepository.findById(id, { includeQuality: true }),
+      'Test',
+    );
+    const quality = getTestDataQuality(existing);
+    if (status === 'reviewed' && quality.relationshipIssues.length > 0) {
+      throw new AppError(
+        409,
+        'Correct the department and category relationships before marking this test reviewed.',
+      );
+    }
+    return TestRepository.updateById(id, {
+      reviewStatus: status,
+      reviewReason: status === 'needs_review' ? reason : '',
+      reviewedAt: status === 'reviewed' ? new Date() : null,
+      reviewedBy: status === 'reviewed' ? actor.id : '',
+      updatedBy: actor.id,
+    });
+  },
+
   async delete(id) {
     const test = ensureFound(await TestRepository.findById(id), 'Test');
+    if (await HomepageRepository.hasTestReferences(id)) {
+      throw new AppError(
+        409,
+        'This test is referenced by the homepage or a health package. Remove those references before deleting it.',
+      );
+    }
     await TestRepository.deleteById(id);
     return test;
   },

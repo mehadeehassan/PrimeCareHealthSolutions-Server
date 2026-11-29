@@ -42,6 +42,28 @@ const testSchema = new mongoose.Schema(
     featured: { type: Boolean, default: false },
     status: { type: String, enum: CONTENT_STATUSES, default: 'draft' },
     displayOrder: { type: Number, default: 0 },
+    dataQualityExemptions: {
+      type: [
+        {
+          field: {
+            type: String,
+            enum: ['sampleRequirements', 'image'],
+            required: true,
+          },
+          reason: { type: String, trim: true, maxlength: 500, required: true },
+        },
+      ],
+      default: [],
+      select: false,
+    },
+    reviewStatus: {
+      type: String,
+      enum: ['needs_review', 'reviewed'],
+      select: false,
+    },
+    reviewReason: { type: String, trim: true, maxlength: 500, select: false },
+    reviewedAt: { type: Date, select: false },
+    reviewedBy: { type: String, trim: true, select: false },
     seo: { type: seoSchema, default: () => ({}) },
     createdBy: { type: String, default: '' },
     updatedBy: { type: String, default: '' },

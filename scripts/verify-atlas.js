@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertAtlasMigrationEnvironment } from './demo-safety.js';
 import { connectDatabase, disconnectDatabase, mongoose } from '../Config/Database.js';
+import { validateTranslationUpdate } from '../Validation/TranslationValidation.js';
 
 const sourcePath = resolve(dirname(fileURLToPath(import.meta.url)), '../data/primecare-site-content.json');
 let target;
@@ -47,6 +48,7 @@ try {
     roles: content.roles.length,
     homepages: 1,
     settings: 1,
+    translations: 1,
   };
   const missingExpected = Object.fromEntries(Object.entries(expectedMinimums)
     .filter(([collection, expected]) => (counts[collection] ?? 0) < expected)
@@ -57,6 +59,29 @@ try {
     testsWithoutCategory: await missingReferences(db, 'tests', 'category', 'testcategories'),
   };
   const homepage = await db.collection('homepages').findOne({ key: 'homepage' });
+  const translationCatalog = await db.collection('translations').findOne(
+    { key: 'messages' },
+    { projection: { messages: 1 } },
+  );
+  const translationValidation = translationCatalog
+    ? validateTranslationUpdate({ messages: translationCatalog.messages })
+    : { error: 'Translation catalog is not initialized.' };
+  const adminRole = await db.collection('roles').findOne(
+    { name: 'admin' },
+    { projection: { permissions: 1 } },
+  );
+  const adminTranslationPermissions = {
+    view: Boolean(adminRole?.permissions?.includes('translations.view')),
+    update: Boolean(adminRole?.permissions?.includes('translations.update')),
+  };
+  const translationHealth = {
+    present: Boolean(translationCatalog),
+    locales: Object.keys(translationCatalog?.messages ?? {}).sort(),
+    keyShapeValid: !translationValidation.error,
+    messageCount: translationValidation.messageCount ?? 0,
+    adminRolePermissions: adminTranslationPermissions,
+    error: translationValidation.error || null,
+  };
   const checkIds = async (references, collection) => {
     const list = ids(references);
     return list.length - await db.collection(collection).countDocuments({ _id: { $in: list } });
@@ -90,10 +115,11 @@ try {
     missingExpected,
     relationshipErrors,
     navigationErrors,
+    translationHealth,
   };
   console.log(JSON.stringify(verification, null, 2));
 
-  if (Object.keys(missingExpected).length || Object.values(relationshipErrors).some(Boolean) || Object.values(navigationErrors).some(Boolean) || packageCount < (content.homepage.healthPackages ?? []).length) {
+  if (Object.keys(missingExpected).length || Object.values(relationshipErrors).some(Boolean) || Object.values(navigationErrors).some(Boolean) || packageCount < (content.homepage.healthPackages ?? []).length || translationHealth.error || !adminTranslationPermissions.view || !adminTranslationPermissions.update) {
     process.exitCode = 1;
   }
 } catch (error) {
