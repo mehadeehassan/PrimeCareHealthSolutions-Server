@@ -4,7 +4,7 @@ import { documentId, recordActivity } from './ControllerUtils.js';
 
 export const TestimonialController = {
   async listPublic(req, res) {
-    const result = await TestimonialService.list(req.validated.query);
+    const result = await TestimonialService.listPublic(req.validated.query);
     return sendSuccess(res, result.items, {
       message: 'Testimonials loaded.',
       pagination: result.pagination,
@@ -17,6 +17,17 @@ export const TestimonialController = {
       message: 'Testimonials loaded.',
       pagination: result.pagination,
     });
+  },
+
+  async stats(_req, res) {
+    const stats = await TestimonialService.stats();
+    return sendSuccess(res, stats, { message: 'Testimonial statistics loaded.' });
+  },
+
+  async submitPublic(req, res) {
+    await TestimonialService.submitPublic(req.validated.body);
+    // Never echo customer email or review content in the public response.
+    return sendCreated(res, { status: 'pending' }, 'Thank you. Your review is awaiting approval.');
   },
 
   async getAdmin(req, res) {
@@ -76,5 +87,42 @@ export const TestimonialController = {
       metadata: { isVisible: testimonial.isVisible },
     });
     return sendSuccess(res, testimonial, { message: 'Testimonial visibility updated.' });
+  },
+
+  async saveNotes(req, res) {
+    const testimonial = await TestimonialService.saveNotes(
+      req.validated.params.id,
+      req.validated.body.moderationNotes,
+      req.auth.user,
+    );
+    await recordActivity(req, {
+      action: 'update',
+      resource: 'testimonial',
+      resourceId: documentId(testimonial),
+      description: 'Updated internal moderation notes.',
+      metadata: { field: 'moderationNotes' },
+    });
+    return sendSuccess(res, testimonial, { message: 'Moderation notes saved.' });
+  },
+
+  async moderate(req, res) {
+    const testimonial = await TestimonialService.moderate(
+      req.validated.params.id,
+      req.validated.body,
+      req.auth.user,
+    );
+    const action = Object.hasOwn(req.validated.body, 'isVisible')
+      ? req.validated.body.isVisible ? 'publish' : 'unpublish'
+      : 'status_change';
+    await recordActivity(req, {
+      action,
+      resource: 'testimonial',
+      resourceId: documentId(testimonial),
+      description: `Moderated testimonial ${documentId(testimonial)}: ${action}.`,
+      metadata: Object.hasOwn(req.validated.body, 'isVisible')
+        ? { isVisible: req.validated.body.isVisible }
+        : { status: req.validated.body.status },
+    });
+    return sendSuccess(res, testimonial, { message: 'Testimonial moderation updated.' });
   },
 };

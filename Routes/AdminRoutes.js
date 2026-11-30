@@ -98,6 +98,8 @@ import {
   validateTestimonialListQuery,
   validateTestimonialVisibility,
   validateUpdateTestimonial,
+  validateTestimonialModeration,
+  validateTestimonialNotes,
 } from '../Validation/TestimonialValidation.js';
 import {
   validateCreateTest,
@@ -552,6 +554,11 @@ adminRouter.patch(
 // Testimonials
 // ---------------------------------------------------------------------------
 adminRouter.get(
+  '/testimonials/stats',
+  requirePermission('testimonials.view'),
+  asyncHandler(TestimonialController.stats),
+);
+adminRouter.get(
   '/testimonials',
   requirePermission('testimonials.view'),
   validate({ query: (query) => validateTestimonialListQuery(query, null) }),
@@ -586,6 +593,18 @@ adminRouter.patch(
   requirePermission('testimonials.update'),
   validate({ params: validateTestimonialIdParam, body: validateTestimonialVisibility }),
   asyncHandler(TestimonialController.setVisibility),
+);
+adminRouter.patch(
+  '/testimonials/:id/moderation',
+  requirePermission('testimonials.update'),
+  validate({ params: validateTestimonialIdParam, body: validateTestimonialModeration }),
+  asyncHandler(TestimonialController.moderate),
+);
+adminRouter.patch(
+  '/testimonials/:id/notes',
+  requirePermission('testimonials.update'),
+  validate({ params: validateTestimonialIdParam, body: validateTestimonialNotes }),
+  asyncHandler(TestimonialController.saveNotes),
 );
 
 // ---------------------------------------------------------------------------

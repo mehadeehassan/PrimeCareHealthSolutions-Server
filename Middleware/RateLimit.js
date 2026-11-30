@@ -23,3 +23,14 @@ export const publicWriteLimiter = rateLimit({
     message: 'Too many submissions. Please wait before trying again.',
   },
 });
+
+export const testimonialSubmissionLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many review submissions. Please try again later.',
+  },
+});

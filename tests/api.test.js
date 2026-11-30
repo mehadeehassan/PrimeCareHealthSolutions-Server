@@ -35,7 +35,11 @@ before(async () => {
   process.env.BETTER_AUTH_SECRET = 'test-secret-0123456789abcdef0123456789abcdef';
   process.env.BETTER_AUTH_URL = 'http://localhost:5000';
   process.env.ALLOW_BOOTSTRAP_SIGNUP = 'true';
-  process.env.CORS_ORIGINS = 'http://localhost:3000';
+  process.env.CORS_ORIGINS = [
+    'http://localhost:3000',
+    'https://prime-care-health-solutions.vercel.app',
+    'https://prime-care-health-solutions-75bnlnr07-mehadeehassans-projects.vercel.app',
+  ].join(',');
   // Empty values block Config/Env.js's dotenv load from restoring real .env
   // credentials during the test run.
   process.env.CLOUDINARY_CLOUD_NAME = '';
@@ -82,6 +86,77 @@ after(async () => {
 test('health endpoint responds', async () => {
   const response = await request(app).get('/health').expect(200);
   assert.equal(response.body.success, true);
+});
+
+test('CORS allows only the configured Production, Preview, and local origins', async () => {
+  const approvedOrigins = [
+    'https://prime-care-health-solutions.vercel.app',
+    'https://prime-care-health-solutions-75bnlnr07-mehadeehassans-projects.vercel.app',
+    'http://localhost:3000',
+  ];
+  const preflights = [
+    {
+      path: '/api/v1/contact-messages',
+      method: 'POST',
+      headers: 'content-type',
+    },
+    {
+      path: '/api/auth/sign-in/email',
+      method: 'POST',
+      headers: 'content-type',
+    },
+    {
+      path: '/api/auth/get-session',
+      method: 'GET',
+      headers: 'authorization,content-type',
+    },
+  ];
+
+  for (const origin of approvedOrigins) {
+    for (const preflight of preflights) {
+      const response = await request(app)
+        .options(preflight.path)
+        .set('Origin', origin)
+        .set('Access-Control-Request-Method', preflight.method)
+        .set('Access-Control-Request-Headers', preflight.headers)
+        .expect(204);
+
+      assert.equal(response.headers['access-control-allow-origin'], origin);
+      assert.equal(response.headers['access-control-allow-credentials'], 'true');
+      assert.match(response.headers.vary ?? '', /(?:^|,\s*)Origin(?:,|$)/i);
+      assert.ok(response.headers['access-control-allow-methods'].includes(preflight.method));
+      for (const header of preflight.headers.split(',')) {
+        assert.ok(response.headers['access-control-allow-headers'].toLowerCase().includes(header));
+      }
+    }
+  }
+});
+
+test('CORS rejects arbitrary Vercel and external origins without wildcard access', async () => {
+  for (const origin of ['https://unapproved-preview.vercel.app', 'https://attacker.example']) {
+    const response = await request(app)
+      .options('/api/v1/contact-messages')
+      .set('Origin', origin)
+      .set('Access-Control-Request-Method', 'POST')
+      .set('Access-Control-Request-Headers', 'content-type')
+      .expect(403);
+
+    assert.equal(response.body.message, 'Origin is not allowed by CORS.');
+    assert.notEqual(response.headers['access-control-allow-origin'], '*');
+    assert.notEqual(response.headers['access-control-allow-origin'], origin);
+    assert.equal(response.headers['access-control-allow-credentials'], undefined);
+  }
+});
+
+test('allowed browser origin does not bypass admin authentication', async () => {
+  const origin = 'https://prime-care-health-solutions-75bnlnr07-mehadeehassans-projects.vercel.app';
+  const response = await request(app)
+    .get('/api/v1/admin/settings')
+    .set('Origin', origin)
+    .expect(401);
+
+  assert.equal(response.headers['access-control-allow-origin'], origin);
+  assert.equal(response.headers['access-control-allow-credentials'], 'true');
 });
 
 test('public doctors list starts empty and is paginated', async () => {
@@ -700,4 +775,212 @@ test('unknown routes return a consistent 404', async () => {
   const response = await request(app).get('/api/v1/does-not-exist').expect(404);
   assert.equal(response.body.success, false);
   assert.match(response.body.message, /not found/i);
+});
+
+test('patient testimonials require consent, stay private and follow separate approval/publication actions', async () => {
+  const { validatePublicTestimonial } = await import('../Validation/TestimonialValidation.js');
+  const base = { name: '  Patient One  ', rating: 5, message: '  A clear and comfortable visit.  ', email: 'person@example.com', publicationConsent: true, locale: 'en' };
+  assert.ok(validatePublicTestimonial({ ...base, name: ' ' }).error);
+  assert.ok(validatePublicTestimonial({ ...base, rating: 6 }).error);
+  assert.ok(validatePublicTestimonial({ ...base, message: '   ' }).error);
+  assert.ok(validatePublicTestimonial({ ...base, email: 'not-an-email' }).error);
+  assert.ok(validatePublicTestimonial({ ...base, publicationConsent: false }).error);
+
+  await request(app).get('/api/v1/admin/testimonials').expect(401);
+  await request(app).patch('/api/v1/admin/testimonials/000000000000000000000001/moderation').send({ status: 'approved' }).expect(401);
+  const rejectedMassAssignment = await request(app)
+    .post('/api/v1/testimonials')
+    .send({ ...base, status: 'approved', isVisible: true, reviewedBy: 'attacker', featured: true });
+  assert.equal(rejectedMassAssignment.status, 400);
+  const submission = await request(app).post('/api/v1/testimonials').send(base).expect(201);
+  assert.deepEqual(submission.body.data, { status: 'pending' });
+  assert.equal(JSON.stringify(submission.body).includes(base.email), false);
+
+  const { Testimonial } = await import('../Models/TestimonialModel.js');
+  const created = await Testimonial.findOne({ source: 'patient', name: 'Patient One' }).select('+email');
+  assert.ok(created);
+  assert.equal(created.email, base.email);
+  assert.equal(created.status, 'pending');
+  assert.equal(created.isVisible, false);
+  assert.equal(created.publicationConsent, true);
+
+  const pendingList = await request(app).get('/api/v1/testimonials').expect(200);
+  assert.equal(pendingList.body.data.some((item) => item.id === String(created._id)), false);
+  await request(app).patch(`/api/v1/admin/testimonials/${created.id}/moderation`).set(superAdminAuth()).send({ isVisible: true }).expect(409);
+  const approved = await request(app).patch(`/api/v1/admin/testimonials/${created.id}/moderation`).set(superAdminAuth()).send({ status: 'approved' }).expect(200);
+  assert.equal(approved.body.data.status, 'approved');
+  assert.equal(approved.body.data.isVisible, false, 'approval must not publish');
+  const stillHidden = await request(app).get('/api/v1/testimonials').expect(200);
+  assert.equal(stillHidden.body.data.some((item) => item.id === String(created._id)), false);
+
+  const published = await request(app).patch(`/api/v1/admin/testimonials/${created.id}/moderation`).set(superAdminAuth()).send({ isVisible: true }).expect(200);
+  assert.equal(published.body.data.isVisible, true);
+  const publicList = await request(app).get('/api/v1/testimonials').expect(200);
+  const publicItem = publicList.body.data.find((item) => item.id === String(created._id));
+  assert.ok(publicItem);
+  assert.equal(JSON.stringify(publicItem).includes(base.email), false);
+  assert.equal('status' in publicItem, false);
+  assert.equal('publicationConsent' in publicItem, false);
+
+  const unpublished = await request(app).patch(`/api/v1/admin/testimonials/${created.id}/moderation`).set(superAdminAuth()).send({ isVisible: false }).expect(200);
+  assert.equal(unpublished.body.data.status, 'approved', 'unpublishing retains approval');
+  assert.equal(unpublished.body.data.isVisible, false);
+  const removed = await request(app).get('/api/v1/testimonials').expect(200);
+  assert.equal(removed.body.data.some((item) => item.id === String(created._id)), false);
+
+  const hiddenRecords = await Testimonial.create([
+    { name: 'Rejected Patient', message: { en: 'A review kept private.', bn: '' }, rating: 2, status: 'rejected', publicationConsent: true, source: 'patient', isVisible: true },
+    { name: 'Unconsented Admin Record', message: { en: 'A legacy record.', bn: '' }, rating: 4, status: 'approved', publicationConsent: false, isVisible: true },
+  ]);
+  const finalPublic = await request(app).get('/api/v1/testimonials').expect(200);
+  assert.equal(finalPublic.body.data.some((item) => hiddenRecords.some((record) => item.id === String(record._id))), false);
+  const { Homepage } = await import('../Models/HomepageModel.js');
+  await Homepage.updateOne(
+    { key: 'homepage' },
+    { $set: { testimonials: [created._id, ...hiddenRecords.map((record) => record._id)] } },
+  );
+  const homepage = await request(app).get('/api/v1/homepage').expect(200);
+  assert.deepEqual(homepage.body.data.testimonials, [], 'homepage references are filtered by approval, publication and consent');
+  await request(app).get('/api/v1/admin/testimonials/stats').set(superAdminAuth()).expect(200);
+
+  const previousTrustProxy = app.get('trust proxy');
+  app.set('trust proxy', 1); // Test distinct clients; application config is restored immediately.
+  try {
+    for (let index = 0; index < 5; index += 1) {
+      await request(app)
+        .post('/api/v1/testimonials')
+        .set('X-Forwarded-For', '198.51.100.44')
+        .send({ ...base, name: `Rate Limit ${index}`, message: `A unique review message number ${index}.` })
+        .expect(201);
+    }
+    await request(app)
+      .post('/api/v1/testimonials')
+      .set('X-Forwarded-For', '198.51.100.44')
+      .send({ ...base, name: 'Rate Limit Excess', message: 'This sixth message should be limited.' })
+      .expect(429);
+  } finally {
+    app.set('trust proxy', previousTrustProxy);
+  }
+});
+
+test('testimonial moderation filters, internal notes and admin-authored reviews stay protected', async () => {
+  const client = '198.51.100.70';
+  const submissions = [
+    { name: 'Filter Five', rating: 5, message: 'A five star review for filter coverage.' },
+    { name: 'Filter Three', rating: 3, message: 'A three star review for filter coverage.' },
+    { name: 'Filter One', rating: 1, message: 'A one star review for filter coverage.' },
+  ];
+  for (const submission of submissions) {
+    await request(app)
+      .post('/api/v1/testimonials')
+      .set('X-Forwarded-For', client)
+      .send({ ...submission, publicationConsent: true, locale: 'en' })
+      .expect(201);
+  }
+
+  const { Testimonial } = await import('../Models/TestimonialModel.js');
+  const five = await Testimonial.findOne({ name: 'Filter Five' });
+  const one = await Testimonial.findOne({ name: 'Filter One' });
+  assert.ok(five && one);
+
+  const byRating = await request(app)
+    .get('/api/v1/admin/testimonials?rating=5')
+    .set(superAdminAuth())
+    .expect(200);
+  assert.ok(byRating.body.data.every((item) => item.rating === 5));
+  assert.ok(byRating.body.data.some((item) => item.id === String(five._id)));
+  assert.equal(byRating.body.data.some((item) => item.id === String(one._id)), false);
+
+  const recentFrom = new Date(Date.now() - 60_000).toISOString();
+  const recentTo = new Date(Date.now() + 60_000).toISOString();
+  const byDate = await request(app)
+    .get(`/api/v1/admin/testimonials?from=${encodeURIComponent(recentFrom)}&to=${encodeURIComponent(recentTo)}`)
+    .set(superAdminAuth())
+    .expect(200);
+  assert.ok(byDate.body.data.some((item) => item.id === String(five._id)));
+  const future = await request(app)
+    .get(`/api/v1/admin/testimonials?from=${encodeURIComponent(new Date(Date.now() + 86_400_000).toISOString())}`)
+    .set(superAdminAuth())
+    .expect(200);
+  assert.equal(future.body.data.some((item) => item.id === String(five._id)), false);
+
+  await request(app)
+    .patch(`/api/v1/admin/testimonials/${five._id}/notes`)
+    .send({ moderationNotes: 'Internal only note.' })
+    .expect(401);
+  const notes = await request(app)
+    .patch(`/api/v1/admin/testimonials/${five._id}/notes`)
+    .set(superAdminAuth())
+    .send({ moderationNotes: 'Internal only note.' })
+    .expect(200);
+  assert.equal(notes.body.data.moderationNotes, 'Internal only note.');
+  await request(app)
+    .patch(`/api/v1/admin/testimonials/${five._id}/notes`)
+    .set(superAdminAuth())
+    .send({ moderationNotes: 'Note', isVisible: true })
+    .expect(400);
+
+  const adminList = await request(app)
+    .get('/api/v1/admin/testimonials?search=Filter%20Five')
+    .set(superAdminAuth())
+    .expect(200);
+  assert.equal(adminList.body.data[0].moderationNotes, 'Internal only note.');
+  assert.equal(JSON.stringify(adminList.body.data).includes('Internal only note.'), true);
+
+  const publicList = await request(app).get('/api/v1/testimonials').expect(200);
+  const publicPayload = JSON.stringify(publicList.body);
+  assert.equal(publicPayload.includes('Internal only note.'), false);
+  assert.equal(publicPayload.includes('rejectionReason'), false);
+  assert.equal(publicPayload.includes('publicationConsent'), false);
+
+  await request(app)
+    .post('/api/v1/admin/testimonials')
+    .set(superAdminAuth())
+    .send({
+      name: 'Admin Authored Review',
+      message: { en: 'An administrator-authored review.', bn: 'অ্যাডমিনের তৈরি মতামত।' },
+      rating: 4,
+    })
+    .expect(400);
+
+  const adminCreated = await request(app)
+    .post('/api/v1/admin/testimonials')
+    .set(superAdminAuth())
+    .send({
+      name: 'Admin Authored Review',
+      message: { en: 'An administrator-authored review.', bn: 'অ্যাডমিনের তৈরি মতামত।' },
+      rating: 4,
+      publicationConsent: true,
+    })
+    .expect(201);
+  assert.equal(adminCreated.body.data.status, 'pending');
+  assert.equal(adminCreated.body.data.isVisible, false);
+  assert.equal(adminCreated.body.data.publicationConsent, true);
+
+  const approved = await request(app)
+    .patch(`/api/v1/admin/testimonials/${adminCreated.body.data.id}/moderation`)
+    .set(superAdminAuth())
+    .send({ status: 'approved' })
+    .expect(200);
+  assert.equal(approved.body.data.isVisible, false, 'admin approval must not publish');
+  const published = await request(app)
+    .patch(`/api/v1/admin/testimonials/${adminCreated.body.data.id}/moderation`)
+    .set(superAdminAuth())
+    .send({ isVisible: true })
+    .expect(200);
+  assert.equal(published.body.data.isVisible, true);
+  const hiddenAgain = await request(app)
+    .patch(`/api/v1/admin/testimonials/${adminCreated.body.data.id}/moderation`)
+    .set(superAdminAuth())
+    .send({ isVisible: false })
+    .expect(200);
+  assert.equal(hiddenAgain.body.data.status, 'approved');
+  assert.equal(hiddenAgain.body.data.isVisible, false);
+
+  const cleared = await request(app)
+    .patch(`/api/v1/admin/testimonials/${five._id}/notes`)
+    .set(superAdminAuth())
+    .send({ moderationNotes: '' })
+    .expect(200);
+  assert.equal(cleared.body.data.moderationNotes, '');
 });

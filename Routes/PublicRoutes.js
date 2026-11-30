@@ -2,7 +2,7 @@
 import express from 'express';
 import { asyncHandler } from '../Middleware/AsyncHandler.js';
 import { validate } from '../Common/Validate.js';
-import { publicWriteLimiter } from '../Middleware/RateLimit.js';
+import { publicWriteLimiter, testimonialSubmissionLimiter } from '../Middleware/RateLimit.js';
 import { DoctorController } from '../Controller/DoctorController.js';
 import { DepartmentController } from '../Controller/DepartmentController.js';
 import { TestCategoryController } from '../Controller/TestCategoryController.js';
@@ -50,6 +50,7 @@ import {
   validateFaqListQuery,
 } from '../Validation/FaqValidation.js';
 import {
+  validatePublicTestimonial,
   validateTestimonialListQuery,
 } from '../Validation/TestimonialValidation.js';
 import { validateTranslationLocaleParam } from '../Validation/TranslationValidation.js';
@@ -146,6 +147,13 @@ publicRouter.get(
   '/testimonials',
   validate({ query: (query) => validateTestimonialListQuery(query, null, { publicOnly: true }) }),
   asyncHandler(TestimonialController.listPublic),
+);
+
+publicRouter.post(
+  '/testimonials',
+  testimonialSubmissionLimiter,
+  validate({ body: validatePublicTestimonial }),
+  asyncHandler(TestimonialController.submitPublic),
 );
 
 publicRouter.get('/settings/public', asyncHandler(SettingController.getPublic));

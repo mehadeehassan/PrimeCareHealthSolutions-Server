@@ -36,8 +36,10 @@ function populateOptions(publicOnly) {
     },
     {
       path: 'testimonials',
-      match: publicOnly ? { isVisible: true } : {},
-      select: 'name designation message rating image isVisible displayOrder',
+      match: publicOnly
+        ? { status: 'approved', isVisible: true, publicationConsent: true }
+        : {},
+      select: 'name designation message rating image isVisible displayOrder createdAt',
     },
     {
       path: 'faqs',
